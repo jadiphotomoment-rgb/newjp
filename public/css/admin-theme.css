@@ -3,6 +3,15 @@
    Bridges: html.light (legacy toggleTheme()) ↔ Tailwind CSS vars
    ============================================================ */
 
+/* ── Self-hosted Material Symbols font ────────────────────── */
+@font-face {
+  font-family: 'Material Symbols Outlined';
+  font-style: normal;
+  font-weight: 100 700;
+  font-display: block; /* hide text until font loads */
+  src: url('/fonts/MaterialSymbolsOutlined.woff2') format('woff2');
+}
+
 /* ── Root: Default = DARK MODE (Lumina Dark) ──────────────── */
 :root {
   --sidebar-w: 288px;
@@ -140,6 +149,9 @@ body {
 }
 /* Consistent icon size to avoid layout shift */
 .material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -147,7 +159,23 @@ body {
   height: 20px;
   font-size: 20px;
   line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: 'liga';
+  overflow: hidden;          /* prevent text spillover while font loads */
 }
+/* Allow Tailwind size overrides to also resize the box */
+.material-symbols-outlined[class*="text-[28px]"] { width: 28px; height: 28px; }
+.material-symbols-outlined[class*="text-[24px]"] { width: 24px; height: 24px; }
+.material-symbols-outlined[class*="text-[20px]"] { width: 20px; height: 20px; }
+.material-symbols-outlined[class*="text-[18px]"] { width: 18px; height: 18px; }
+.material-symbols-outlined[class*="text-[16px]"] { width: 16px; height: 16px; }
 
 /* When html.light, icon shows moon; dark shows sun */
 html.light .theme-mode-icon::before { content: "dark_mode"; }
