@@ -115,6 +115,40 @@ body {
 }
 
 /* ── Theme toggle icon sync ──────────────────────────────── */
+
+/* Sidebar scroll & layout fixes */
+#sidebar {
+  height: 100dvh; /* fallback handled by browsers */
+  display: flex;
+  flex-direction: column;
+}
+/* Ensure header (first child) stays visible */
+#sidebar > div:first-child {
+  flex-shrink: 0;
+}
+/* Footer (last child) stays visible if present */
+#sidebar > div:last-child {
+  flex-shrink: 0;
+}
+/* Menu navigation area scrollable */
+#sidebar nav {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin; /* thin scrollbar for Firefox */
+}
+/* Consistent icon size to avoid layout shift */
+.material-symbols-outlined {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  font-size: 20px;
+  line-height: 1;
+}
+
 /* When html.light, icon shows moon; dark shows sun */
 html.light .theme-mode-icon::before { content: "dark_mode"; }
 :not(html.light) .theme-mode-icon::before { content: "light_mode"; }
