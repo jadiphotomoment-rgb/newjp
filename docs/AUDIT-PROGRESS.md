@@ -1,6 +1,6 @@
 # Progres Audit Jadiphoto.Moment
 
-**Terakhir diperbarui:** 1 Desember 2026, 12:48 WIB  
+**Terakhir diperbarui:** 1 Desember 2026, 12:51 WIB  
 **Sumber temuan:** `AUDIT-KEAMANAN.md`
 
 ---
@@ -22,7 +22,7 @@
 | **F-11** | **SELESAI** | `middleware/adminSecurity.js` | **Lolos:** `Content-Security-Policy` & `Strict-Transport-Security` (production) terpasang. | — |
 | **F-12** | **SELESAI** | `server.js` | **Lolos:** `setInterval` dipindah ke `if (require.main === module)` + `/api/cron/expire-approvals` (`CRON_SECRET`); `require('./server.js')` OK. | — |
 | **F-13** | **SELESAI** | `routes/sessions.js` | **Lolos:** `GET /api/sessions` memakai `LEFT JOIN ... GROUP BY` untuk `photo_count` dan `console.warn` pada error WA `expire`. | — |
-| **F-14** | **DALAM PROSES** | `package.json`, `package-lock.json` *(belum di-patch)* | **Terverifikasi:** `npm audit --omit=dev` melaporkan **17 vulnerabilities** (`2 critical` — `proxy-addr`, `cross-spawn`; `8 high` — `multer`, `body-parser`, `undici`, `brace-expansion`, `zod`; `7 moderate`). | Apakah setuju menjalankan `npm audit fix` (non-breaking)? |
+| **F-14** | **SELESAI** | `package-lock.json` *(via `npm audit fix`)* | **Lolos:** **0 critical** (`proxy-addr`, `cross-spawn`, `multer`, `body-parser`, `undici` ter-patch); sisa 4 high (`zod` via `@vercel/blob`) & 8 moderate butuh breaking change (`--force`, tidak dipasang agar kompatibel). Seluruh unit test & `require('./server.js')` PASS. | — |
 
 ---
 
