@@ -129,15 +129,30 @@ function formatDate(iso) {
   });
 }
 
-// ── Status badge ─────────────────────────────────────────────────
-function statusBadge(status) {
-  const map = {
-    active:    ['badge-active',    '● Aktif'],
-    completed: ['badge-completed', '✓ Selesai'],
-    expired:   ['badge-expired',   '✕ Kadaluarsa'],
-  };
-  const [cls, label] = map[status] || ['badge-expired', status];
-  return `<span class="badge ${cls}">${label}</span>`;
+// ── Status badge (step 2-5 workflow) ─────────────────────────────
+const WORKFLOW_STATUS_META = {
+  SIAP_SORTIR:   { cls: 'badge-wf-siap',     label: 'Siap Sortir',   tip: 'Sesi dibuat, menunggu klien mulai memilih foto' },
+  SORTIR:        { cls: 'badge-wf-sortir',   label: 'Sedang Sortir', tip: 'Klien sedang memilih foto di galeri' },
+  MENUNGGU_EDIT: { cls: 'badge-wf-menunggu', label: 'Menunggu Edit', tip: 'Foto sudah tersortir oleh klien, menunggu giliran edit' },
+  EDITING:       { cls: 'badge-wf-editing',  label: 'Sedang Diedit', tip: 'Foto sedang dalam proses editing' },
+  SELESAI:       { cls: 'badge-wf-selesai',  label: 'Selesai Edit',  tip: 'Foto sudah selesai diedit dan siap/sudah dikirim' },
+  NONAKTIF:      { cls: 'badge-wf-nonaktif', label: 'Nonaktif',      tip: 'Sesi dinonaktifkan sementara / kedaluwarsa' },
+};
+
+function deriveWorkflowStatusClient(s) {
+  if (s && s.workflow_status && WORKFLOW_STATUS_META[s.workflow_status]) return s.workflow_status;
+  if (!s || s.status === 'expired') return 'NONAKTIF';
+  if (s.status === 'active') return Number(s.photo_count || 0) > 0 ? 'SORTIR' : 'SIAP_SORTIR';
+  if (s.edit_status === 'done') return 'SELESAI';
+  if (s.edit_status === 'editing') return 'EDITING';
+  return 'MENUNGGU_EDIT';
+}
+
+function statusBadge(sessionOrStatus) {
+  const s = typeof sessionOrStatus === 'object' ? sessionOrStatus : { status: sessionOrStatus };
+  const wf = deriveWorkflowStatusClient(s);
+  const meta = WORKFLOW_STATUS_META[wf] || WORKFLOW_STATUS_META.SIAP_SORTIR;
+  return `<span class="${meta.cls}" title="${escHtml(meta.tip)}">${escHtml(meta.label)}</span>`;
 }
 
 // ── HTML escape ──────────────────────────────────────────────────
@@ -163,6 +178,17 @@ window.copyText = copyText;
 // ── Action buttons ────────────────────────────────────────────────
 function actionButtons(s) {
   const btns = [];
+  const wf = deriveWorkflowStatusClient(s);
+  const sendMap = {
+    SIAP_SORTIR: { type: 'DELIVERY', label: 'Kirim Link',    title: 'Kirim link galeri sortir (DELIVERY)' },
+    SORTIR:      { type: 'DELIVERY', label: 'Kirim Link',    title: 'Kirim ulang link galeri sortir (DELIVERY)' },
+    EDITING:     { type: 'EDIT',     label: 'Kirim Edit',    title: 'Kirim info & link proses edit (EDIT)' },
+    SELESAI:     { type: 'SELESAI',  label: 'Kirim Selesai', title: 'Kirim link hasil foto final (SELESAI)' },
+  };
+  const sendCfg = sendMap[wf];
+  if (sendCfg) {
+    btns.push(`<button class="btn btn-primary btn-sm" onclick="openSendDeliveryModal('${s.uuid}', '${sendCfg.type}')" title="${sendCfg.title}">${sendCfg.label}</button>`);
+  }
   btns.push(`<button class="btn btn-outline btn-sm" onclick="showShareLink('${s.uuid}', '${s.short_slug || ''}')" title="Link galeri" aria-label="Bagikan link">🔗 Link</button>`);
   
   const driveUrl = s.result_drive_url || s.folder_url;
@@ -201,7 +227,7 @@ function renderTable(data) {
       </td>
       <td>${s.photo_limit} foto</td>
       <td>${s.photo_count} / ${s.photo_limit}</td>
-      <td>${statusBadge(s.status)}</td>
+      <td>${statusBadge(s)}</td>
       <td>${formatDate(s.created_at)}</td>
       <td class="td-actions">${actionButtons(s)}</td>
     </tr>
@@ -224,7 +250,7 @@ function renderCards(data) {
           </div>
           <div class="session-card-meta">${formatDate(s.created_at)}</div>
         </div>
-        ${statusBadge(s.status)}
+        ${statusBadge(s)}
       </div>
       <div class="session-card-body">
         <span>Dipilih: <strong>${s.photo_count}</strong> / ${s.photo_limit}</span>
@@ -251,24 +277,58 @@ async function loadSessions() {
 
   try {
     const res = await apiFetch('/api/sessions');
-    sessions  = await res.json();
+    const payload = await res.json();
 
     loadingEl.classList.add('hidden');
+
+    if (!res.ok || !Array.isArray(payload)) {
+      throw new Error((payload && payload.error) || `HTTP ${res.status}`);
+    }
+
+    sessions = payload;
 
     if (!sessions.length) {
       emptyEl.classList.remove('hidden');
       return;
     }
 
-    renderTable(sessions);
-    renderCards(sessions);
-    tableWrap.classList.remove('hidden');
-    cardsWrap.classList.remove('hidden');
+    applySessionFilters();
 
   } catch (err) {
     loadingEl.classList.add('hidden');
     showToast('Gagal memuat sesi: ' + err.message, 'error');
   }
+}
+
+function applySessionFilters() {
+  const emptyEl   = document.getElementById('sessions-empty');
+  const tableWrap = document.getElementById('sessions-table-wrap');
+  const cardsWrap = document.getElementById('sessions-cards');
+  const q = (document.getElementById('filter-session-search')?.value || '').trim().toLowerCase();
+  const statusVal = document.getElementById('filter-session-status')?.value || '';
+
+  const filtered = sessions.filter((s) => {
+    const wf = deriveWorkflowStatusClient(s);
+    if (statusVal && wf !== statusVal) return false;
+    if (q) {
+      const hay = `${s.client_name || ''} ${s.folder_id || ''} ${s.short_slug || ''}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  if (!filtered.length) {
+    tableWrap.classList.add('hidden');
+    cardsWrap.classList.add('hidden');
+    emptyEl.classList.remove('hidden');
+    return;
+  }
+
+  emptyEl.classList.add('hidden');
+  renderTable(filtered);
+  renderCards(filtered);
+  tableWrap.classList.remove('hidden');
+  cardsWrap.classList.remove('hidden');
 }
 
 // ── Show share link modal ─────────────────────────────────────────
@@ -782,6 +842,109 @@ document.querySelectorAll('.modal-close').forEach(btn => {
   });
 
 document.getElementById('btn-created-done').addEventListener('click', closeAllModals);
+
+const filterSearchEl = document.getElementById('filter-session-search');
+const filterStatusEl = document.getElementById('filter-session-status');
+if (filterSearchEl) filterSearchEl.addEventListener('input', applySessionFilters);
+if (filterStatusEl) filterStatusEl.addEventListener('change', applySessionFilters);
+
+// ── Preview & Kirim Pesan Sesi (DELIVERY / EDIT / SELESAI) ───────
+let currentDeliveryTarget = { uuid: null, templateType: 'DELIVERY' };
+
+async function openSendDeliveryModal(uuid, templateType) {
+  currentDeliveryTarget = { uuid, templateType };
+  const titleEl = document.getElementById('delivery-modal-title');
+  const badgeEl = document.getElementById('delivery-type-badge');
+  const alertEl = document.getElementById('delivery-eligibility-alert');
+  const phoneEl = document.getElementById('delivery-recipient-phone');
+  const msgEl = document.getElementById('delivery-message-preview');
+  const btnSend = document.getElementById('btn-confirm-send-delivery');
+  const histEl = document.getElementById('delivery-history-list');
+
+  if (!badgeEl || !msgEl) return;
+  badgeEl.textContent = templateType;
+  alertEl.classList.add('hidden');
+  msgEl.value = 'Memuat preview pesan...';
+  histEl.innerHTML = '<div>Memuat riwayat...</div>';
+  btnSend.disabled = true;
+
+  openModal('modal-send-delivery');
+
+  try {
+    const [prevRes, histRes] = await Promise.all([
+      apiFetch(`/api/sessions/${uuid}/preview-message`, {
+        method: 'POST',
+        body: JSON.stringify({ templateType }),
+      }),
+      apiFetch(`/api/sessions/${uuid}/deliveries`),
+    ]);
+
+    const prevData = await prevRes.json();
+    if (!prevRes.ok) throw new Error(prevData.error || 'Gagal memuat preview');
+
+    titleEl.textContent = prevData.label || 'Kirim Pesan Sesi';
+    phoneEl.value = prevData.recipientPhone || '';
+    msgEl.value = prevData.message || '';
+
+    if (!prevData.eligible) {
+      alertEl.textContent = prevData.reason || 'Sesi belum memenuhi syarat untuk mengirim template ini.';
+      alertEl.classList.remove('hidden');
+      btnSend.disabled = true;
+    } else {
+      alertEl.classList.add('hidden');
+      btnSend.disabled = false;
+    }
+
+    const histRows = await histRes.json();
+    if (!histRes.ok || !Array.isArray(histRows) || !histRows.length) {
+      histEl.innerHTML = '<div class="opacity-70">Belum ada riwayat pengiriman untuk sesi ini.</div>';
+    } else {
+      histEl.innerHTML = histRows.map((h) => {
+        const ok = h.status === 'terkirim';
+        const badge = ok
+          ? '<span class="text-emerald-400 font-semibold">Terkirim</span>'
+          : '<span class="text-red-400 font-semibold">Gagal</span>';
+        return `<div class="flex items-center justify-between gap-2 p-2 rounded bg-surface-container-low border border-outline-variant/20">
+          <div><span class="font-semibold text-on-surface">${escHtml(h.template_type)}</span> → ${escHtml(h.recipient_phone || '-')}</div>
+          <div class="text-right">${badge} • ${formatDate(h.sent_at)}</div>
+        </div>`;
+      }).join('');
+    }
+  } catch (err) {
+    alertEl.textContent = err.message;
+    alertEl.classList.remove('hidden');
+  }
+}
+window.openSendDeliveryModal = openSendDeliveryModal;
+
+const btnConfirmSendDelivery = document.getElementById('btn-confirm-send-delivery');
+if (btnConfirmSendDelivery) {
+  btnConfirmSendDelivery.addEventListener('click', async () => {
+    const { uuid, templateType } = currentDeliveryTarget;
+    if (!uuid) return;
+    const phone = document.getElementById('delivery-recipient-phone').value.trim();
+    const customMessage = document.getElementById('delivery-message-preview').value.trim();
+    const spinner = document.getElementById('btn-send-delivery-spinner');
+    btnConfirmSendDelivery.disabled = true;
+    spinner.classList.remove('hidden');
+
+    try {
+      const res = await apiFetch(`/api/sessions/${uuid}/send-message`, {
+        method: 'POST',
+        body: JSON.stringify({ templateType, recipientPhone: phone, customMessage }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Gagal mengirim pesan');
+      showToast(data.message || 'Pesan berhasil dikirim!', 'success');
+      closeModal('modal-send-delivery');
+    } catch (err) {
+      showToast(err.message, 'error');
+    } finally {
+      btnConfirmSendDelivery.disabled = false;
+      spinner.classList.add('hidden');
+    }
+  });
+}
 
 // ── Initial load ──────────────────────────────────────────────────
 loadStats();

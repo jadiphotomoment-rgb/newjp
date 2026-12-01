@@ -1,37 +1,49 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Upload Bukti Transfer DP — Jadiphoto.Moment</title>
-  <meta name="description" content="Upload bukti transfer Down Payment untuk konfirmasi booking sesi foto Jadiphoto.Moment.">
+  <meta name="description"
+    content="Upload bukti transfer Down Payment untuk konfirmasi booking sesi foto Jadiphoto.Moment.">
 
   <!-- Open Graph / Link Preview Tags -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Jadiphoto.Moment">
   <meta property="og:title" content="Upload Bukti Transfer DP — Jadiphoto.Moment">
-  <meta property="og:description" content="Upload bukti transfer Down Payment untuk konfirmasi booking sesi foto Jadiphoto.Moment.">
+  <meta property="og:description"
+    content="Upload bukti transfer Down Payment untuk konfirmasi booking sesi foto Jadiphoto.Moment.">
   <meta property="og:image" content="/og-preview.png">
 
   <!-- Twitter Card Tags -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Upload Bukti Transfer DP — Jadiphoto.Moment">
-  <meta name="twitter:description" content="Upload bukti transfer Down Payment untuk konfirmasi booking sesi foto Jadiphoto.Moment.">
+  <meta name="twitter:description"
+    content="Upload bukti transfer Down Payment untuk konfirmasi booking sesi foto Jadiphoto.Moment.">
   <meta name="twitter:image" content="/og-preview.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="/css/style.css?v=3">
   <script src="/js/theme.js?v=3"></script>
   <style>
     .upload-page {
       min-height: 100vh;
-      display: flex; flex-direction: column;
-      align-items: center; justify-content: flex-start;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
       padding: 0 var(--sp-5) var(--sp-10);
     }
-    .upload-wrap { width: 100%; max-width: 560px; }
+
+    .upload-wrap {
+      width: 100%;
+      max-width: 560px;
+    }
 
     .booking-summary {
       background: var(--bg-card);
@@ -41,38 +53,76 @@
       margin-bottom: var(--sp-5);
       animation: fadeUp 0.3s ease;
     }
+
     .booking-summary-header {
-      display: flex; align-items: center; gap: var(--sp-3);
+      display: flex;
+      align-items: center;
+      gap: var(--sp-3);
       margin-bottom: var(--sp-5);
     }
+
     .booking-cat-dot {
-      width: 12px; height: 12px; border-radius: 50%;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
       flex-shrink: 0;
     }
+
     .booking-cat-label {
-      font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
       letter-spacing: 0.07em;
     }
+
     .summary-grid {
-      display: grid; grid-template-columns: 1fr 1fr;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: var(--sp-4);
     }
-    .summary-item .label { font-size: 0.72rem; color: var(--text-3); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 3px; }
-    .summary-item .value { font-size: 0.93rem; font-weight: 600; color: var(--text-0); }
+
+    .summary-item .label {
+      font-size: 0.72rem;
+      color: var(--text-3);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 3px;
+    }
+
+    .summary-item .value {
+      font-size: 0.93rem;
+      font-weight: 600;
+      color: var(--text-0);
+    }
 
     .dp-banner {
-      background: linear-gradient(135deg, rgba(34,211,116,0.12), rgba(34,211,116,0.06));
-      border: 1px solid rgba(34,211,116,0.30);
+      background: linear-gradient(135deg, rgba(34, 211, 116, 0.12), rgba(34, 211, 116, 0.06));
+      border: 1px solid rgba(34, 211, 116, 0.30);
       border-radius: var(--r-lg);
       padding: var(--sp-5);
       text-align: center;
       margin-bottom: var(--sp-5);
     }
-    .dp-banner .dp-label { font-size: 0.8rem; color: var(--text-2); margin-bottom: var(--sp-1); }
-    .dp-banner .dp-amount {
-      font-family: 'Outfit', sans-serif; font-size: 2rem; font-weight: 900; color: var(--green);
+
+    .dp-banner .dp-label {
+      font-size: 0.8rem;
+      color: var(--text-2);
+      margin-bottom: var(--sp-1);
     }
-    .dp-banner .dp-note { font-size: 0.75rem; color: var(--text-3); margin-top: var(--sp-1); }
+
+    .dp-banner .dp-amount {
+      font-family: 'Outfit', sans-serif;
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--green);
+    }
+
+    .dp-banner .dp-note {
+      font-size: 0.75rem;
+      color: var(--text-3);
+      margin-top: var(--sp-1);
+    }
 
     .upload-card {
       background: var(--bg-card);
@@ -81,11 +131,19 @@
       padding: var(--sp-6);
       animation: fadeUp 0.35s ease;
     }
+
     .upload-card h2 {
-      font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 1.1rem;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
       margin-bottom: var(--sp-2);
     }
-    .upload-card > p { font-size: 0.85rem; color: var(--text-2); margin-bottom: var(--sp-5); }
+
+    .upload-card>p {
+      font-size: 0.85rem;
+      color: var(--text-2);
+      margin-bottom: var(--sp-5);
+    }
 
     .dropzone {
       border: 2px dashed var(--border);
@@ -104,31 +162,58 @@
       width: 100%;
       box-sizing: border-box;
     }
-    .dropzone:hover, .dropzone.drag-over {
+
+    .dropzone:hover,
+    .dropzone.drag-over {
       border-color: var(--purple);
-      background: rgba(124,109,250,0.06);
+      background: rgba(124, 109, 250, 0.06);
     }
+
     .dropzone * {
       pointer-events: none;
     }
+
     .dropzone input[type=file] {
-      position: absolute; inset: 0; opacity: 0; cursor: pointer;
-      width: 100%; height: 100%;
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
       z-index: 20;
       pointer-events: auto !important;
       display: block;
     }
-    .dropzone-icon { font-size: 2.2rem; margin-bottom: var(--sp-2); }
-    .dropzone-text { font-weight: 600; color: var(--text-1); margin-bottom: var(--sp-1); font-size: 0.9rem; }
-    .dropzone-hint { font-size: 0.75rem; color: var(--text-3); }
+
+    .dropzone-icon {
+      font-size: 2.2rem;
+      margin-bottom: var(--sp-2);
+    }
+
+    .dropzone-text {
+      font-weight: 600;
+      color: var(--text-1);
+      margin-bottom: var(--sp-1);
+      font-size: 0.9rem;
+    }
+
+    .dropzone-hint {
+      font-size: 0.75rem;
+      color: var(--text-3);
+    }
+
     .dropzone-btn-pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      margin-top: 8px; padding: 6px 14px;
-      font-size: 0.78rem; font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      padding: 6px 14px;
+      font-size: 0.78rem;
+      font-weight: 600;
       border-radius: 999px;
-      background: rgba(124,109,250,0.12);
+      background: rgba(124, 109, 250, 0.12);
       color: var(--purple);
-      border: 1px solid rgba(124,109,250,0.3);
+      border: 1px solid rgba(124, 109, 250, 0.3);
     }
 
     /* Mobile First & Responsive Breakpoints */
@@ -136,35 +221,45 @@
       .upload-page {
         padding: 0 10px 32px !important;
       }
+
       .upload-wrap {
         width: 100% !important;
         max-width: 100% !important;
       }
-      .booking-summary, .upload-card {
+
+      .booking-summary,
+      .upload-card {
         padding: 16px 12px !important;
         border-radius: 14px !important;
       }
+
       .summary-grid {
         grid-template-columns: 1fr !important;
         gap: 10px !important;
       }
+
       .dp-banner {
         padding: 12px 10px !important;
       }
+
       .dp-banner .dp-amount {
         font-size: 1.55rem !important;
       }
+
       .dropzone {
         padding: 16px 10px !important;
         min-height: 125px !important;
       }
+
       .dropzone-icon {
         font-size: 1.8rem !important;
         margin-bottom: 4px !important;
       }
+
       .dropzone-text {
         font-size: 0.84rem !important;
       }
+
       .file-preview {
         padding: 10px !important;
         gap: 10px !important;
@@ -175,7 +270,11 @@
       display: none;
       margin-top: var(--sp-4);
     }
-    .upload-progress.show { display: block; }
+
+    .upload-progress.show {
+      display: block;
+    }
+
     .progress-bar-wrap {
       background: var(--bg-2);
       border-radius: 999px;
@@ -183,12 +282,14 @@
       overflow: hidden;
       margin-bottom: var(--sp-2);
     }
+
     .progress-bar-fill {
       height: 100%;
       background: linear-gradient(90deg, var(--purple), var(--green));
       border-radius: 999px;
       transition: width 0.3s ease;
     }
+
     .progress-label {
       font-size: 0.78rem;
       color: var(--text-3);
@@ -197,23 +298,55 @@
 
     .file-preview {
       display: none;
-      align-items: center; gap: var(--sp-4);
+      align-items: center;
+      gap: var(--sp-4);
       padding: var(--sp-4) var(--sp-5);
-      background: rgba(124,109,250,0.06);
-      border: 1px solid rgba(124,109,250,0.25);
+      background: rgba(124, 109, 250, 0.06);
+      border: 1px solid rgba(124, 109, 250, 0.25);
       border-radius: var(--r-lg);
       margin-top: var(--sp-4);
     }
-    .file-preview.show { display: flex; }
+
+    .file-preview.show {
+      display: flex;
+    }
+
     .file-preview-thumb {
-      width: 56px; height: 56px; border-radius: var(--r);
-      object-fit: cover; background: var(--bg-2);
+      width: 56px;
+      height: 56px;
+      border-radius: var(--r);
+      object-fit: cover;
+      background: var(--bg-2);
       flex-shrink: 0;
     }
-    .file-preview-info { flex: 1; min-width: 0; }
-    .file-preview-name { font-size: 0.85rem; font-weight: 600; color: var(--text-0); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .file-preview-size { font-size: 0.75rem; color: var(--text-3); }
-    .file-preview-remove { background: none; border: none; color: var(--red); font-size: 1.1rem; flex-shrink: 0; cursor: pointer; }
+
+    .file-preview-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .file-preview-name {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-0);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .file-preview-size {
+      font-size: 0.75rem;
+      color: var(--text-3);
+    }
+
+    .file-preview-remove {
+      background: none;
+      border: none;
+      color: var(--red);
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
 
     .transfer-info {
       background: var(--bg-2);
@@ -222,24 +355,58 @@
       padding: var(--sp-5);
       margin-bottom: var(--sp-5);
     }
-    .transfer-info h3 { font-size: 0.85rem; font-weight: 700; margin-bottom: var(--sp-3); }
-    .transfer-info p { font-size: 0.82rem; color: var(--text-2); line-height: 1.7; }
+
+    .transfer-info h3 {
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: var(--sp-3);
+    }
+
+    .transfer-info p {
+      font-size: 0.82rem;
+      color: var(--text-2);
+      line-height: 1.7;
+    }
+
     .transfer-account {
-      font-size: 0.9rem; font-weight: 700; color: var(--text-0);
-      background: var(--bg-input); border-radius: var(--r);
-      padding: var(--sp-3) var(--sp-4); margin: var(--sp-3) 0;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-0);
+      background: var(--bg-input);
+      border-radius: var(--r);
+      padding: var(--sp-3) var(--sp-4);
+      margin: var(--sp-3) 0;
       font-family: monospace;
     }
 
     .success-state {
-      text-align: center; padding: var(--sp-8);
+      text-align: center;
+      padding: var(--sp-8);
       animation: fadeUp 0.4s ease;
     }
-    .success-state .success-icon { font-size: 4rem; margin-bottom: var(--sp-4); }
-    .success-state h2 { font-family: 'Outfit', sans-serif; font-size: 1.5rem; font-weight: 800; margin-bottom: var(--sp-3); }
-    .success-state p { color: var(--text-2); font-size: 0.9rem; line-height: 1.7; max-width: 380px; margin: 0 auto var(--sp-5); }
+
+    .success-state .success-icon {
+      font-size: 4rem;
+      margin-bottom: var(--sp-4);
+    }
+
+    .success-state h2 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: var(--sp-3);
+    }
+
+    .success-state p {
+      color: var(--text-2);
+      font-size: 0.9rem;
+      line-height: 1.7;
+      max-width: 380px;
+      margin: 0 auto var(--sp-5);
+    }
   </style>
 </head>
+
 <body>
   <div class="bg-mesh" aria-hidden="true"></div>
 
@@ -276,7 +443,8 @@
     <div id="confirmed-state" class="state-screen hidden">
       <div class="state-icon">✅</div>
       <h2 class="state-title">Booking Sudah Dikonfirmasi!</h2>
-      <p class="state-desc">Booking Anda telah dikonfirmasi dan tanggal sudah terkunci. Kami akan menghubungi Anda sebelum hari H.</p>
+      <p class="state-desc">Booking Anda telah dikonfirmasi dan tanggal sudah terkunci. Kami akan menghubungi Anda
+        sebelum hari H.</p>
     </div>
 
     <!-- Main upload UI -->
@@ -287,13 +455,26 @@
         <div class="booking-summary-header">
           <div class="booking-cat-dot" id="cat-dot"></div>
           <span class="booking-cat-label" id="cat-label">—</span>
-          <span style="font-size:0.75rem; color:var(--text-3); margin-left:auto;">Booking #<span id="booking-id-display">—</span></span>
+          <span style="font-size:0.75rem; color:var(--text-3); margin-left:auto;">Booking #<span
+              id="booking-id-display">—</span></span>
         </div>
         <div class="summary-grid">
-          <div class="summary-item"><div class="label">Nama Klien</div><div class="value" id="sum-name">—</div></div>
-          <div class="summary-item"><div class="label">No. WhatsApp</div><div class="value" id="sum-phone">—</div></div>
-          <div class="summary-item"><div class="label">Tanggal Acara</div><div class="value" id="sum-date">—</div></div>
-          <div class="summary-item"><div class="label">Lokasi</div><div class="value" id="sum-location">—</div></div>
+          <div class="summary-item">
+            <div class="label">Nama Klien</div>
+            <div class="value" id="sum-name">—</div>
+          </div>
+          <div class="summary-item">
+            <div class="label">No. WhatsApp</div>
+            <div class="value" id="sum-phone">—</div>
+          </div>
+          <div class="summary-item">
+            <div class="label">Tanggal Acara</div>
+            <div class="value" id="sum-date">—</div>
+          </div>
+          <div class="summary-item">
+            <div class="label">Lokasi</div>
+            <div class="value" id="sum-location">—</div>
+          </div>
         </div>
       </div>
 
@@ -320,14 +501,12 @@
             box-shadow: 0 4px 20px rgba(0,0,0,0.15);
             max-width: 100%;
           ">
-            <img
-              src="/img/Qris Jadiphoto.webp"
-              alt="QRIS Jadiphoto.Moment"
-              style="max-width: 100%; width: min(200px, 60vw); height: auto; object-fit: contain; display: block; margin: 0 auto;"
-            />
+            <img src="/img/Qris Jadiphoto.webp" alt="QRIS Jadiphoto.Moment"
+              style="max-width: 100%; width: min(200px, 60vw); height: auto; object-fit: contain; display: block; margin: 0 auto;" />
           </div>
           <div style="margin-top: var(--sp-3);">
-            <a href="/img/Qris Jadiphoto.png" download="QRIS_Jadiphoto.png" class="btn btn-outline btn-sm" style="display: inline-flex; align-items: center; gap: 8px;">
+            <a href="/img/Qris Jadiphoto.png" download="QRIS_Jadiphoto.png" class="btn btn-outline btn-sm"
+              style="display: inline-flex; align-items: center; gap: 8px;">
               <span aria-hidden="true">⬇️</span> Download QRIS
             </a>
           </div>
@@ -338,18 +517,21 @@
             font-weight: 600;
           ">✅ Berlaku untuk semua bank & e-wallet (GoPay, OVO, Dana, ShopeePay, dll.)</div>
         </div>
-        <p>Setelah pembayaran berhasil, <strong>screenshot/foto bukti pembayaran</strong> dan upload di bawah ini. Admin akan memverifikasi dalam 1×24 jam.</p>
+        <p>Setelah pembayaran berhasil, <strong>screenshot/foto bukti pembayaran</strong> dan upload di bawah ini. Admin
+          akan memverifikasi dalam 1×24 jam.</p>
       </div>
 
       <!-- Upload section -->
       <div class="upload-card">
         <h2>📤 Upload Bukti Transfer</h2>
-        <p>Upload foto atau PDF bukti transfer DP Anda. Pastikan nominal, tanggal, dan rekening tujuan terlihat jelas.</p>
+        <p>Upload foto atau PDF bukti transfer DP Anda. Pastikan nominal, tanggal, dan rekening tujuan terlihat jelas.
+        </p>
 
         <div id="upload-alert" class="alert alert-error hidden" role="alert"></div>
 
         <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Area upload bukti transfer">
-          <input type="file" id="proof-file" accept="image/jpeg,image/png,image/webp,application/pdf" aria-label="Pilih file bukti transfer">
+          <input type="file" id="proof-file" accept="image/jpeg,image/png,image/webp,application/pdf"
+            aria-label="Pilih file bukti transfer">
           <div class="dropzone-icon">📎</div>
           <div class="dropzone-text">Klik atau drag &amp; drop file di sini</div>
           <div class="dropzone-hint">JPG, PNG, WebP, PDF — Maks 5MB</div>
@@ -373,7 +555,8 @@
           <div class="progress-label" id="progress-label">Mempersiapkan upload...</div>
         </div>
 
-        <button class="btn btn-primary" style="width:100%; margin-top:var(--sp-5); padding:14px;" id="btn-upload" disabled>
+        <button class="btn btn-primary" style="width:100%; margin-top:var(--sp-5); padding:14px;" id="btn-upload"
+          disabled>
           <span id="btn-upload-text">Upload Bukti Transfer</span>
           <div id="btn-upload-spinner" class="spinner hidden" aria-hidden="true"></div>
         </button>
@@ -384,7 +567,8 @@
     <div class="success-state hidden" id="success-state">
       <div class="success-icon">🎉</div>
       <h2>Bukti Transfer Terkirim!</h2>
-      <p>Bukti transfer DP Anda sudah kami terima dan sedang dalam proses verifikasi. Admin akan menghubungi Anda melalui WhatsApp setelah diverifikasi.</p>
+      <p>Bukti transfer DP Anda sudah kami terima dan sedang dalam proses verifikasi. Admin akan menghubungi Anda
+        melalui WhatsApp setelah diverifikasi.</p>
       <div class="alert alert-success" style="max-width:380px; margin:0 auto var(--sp-5);">
         ✅ Notifikasi akan dikirim ke nomor WhatsApp Anda dalam 1×24 jam
       </div>
@@ -401,23 +585,24 @@
       el.className = 'toast toast-' + type;
       el.textContent = msg;
       document.getElementById('toast-container').appendChild(el);
-      requestAnimationFrame(function() { requestAnimationFrame(function() { el.classList.add('show'); }); });
-      setTimeout(function() { el.classList.remove('show'); setTimeout(function() { el.remove(); }, 300); }, 4000);
+      requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('show'); }); });
+      setTimeout(function () { el.classList.remove('show'); setTimeout(function () { el.remove(); }, 300); }, 4000);
     }
 
-    var params    = new URLSearchParams(location.search);
+    var params = new URLSearchParams(location.search);
     var bookingId = params.get('booking');
+    var bookingToken = params.get('token') || '';
 
-    if (!bookingId) {
+    if (!bookingId || !bookingToken) {
       document.getElementById('loading-state').classList.add('hidden');
       document.getElementById('error-state').classList.remove('hidden');
     } else {
-      loadBooking(bookingId);
+      loadBooking(bookingId, bookingToken);
     }
 
-    async function loadBooking(id) {
+    async function loadBooking(id, token) {
       try {
-        var res = await fetch('/api/bookings/' + id);
+        var res = await fetch('/api/bookings/' + encodeURIComponent(id) + '?token=' + encodeURIComponent(token));
         if (!res.ok) throw new Error();
         var booking = await res.json();
 
@@ -458,15 +643,15 @@
     }
 
     var selectedFile = null;
-    var fileInput  = document.getElementById('proof-file');
-    var dropzone   = document.getElementById('dropzone');
-    var preview    = document.getElementById('file-preview');
-    var uploadBtn  = document.getElementById('btn-upload');
+    var fileInput = document.getElementById('proof-file');
+    var dropzone = document.getElementById('dropzone');
+    var preview = document.getElementById('file-preview');
+    var uploadBtn = document.getElementById('btn-upload');
 
-    fileInput.addEventListener('change', function() { handleFile(fileInput.files[0]); });
-    dropzone.addEventListener('dragover', function(e) { e.preventDefault(); dropzone.classList.add('drag-over'); });
-    dropzone.addEventListener('dragleave', function() { dropzone.classList.remove('drag-over'); });
-    dropzone.addEventListener('drop', function(e) {
+    fileInput.addEventListener('change', function () { handleFile(fileInput.files[0]); });
+    dropzone.addEventListener('dragover', function (e) { e.preventDefault(); dropzone.classList.add('drag-over'); });
+    dropzone.addEventListener('dragleave', function () { dropzone.classList.remove('drag-over'); });
+    dropzone.addEventListener('drop', function (e) {
       e.preventDefault(); dropzone.classList.remove('drag-over');
       if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
     });
@@ -483,7 +668,7 @@
 
       if (file.type.startsWith('image/')) {
         var reader = new FileReader();
-        reader.onload = function(e) { document.getElementById('preview-thumb').src = e.target.result; };
+        reader.onload = function (e) { document.getElementById('preview-thumb').src = e.target.result; };
         reader.readAsDataURL(file);
         document.getElementById('preview-thumb').style.display = 'block';
       } else {
@@ -495,19 +680,19 @@
       uploadBtn.disabled = false;
     }
 
-    document.getElementById('btn-remove-file').addEventListener('click', function() {
+    document.getElementById('btn-remove-file').addEventListener('click', function () {
       selectedFile = null;
       fileInput.value = '';
       preview.classList.remove('show');
       uploadBtn.disabled = true;
     });
 
-    uploadBtn.addEventListener('click', async function() {
+    uploadBtn.addEventListener('click', async function () {
       if (!selectedFile || !bookingId) return;
 
-      var alertEl       = document.getElementById('upload-alert');
-      var progressEl    = document.getElementById('upload-progress');
-      var progressBar   = document.getElementById('progress-bar');
+      var alertEl = document.getElementById('upload-alert');
+      var progressEl = document.getElementById('upload-progress');
+      var progressBar = document.getElementById('progress-bar');
       var progressLabel = document.getElementById('progress-label');
 
       alertEl.classList.add('hidden');
@@ -539,8 +724,8 @@
         // Server-side proxy: browser → /api/upload/file → Vercel Blob (NO CORS)
         var formData = new FormData();
         formData.append('file', selectedFile);
-        formData.append('pathname', pathname);
         formData.append('bookingId', bookingId);
+        formData.append('bookingToken', bookingToken);
         formData.append('fileType', 'payment_proof');
 
         var uploadRes = await fetch('/api/upload/file', {
@@ -551,24 +736,25 @@
         setProgress(70, 'Memproses...');
 
         if (!uploadRes.ok) {
-          var errData = await uploadRes.json().catch(function() { return {}; });
+          var errData = await uploadRes.json().catch(function () { return {}; });
           if (uploadRes.status === 500) {
             return setError('Fitur upload sementara tidak tersedia. Silakan hubungi admin untuk konfirmasi DP Anda.');
           }
           return setError(errData.error || 'Gagal mengunggah file. Silakan coba lagi.');
         }
 
-        var result  = await uploadRes.json();
+        var result = await uploadRes.json();
         var blobUrl = result.url;
         if (!blobUrl) throw new Error('Upload selesai tetapi URL file tidak diperoleh.');
 
         setProgress(90, 'Menyimpan data...');
-        var saveRes = await fetch('/api/bookings/' + bookingId + '/upload-dp', {
+        var saveRes = await fetch('/api/bookings/' + encodeURIComponent(bookingId) + '/upload-dp', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            blobUrl:  blobUrl,
-            blobKey:  pathname,
+            token: bookingToken,
+            blobUrl: blobUrl,
+            blobKey: result.pathname || pathname,
             fileName: selectedFile.name,
             mimeType: selectedFile.type,
             fileSize: selectedFile.size,
@@ -581,7 +767,7 @@
         }
 
         setProgress(100, 'Selesai!');
-        setTimeout(function() {
+        setTimeout(function () {
           document.getElementById('upload-main').classList.add('hidden');
           document.getElementById('success-state').classList.remove('hidden');
           toast('Bukti transfer berhasil dikirim! ✅', 'success');
@@ -594,4 +780,5 @@
     });
   </script>
 </body>
+
 </html>

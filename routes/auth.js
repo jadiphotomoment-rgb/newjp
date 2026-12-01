@@ -9,25 +9,17 @@ const db = require('../database');
 const auth = require('../middleware/auth');
 const { getPermissionsForRole } = require('../constants/permissions');
 const { invalidateUserState } = require('../utils/tokenVersionCache');
+const {
+  getTrustedClientIp,
+  isRateLimited,
+  recordFailedAttempt,
+  resetAttempts,
+} = require('../utils/loginRateLimit');
+const { getJwtSecret } = require('../config/secrets');
 
-const JWT_SECRET = process.env.JWT_SECRET || 'fallback_secret_change_me';
 const ACCESS_TOKEN_TTL = '24h'; // Sesi aktif tepat 24 jam sejak login
 const SESSION_EXPIRES_IN_SEC = 86400; // 24 jam dalam detik (24 * 3600)
 const REFRESH_TOKEN_DAYS = 7;
-
-// In-memory IP rate limiter sederhana untuk pencegahan brute force
-const ipRateMap = new Map();
-function checkIpRateLimit(ip) {
-  const now = Date.now();
-  const entry = ipRateMap.get(ip) || { count: 0, resetAt: now + 15 * 60 * 1000 };
-  if (now > entry.resetAt) {
-    entry.count = 0;
-    entry.resetAt = now + 15 * 60 * 1000;
-  }
-  entry.count++;
-  ipRateMap.set(ip, entry);
-  return entry.count <= 30; // maks 30 request login per 15 menit per IP
-}
 
 // Helper untuk membaca cookies dari header tanpa dependensi tambahan
 function parseCookies(cookieHeader) {
@@ -46,13 +38,19 @@ function hashToken(rawToken) {
 
 // ── POST /api/auth/login ──────────────────────────────────────
 router.post('/login', async (req, res) => {
-  const ip = req.ip || req.connection.remoteAddress;
-  if (!checkIpRateLimit(ip)) {
-    return res.status(429).json({ error: 'Terlalu banyak permintaan login. Silakan tunggu 15 menit.' });
-  }
-
+  const ip = getTrustedClientIp(req);
   const { email, username, password } = req.body;
   const identifier = (email || username || '').trim().toLowerCase();
+
+  const rateStatus = isRateLimited(ip, identifier);
+  if (rateStatus.limited) {
+    const waitMinutes = Math.max(1, Math.ceil(rateStatus.retryAfterSeconds / 60));
+    res.set('Retry-After', String(rateStatus.retryAfterSeconds));
+    return res.status(429).json({
+      error: `Terlalu banyak percobaan login yang gagal. Silakan tunggu sekitar ${waitMinutes} menit sebelum mencoba lagi.`,
+      retryAfter: rateStatus.retryAfterSeconds,
+    });
+  }
 
   if (!identifier || !password) {
     return res.status(400).json({ error: 'Email/username dan password wajib diisi' });
@@ -82,6 +80,7 @@ router.post('/login', async (req, res) => {
     const isValid = user && user.is_active && bcrypt.compareSync(password, user.password_hash);
 
     if (!isValid) {
+      recordFailedAttempt(ip, identifier);
       if (user) {
         const nextAttempts = (user.failed_attempts || 0) + 1;
         const lockClause = nextAttempts >= 5
@@ -95,13 +94,14 @@ router.post('/login', async (req, res) => {
       return res.status(401).json({ error: 'Email atau password salah' });
     }
 
-    // Login sukses: reset failed_attempts & update last_login_at
+    // Login sukses: reset counter rate limit & failed_attempts
+    resetAttempts(ip, identifier);
     await db.query(
       'UPDATE users SET failed_attempts = 0, locked_until = NULL, last_login_at = now() WHERE id = $1',
       [user.id]
     );
 
-    // Buat Access Token (15 menit)
+    // Buat Access Token
     const accessToken = jwt.sign(
       {
         sub: user.id,
@@ -110,7 +110,7 @@ router.post('/login', async (req, res) => {
         email: user.email,
         token_version: user.token_version
       },
-      JWT_SECRET,
+      getJwtSecret(),
       { expiresIn: ACCESS_TOKEN_TTL }
     );
 
@@ -134,6 +134,13 @@ router.post('/login', async (req, res) => {
       sameSite: 'strict',
       path: '/api/auth',
       maxAge: REFRESH_TOKEN_DAYS * 24 * 60 * 60 * 1000
+    });
+    res.cookie('sf_access', accessToken, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax',
+      path: '/',
+      maxAge: SESSION_EXPIRES_IN_SEC * 1000
     });
 
     res.json({
@@ -258,7 +265,7 @@ router.post('/refresh', async (req, res) => {
         email: user.email,
         token_version: user.token_version
       },
-      JWT_SECRET,
+      getJwtSecret(),
       { expiresIn: ACCESS_TOKEN_TTL }
     );
 
@@ -269,6 +276,13 @@ router.post('/refresh', async (req, res) => {
       sameSite: 'strict',
       path: '/api/auth',
       maxAge: REFRESH_TOKEN_DAYS * 24 * 60 * 60 * 1000
+    });
+    res.cookie('sf_access', accessToken, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax',
+      path: '/',
+      maxAge: SESSION_EXPIRES_IN_SEC * 1000
     });
 
     res.json({
@@ -311,6 +325,7 @@ router.post('/logout', async (req, res) => {
   }
 
   res.clearCookie('refreshToken', { path: '/api/auth' });
+  res.clearCookie('sf_access', { path: '/' });
   res.json({ message: 'Berhasil logout' });
 });
 
@@ -364,7 +379,7 @@ router.post('/change-password', auth, async (req, res) => {
         email: user.email,
         token_version: newTokenVersion
       },
-      JWT_SECRET,
+      getJwtSecret(),
       { expiresIn: ACCESS_TOKEN_TTL }
     );
 

@@ -16,10 +16,51 @@
  */
 
 const express = require('express');
-const router  = express.Router();
-const multer  = require('multer');
-const db      = require('../database');
-const auth    = require('../middleware/auth');
+const router = express.Router();
+const path = require('path');
+const crypto = require('crypto');
+const multer = require('multer');
+const db = require('../database');
+const auth = require('../middleware/auth');
+const { verifyAdminSession } = require('../middleware/adminSecurity');
+
+async function authorizeUploadRequest(req, explicitBookingId) {
+  const adminSession = await verifyAdminSession(req);
+  if (adminSession) return { ok: true, isAdmin: true };
+
+  const bookingIdRaw = explicitBookingId || req.body?.bookingId || req.query?.bookingId || req.headers['x-booking-id'];
+  const bookingToken = String(req.body?.bookingToken || req.body?.token || req.query?.token || req.headers['x-booking-token'] || '').trim();
+  const pelunasanToken = String(req.body?.pelunasanToken || req.query?.pelunasanToken || req.headers['x-pelunasan-token'] || '').trim();
+
+  if (bookingIdRaw && bookingToken) {
+    const bId = parseInt(bookingIdRaw, 10);
+    if (!isNaN(bId)) {
+      const { rows } = await db.query('SELECT public_token FROM bookings WHERE id = $1', [bId]);
+      const expected = rows[0]?.public_token;
+      if (expected) {
+        const a = Buffer.from(bookingToken, 'utf8');
+        const b = Buffer.from(String(expected), 'utf8');
+        if (a.length === b.length && crypto.timingSafeEqual(a, b)) {
+          return { ok: true, isAdmin: false, bookingId: bId };
+        }
+      }
+    }
+    return { ok: false, status: 403, error: 'Token booking tidak valid untuk upload' };
+  }
+
+  if (pelunasanToken && pelunasanToken.length >= 32) {
+    const { rows } = await db.query(
+      "SELECT id, booking_id, status FROM pelunasan WHERE token = $1 AND status IN ('sent', 'rejected')",
+      [pelunasanToken]
+    );
+    if (rows[0]) {
+      return { ok: true, isAdmin: false, bookingId: rows[0].booking_id };
+    }
+    return { ok: false, status: 403, error: 'Token pelunasan tidak valid atau sudah selesai' };
+  }
+
+  return { ok: false, status: 401, error: 'Autentikasi atau token upload yang valid diperlukan' };
+}
 
 // Multer: simpan file di memory (buffer), max 5MB
 const storage = multer.memoryStorage();
@@ -113,9 +154,15 @@ router.post('/file', uploadMiddleware.single('file'), async (req, res) => {
   }
 
   try {
-    // Tentukan pathname
+    const authz = await authorizeUploadRequest(req);
+    if (!authz.ok) {
+      return res.status(authz.status).json({ error: authz.error });
+    }
+
+    // Generate pathname aman di server (abaikan req.body.pathname dari client)
     const safeOrigName = req.file.originalname.replace(/[^a-zA-Z0-9._-]/g, '_');
-    const pathname = req.body.pathname || `uploads/${Date.now()}-${safeOrigName}`;
+    const ext = path.extname(safeOrigName).toLowerCase();
+    const pathname = `uploads/${Date.now()}-${crypto.randomUUID()}${ext}`;
 
     // Upload ke Vercel Blob (server-to-server, no CORS)
     const blob = await blobPut(pathname, req.file.buffer, {
@@ -189,6 +236,10 @@ router.post('/save-metadata', async (req, res) => {
   }
 
   try {
+    const authz = await authorizeUploadRequest(req, bookingId);
+    if (!authz.ok) {
+      return res.status(authz.status).json({ error: authz.error });
+    }
     const existing = await db.query(
       'SELECT id FROM attachments WHERE file_url = $1 LIMIT 1',
       [blobUrl]
@@ -217,6 +268,10 @@ router.get('/attachments/:bookingId', async (req, res) => {
   if (isNaN(bookingId)) return res.status(400).json({ error: 'ID booking tidak valid' });
 
   try {
+    const authz = await authorizeUploadRequest(req, bookingId);
+    if (!authz.ok) {
+      return res.status(authz.status).json({ error: authz.error });
+    }
     const { rows } = await db.query(
       `SELECT id, booking_id, file_url, blob_key, file_name, file_type, mime_type, file_size, created_at
        FROM attachments WHERE booking_id = $1 ORDER BY created_at DESC`,

@@ -20,7 +20,7 @@ router.get('/', auth, auth.requirePermission('wa_template.manage'), async (req, 
 });
 
 // ── GET /api/wa-templates/:key — get single template by key ────
-router.get('/:key', async (req, res) => {
+router.get('/:key', auth, auth.requirePermission('wa_template.manage'), async (req, res) => {
   try {
     const { rows } = await db.query(
       `SELECT id, key, label, description, template, variables, category, is_active, updated_at
@@ -111,6 +111,43 @@ Kabar gembira! Foto-foto pilihan Anda telah selesai diedit dan siap untuk diundu
 {{drive_url}}
 {{note_section}}
 Terima kasih telah mempercayai layanan fotografi Jadiphoto.Moment! Silakan beri tahu kami jika ada pertanyaan atau kendala unduhan. 📸✨`,
+    },
+    session_delivery: {
+      template: `📸 *Link Sortir Foto — Jadiphoto.Moment*
+
+Halo *{{nama_klien}}*,
+Sesi foto *{{nama_sesi}}* (tanggal *{{tanggal}}*) sudah siap untuk Anda pilih.
+
+🔗 *Link Galeri Sortir:*
+{{link}}
+
+📌 *Instruksi Singkat:*
+1. Buka link di atas dan pilih foto terbaik sesuai kuota paket Anda.
+2. Klik tombol *Kirim Pilihan* jika sudah selesai memilih.
+{{catatan}}
+Terima kasih! 🙏`,
+    },
+    session_edit: {
+      template: `🎨 *Update Proses Edit Foto — Jadiphoto.Moment*
+
+Halo *{{nama_klien}}*,
+Foto pilihan Anda untuk sesi *{{nama_sesi}}* (tanggal *{{tanggal}}*) saat ini sedang dalam proses editing.
+
+🔗 *Link Referensi / Folder Edit:*
+{{link}}
+{{catatan}}
+Kami akan segera mengabari kembali setelah seluruh proses editing selesai. Terima kasih! 📸`,
+    },
+    session_selesai: {
+      template: `🎉 *Hasil Foto Final Siap Diunduh — Jadiphoto.Moment*
+
+Halo *{{nama_klien}}*,
+Kabar gembira! Seluruh foto final untuk sesi *{{nama_sesi}}* (tanggal *{{tanggal}}*) telah selesai dan siap diunduh.
+
+📁 *Link Hasil Final:*
+{{link}}
+{{catatan}}
+Terima kasih telah mempercayai Jadiphoto.Moment untuk mengabadikan momen Anda! ✨`,
     },
     dp_uploaded_admin: {
       template: `📸 *Booking Baru (Jadiphoto.Moment) — DP Masuk!*

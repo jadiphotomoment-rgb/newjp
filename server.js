@@ -9,10 +9,18 @@ const db = require('./database');
 db.init();
 
 const app = express();
+app.disable('x-powered-by');
 app.set('trust proxy', 1);
 const PORT = process.env.PORT || 3000;
+const {
+  ADMIN_BASE,
+  securityHeaders,
+  adminAccessGuard,
+  sendSimple404,
+} = require('./middleware/adminSecurity');
 
 // ── Middleware ────────────────────────────────────────────────
+app.use(securityHeaders);
 app.use(express.json({ limit: '1mb' }));
 app.use(express.urlencoded({ extended: true }));
 app.use(require('./middleware/requestId'));
@@ -26,6 +34,9 @@ app.use((req, res, next) => {
   }
   next();
 });
+
+// Guard halaman & API admin sebelum express.static
+app.use(adminAccessGuard);
 
 // Serve static files from public/ with extensions hidden
 app.use(express.static(path.join(__dirname, 'public'), { extensions: ['html', 'htm'] }));
@@ -56,21 +67,32 @@ app.use('/api/users',                require('./routes/users'));
 app.use('/api/audit',                require('./routes/audit-log'));
 app.use('/api/monitoring',           require('./routes/monitoring'));
 
-// ── Periodik: expire approval requests yang melewati batas waktu (tiap jam) ──
-setInterval(async () => {
+// Endpoint Vercel Cron untuk expire approval requests (dilindungi CRON_SECRET)
+app.get('/api/cron/expire-approvals', async (req, res) => {
+  const cronSecret = process.env.CRON_SECRET;
+  if (!cronSecret || req.headers.authorization !== `Bearer ${cronSecret}`) {
+    return res.status(401).json({ error: 'Unauthorized' });
+  }
   try {
     const { expireAll } = require('./services/approval');
     await expireAll();
+    return res.json({ ok: true });
   } catch (e) {
     console.warn('[approval cron] expireAll error:', e.message);
+    return res.status(500).json({ error: 'Gagal menjalankan expireAll' });
   }
-}, 60 * 60 * 1000); // tiap 1 jam
+});
 
 
 // ── Page Routes ──────────────────────────────────────────────
-// Root → redirect to admin login
+// TODO: ganti dengan landing page
 app.get('/', (req, res) => {
-  res.redirect('/admin/login');
+  return sendSimple404(req, res);
+});
+
+// Admin root (/admin) -> tampilkan dashboard admin (sudah dijaga adminAccessGuard)
+app.get([ADMIN_BASE, `${ADMIN_BASE}/`], (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'admin', 'dashboard.html'));
 });
 
 // Booking public pages — wildcard slug agar /booking/wedding-solo dll bisa diakses
@@ -156,10 +178,7 @@ app.get('/l/:code', async (req, res) => {
 
 // ── 404 Handler ──────────────────────────────────────────────
 app.use((req, res) => {
-  if (req.path.startsWith('/api/')) {
-    return res.status(404).json({ error: 'Endpoint tidak ditemukan' });
-  }
-  res.status(404).send('<h1>404 - Halaman tidak ditemukan</h1>');
+  return sendSimple404(req, res);
 });
 
 // ── Global Error Handler ─────────────────────────────────────
@@ -174,9 +193,17 @@ if (require.main === module) {
   .then(() => {
     app.listen(PORT, () => {
       console.log(`✅ Server berjalan di http://localhost:${PORT}`);
-      // Initialize cron jobs
+      // Initialize cron jobs (hanya pada mode long-running server, bukan serverless)
       const { initBookingCleaner } = require('./cron/booking_cleaner');
       initBookingCleaner();
+      setInterval(async () => {
+        try {
+          const { expireAll } = require('./services/approval');
+          await expireAll();
+        } catch (e) {
+          console.warn('[approval cron] expireAll error:', e.message);
+        }
+      }, 60 * 60 * 1000);
     });
   })
   .catch(err => {

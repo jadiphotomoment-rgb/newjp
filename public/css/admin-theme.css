@@ -1,74 +1,76 @@
 /* ============================================================
-   ADMIN THEME BRIDGE — Lumina Design System Dark/Light Mode
-   Bridges: html.light (legacy toggleTheme()) ↔ Tailwind CSS vars
+   ADMIN THEME BRIDGE — Neutral Dark & Light Design System
+   Zero purple/violet/indigo; high-contrast WCAG AA (>= 4.5:1)
    ============================================================ */
 
-/* ── Self-hosted Material Symbols font ────────────────────── */
-@font-face {
-  font-family: 'Material Symbols Outlined';
-  font-style: normal;
-  font-weight: 100 700;
-  font-display: block; /* hide text until font loads */
-  src: url('/fonts/MaterialSymbolsOutlined.woff2') format('woff2');
-}
+/* ── Root & Dark Mode: Neutral Slate + Blue Accent ────────── */
+:root,
+[data-theme="dark"] {
+  --sidebar-w: 260px;
 
-/* ── Root: Default = DARK MODE (Lumina Dark) ──────────────── */
-:root {
-  --sidebar-w: 288px;
-  /* Lumina Dark tokens */
+  /* Neutral Dark Surfaces */
   --color-background: #0f1117;
-  --color-surface: #161b27;
-  --color-surface-container-lowest: #1a2030;
-  --color-surface-container-low: #1e2538;
-  --color-surface-container: #232c40;
-  --color-surface-container-high: #293348;
-  --color-surface-bright: #2a3450;
-  --color-on-background: #e2e8f5;
-  --color-on-surface: #d4daf2;
-  --color-on-surface-variant: #9ca4c0;
-  --color-primary: #818cf8;
-  --color-on-primary: #0f0f3a;
-  --color-outline-variant: rgba(255,255,255,0.10);
-  --color-outline: rgba(255,255,255,0.20);
-  --color-error: #f87171;
-  --color-error-container: rgba(248,113,113,0.15);
-  --color-on-error-container: #fca5a5;
-}
+  --color-surface: #111827;
+  --color-surface-container-lowest: #1a1f2e;
+  --color-surface-container-low: #1f2637;
+  --color-surface-container: #242c3f;
+  --color-surface-container-high: #2a3142;
+  --color-surface-bright: #242c3f;
 
-/* ── Light Mode: Applied when html.light ─────────────────── */
-html.light {
-  --color-background: #f8f9ff;
-  --color-surface: #f8f9ff;
-  --color-surface-container-lowest: #ffffff;
-  --color-surface-container-low: #eff4ff;
-  --color-surface-container: #e5eeff;
-  --color-surface-container-high: #dce9ff;
-  --color-surface-bright: #f8f9ff;
-  --color-on-background: #0b1c30;
-  --color-on-surface: #0b1c30;
-  --color-on-surface-variant: #464554;
-  --color-primary: #6366f1;
+  /* High-Contrast Text (>= 4.5:1 on #0f1117 / #1a1f2e) */
+  --color-on-background: #e5e7eb;
+  --color-on-surface: #e5e7eb;
+  --color-on-surface-variant: #9ca3af;
+
+  /* Blue Accent (WCAG AA compliant) */
+  --color-primary: #3b82f6;
+  --color-primary-btn: #2563eb;
+  --color-primary-text: #60a5fa;
   --color-on-primary: #ffffff;
-  --color-outline-variant: #c7c4d7;
-  --color-outline: #767586;
-  --color-error: #ba1a1a;
-  --color-error-container: #ffdad6;
-  --color-on-error-container: #93000a;
+
+  /* Neutral Borders & Semantic */
+  --color-outline-variant: #2a3142;
+  --color-outline: #3f485e;
+  --color-error: #f87171;
+  --color-error-container: rgba(248, 113, 113, 0.15);
+  --color-on-error-container: #fecaca;
 }
 
-/* ── Apply CSS vars to Tailwind's custom color names via body ─ */
-/* This ensures Tailwind bg-background, text-on-surface, etc work in dark */
+/* ── Light Mode: Applied when html.light or [data-theme="light"] ── */
+html.light,
+[data-theme="light"] {
+  --color-background: #f8fafc;
+  --color-surface: #f8fafc;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f1f5f9;
+  --color-surface-container: #e2e8f0;
+  --color-surface-container-high: #cbd5e1;
+  --color-surface-bright: #ffffff;
+  --color-on-background: #0f172a;
+  --color-on-surface: #0f172a;
+  --color-on-surface-variant: #475569;
+  --color-primary: #2563eb;
+  --color-primary-btn: #2563eb;
+  --color-primary-text: #1d4ed8;
+  --color-on-primary: #ffffff;
+  --color-outline-variant: #cbd5e1;
+  --color-outline: #64748b;
+  --color-error: #dc2626;
+  --color-error-container: #fee2e2;
+  --color-on-error-container: #991b1b;
+}
+
+/* ── Base Body ────────────────────────────────────────────── */
 body {
   background-color: var(--color-background) !important;
   color: var(--color-on-surface) !important;
-  transition: background-color 0.25s ease, color 0.25s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-/* Force Tailwind color utilities to use our CSS vars in DARK mode */
-/* These override the Tailwind hardcoded hex values */
+/* ── Dark Mode Utility Overrides (Neutral + Blue) ─────────── */
 :not(html.light) .bg-background,
 :not(html.light) body.bg-background { background-color: var(--color-background) !important; }
-
+:not(html.light) .bg-surface { background-color: var(--color-surface) !important; }
 :not(html.light) .bg-surface-container-lowest { background-color: var(--color-surface-container-lowest) !important; }
 :not(html.light) .bg-surface-container-low { background-color: var(--color-surface-container-low) !important; }
 :not(html.light) .bg-surface-container { background-color: var(--color-surface-container) !important; }
@@ -77,17 +79,26 @@ body {
 :not(html.light) .text-on-background { color: var(--color-on-background) !important; }
 :not(html.light) .text-on-surface { color: var(--color-on-surface) !important; }
 :not(html.light) .text-on-surface-variant { color: var(--color-on-surface-variant) !important; }
-:not(html.light) .text-primary { color: var(--color-primary) !important; }
-:not(html.light) .bg-primary { background-color: var(--color-primary) !important; }
+:not(html.light) .text-primary { color: var(--color-primary-text) !important; }
+:not(html.light) .bg-primary { background-color: var(--color-primary-btn) !important; color: #ffffff !important; }
+:not(html.light) .bg-primary\/10 { background-color: rgba(59, 130, 246, 0.14) !important; }
+:not(html.light) .bg-primary\/15 { background-color: rgba(59, 130, 246, 0.18) !important; }
+:not(html.light) .bg-primary\/20 { background-color: rgba(59, 130, 246, 0.22) !important; }
+:not(html.light) .border-primary { border-color: var(--color-primary) !important; }
+:not(html.light) .border-primary\/30 { border-color: rgba(59, 130, 246, 0.35) !important; }
 :not(html.light) .border-outline-variant { border-color: var(--color-outline-variant) !important; }
-:not(html.light) .border-outline-variant\/30 { border-color: rgba(255,255,255,0.10) !important; }
-:not(html.light) .border-outline-variant\/20 { border-color: rgba(255,255,255,0.07) !important; }
+:not(html.light) .border-outline-variant\/30 { border-color: #2a3142 !important; }
+:not(html.light) .border-outline-variant\/20 { border-color: rgba(42, 49, 66, 0.75) !important; }
 
-/* Sidebar dark mode */
-:not(html.light) aside#sidebar { background-color: var(--color-surface-container-lowest) !important; border-color: rgba(255,255,255,0.08) !important; }
-
-/* Header dark mode */
-:not(html.light) header { background-color: rgba(26,32,48,0.85) !important; border-color: rgba(255,255,255,0.08) !important; }
+/* Sidebar & Header dark mode */
+:not(html.light) aside#sidebar {
+  background-color: var(--color-surface-container-lowest) !important;
+  border-color: var(--color-outline-variant) !important;
+}
+:not(html.light) header {
+  background-color: rgba(26, 31, 46, 0.92) !important;
+  border-color: var(--color-outline-variant) !important;
+}
 
 /* Cards dark mode */
 :not(html.light) .rounded-xl { background-color: var(--color-surface-container-lowest); }
@@ -98,96 +109,86 @@ body {
 :not(html.light) textarea {
   background-color: var(--color-surface-container-low) !important;
   color: var(--color-on-surface) !important;
-  border-color: rgba(255,255,255,0.12) !important;
+  border-color: var(--color-outline-variant) !important;
 }
-:not(html.light) input::placeholder, :not(html.light) textarea::placeholder { color: var(--color-on-surface-variant) !important; }
+:not(html.light) input::placeholder,
+:not(html.light) textarea::placeholder { color: var(--color-on-surface-variant) !important; }
 
 /* Table dark mode */
-:not(html.light) th { background-color: var(--color-surface-container-low) !important; color: var(--color-on-surface-variant) !important; border-color: rgba(255,255,255,0.08) !important; }
-:not(html.light) td { border-color: rgba(255,255,255,0.06) !important; color: var(--color-on-surface) !important; }
-:not(html.light) tr:hover td { background-color: rgba(129,140,248,0.05) !important; }
+:not(html.light) th {
+  background-color: var(--color-surface-container-low) !important;
+  color: var(--color-on-surface-variant) !important;
+  border-color: var(--color-outline-variant) !important;
+}
+:not(html.light) td {
+  border-color: var(--color-outline-variant) !important;
+  color: var(--color-on-surface) !important;
+}
+:not(html.light) tr:hover td { background-color: rgba(59, 130, 246, 0.06) !important; }
 
 /* Modal dark mode */
-:not(html.light) .modal-backdrop { background-color: rgba(0,0,0,0.65) !important; }
+:not(html.light) .modal-backdrop { background-color: rgba(0, 0, 0, 0.7) !important; }
 :not(html.light) .modal,
 :not(html.light) .bg-surface-container-lowest.rounded-2xl { background-color: var(--color-surface-container-lowest) !important; }
-:not(html.light) .modal-header, :not(html.light) .modal-footer { background-color: var(--color-surface-container-low) !important; border-color: rgba(255,255,255,0.08) !important; }
+:not(html.light) .modal-header,
+:not(html.light) .modal-footer {
+  background-color: var(--color-surface-container-low) !important;
+  border-color: var(--color-outline-variant) !important;
+}
 
-/* Badge/Chip dark mode – let them keep their color, just adjust bg */
+/* Outline buttons */
 :not(html.light) .btn-outline {
-  border-color: rgba(255,255,255,0.15) !important;
+  border-color: var(--color-outline-variant) !important;
   color: var(--color-on-surface-variant) !important;
 }
 :not(html.light) .btn-outline:hover {
-  background-color: rgba(255,255,255,0.07) !important;
+  background-color: var(--color-surface-container) !important;
   color: var(--color-on-surface) !important;
 }
 
-/* ── Theme toggle icon sync ──────────────────────────────── */
-
-/* Sidebar scroll & layout fixes */
+/* ── Sidebar Internal Flex & Scroll ───────────────────────── */
 #sidebar {
-  height: 100dvh; /* fallback handled by browsers */
+  height: 100dvh;
   display: flex;
   flex-direction: column;
 }
-/* Ensure header (first child) stays visible */
-#sidebar > div:first-child {
-  flex-shrink: 0;
-}
-/* Footer (last child) stays visible if present */
+#sidebar > div:first-child,
 #sidebar > div:last-child {
   flex-shrink: 0;
 }
-/* Menu navigation area scrollable */
 #sidebar nav {
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  scrollbar-width: thin; /* thin scrollbar for Firefox */
+  scrollbar-width: thin;
 }
-/* Consistent icon size to avoid layout shift */
-.material-symbols-outlined {
-  font-family: 'Material Symbols Outlined';
-  font-weight: normal;
-  font-style: normal;
+
+/* ── Icon Guard: Never show raw ligature text ─────────────── */
+.material-symbols-outlined,
+.material-icons {
+  font-size: 0 !important;
+  line-height: 0 !important;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 20px;
   height: 20px;
-  font-size: 20px;
-  line-height: 1;
-  letter-spacing: normal;
-  text-transform: none;
-  white-space: nowrap;
-  word-wrap: normal;
-  direction: ltr;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-  font-feature-settings: 'liga';
-  overflow: hidden;          /* prevent text spillover while font loads */
+  overflow: hidden;
+  flex-shrink: 0;
 }
-/* Allow Tailwind size overrides to also resize the box */
-.material-symbols-outlined[class*="text-[28px]"] { width: 28px; height: 28px; }
-.material-symbols-outlined[class*="text-[24px]"] { width: 24px; height: 24px; }
-.material-symbols-outlined[class*="text-[20px]"] { width: 20px; height: 20px; }
-.material-symbols-outlined[class*="text-[18px]"] { width: 18px; height: 18px; }
-.material-symbols-outlined[class*="text-[16px]"] { width: 16px; height: 16px; }
+.admin-svg-icon {
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
 
-/* When html.light, icon shows moon; dark shows sun */
-html.light .theme-mode-icon::before { content: "dark_mode"; }
-:not(html.light) .theme-mode-icon::before { content: "light_mode"; }
-
-/* ── Modal open/close compatibility ──────────────────────── */
-/* JS uses .classList.add('open') to show modals */
+/* ── Modal open/close compatibility ───────────────────────── */
 .modal-backdrop {
   display: none;
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,0.55);
+  background: rgba(0, 0, 0, 0.6);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   z-index: 200;
@@ -197,16 +198,29 @@ html.light .theme-mode-icon::before { content: "dark_mode"; }
 }
 .modal-backdrop.open { display: flex !important; }
 
-/* ── Badge styles (JS uses these class names) ──────────────── */
-.badge-active    { background: rgba(34,197,94,0.15); color: #16a34a; border: 1px solid rgba(34,197,94,0.3); display: inline-block; padding: 2px 10px; border-radius: 9999px; font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
-.badge-completed { background: rgba(99,102,241,0.15); color: #818cf8; border: 1px solid rgba(99,102,241,0.3); display: inline-block; padding: 2px 10px; border-radius: 9999px; font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
-.badge-expired   { background: rgba(239,68,68,0.12); color: #f87171; border: 1px solid rgba(239,68,68,0.3); display: inline-block; padding: 2px 10px; border-radius: 9999px; font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
+/* ── Badge styles ─────────────────────────────────────────── */
+.badge-active    { background: rgba(34, 197, 94, 0.15); color: #22c55e; border: 1px solid rgba(34, 197, 94, 0.35); display: inline-block; padding: 2px 10px; border-radius: 9999px; font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
+.badge-completed { background: rgba(59, 130, 246, 0.15); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.35); display: inline-block; padding: 2px 10px; border-radius: 9999px; font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
+.badge-expired   { background: rgba(239, 68, 68, 0.14); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.35); display: inline-block; padding: 2px 10px; border-radius: 9999px; font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
 
-/* Short link chip (used in session table) */
-.short-link-chip { display: inline-flex; align-items: center; gap: 4px; background: rgba(99,102,241,0.12); color: #818cf8; border: 1px solid rgba(99,102,241,0.25); border-radius: 99px; padding: 2px 8px; font-size: 11px; cursor: pointer; margin-top: 4px; transition: background 0.15s; }
-.short-link-chip:hover { background: rgba(99,102,241,0.22); }
+/* Workflow status badges (tanpa warna ungu) */
+.badge-wf-siap     { background: rgba(14, 165, 233, 0.14); color: #38bdf8; border: 1px solid rgba(14, 165, 233, 0.35); display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 9999px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+.badge-wf-sortir   { background: rgba(59, 130, 246, 0.15); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.35); display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 9999px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+.badge-wf-menunggu { background: rgba(245, 158, 11, 0.14); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35); display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 9999px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+.badge-wf-editing  { background: rgba(249, 115, 22, 0.15); color: #fb923c; border: 1px solid rgba(249, 115, 22, 0.35); display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 9999px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+.badge-wf-selesai  { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 9999px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+.badge-wf-nonaktif { background: rgba(239, 68, 68, 0.14); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.35); display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 9999px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+html.light .badge-wf-siap     { color: #0284c7; }
+html.light .badge-wf-sortir   { color: #2563eb; }
+html.light .badge-wf-menunggu { color: #b45309; }
+html.light .badge-wf-editing  { color: #c2410c; }
+html.light .badge-wf-selesai  { color: #059669; }
+html.light .badge-wf-nonaktif { color: #dc2626; }
 
-/* ── Toast override (JS creates these) ────────────────────── */
+.short-link-chip { display: inline-flex; align-items: center; gap: 4px; background: rgba(59, 130, 246, 0.14); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.3); border-radius: 99px; padding: 2px 8px; font-size: 11px; cursor: pointer; margin-top: 4px; transition: background 0.15s; }
+.short-link-chip:hover { background: rgba(59, 130, 246, 0.24); }
+
+/* ── Toast overrides ──────────────────────────────────────── */
 .toast {
   position: relative;
   padding: 12px 16px;
@@ -218,7 +232,7 @@ html.light .theme-mode-icon::before { content: "dark_mode"; }
   display: flex;
   align-items: center;
   gap: 10px;
-  box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
   opacity: 0;
   transform: translateY(8px);
   transition: opacity 0.25s ease, transform 0.25s ease;
@@ -226,13 +240,13 @@ html.light .theme-mode-icon::before { content: "dark_mode"; }
   max-width: 380px;
 }
 .toast.show { opacity: 1; transform: translateY(0); }
-.toast-success { background: #0d2e1a; border-color: rgba(34,197,94,0.3); color: #4ade80; }
-.toast-error   { background: #2e0d0d; border-color: rgba(239,68,68,0.3); color: #f87171; }
-.toast-info    { background: #0d1a2e; border-color: rgba(99,102,241,0.3); color: #818cf8; }
-html.light .toast { background: #fff; color: #0b1c30; border-color: #c7c4d7; }
-html.light .toast-success { background: #f0fdf4; color: #16a34a; border-color: rgba(34,197,94,0.4); }
-html.light .toast-error   { background: #fff1f2; color: #dc2626; border-color: rgba(239,68,68,0.4); }
-html.light .toast-info    { background: #eef2ff; color: #4338ca; border-color: rgba(99,102,241,0.4); }
+.toast-success { background: #0d2e1a; border-color: rgba(34, 197, 94, 0.35); color: #4ade80; }
+.toast-error   { background: #2e0d0d; border-color: rgba(239, 68, 68, 0.35); color: #f87171; }
+.toast-info    { background: #0f1e36; border-color: rgba(59, 130, 246, 0.35); color: #60a5fa; }
+html.light .toast { background: #fff; color: #0f172a; border-color: #cbd5e1; }
+html.light .toast-success { background: #f0fdf4; color: #16a34a; border-color: rgba(34, 197, 94, 0.4); }
+html.light .toast-error   { background: #fff1f2; color: #dc2626; border-color: rgba(239, 68, 68, 0.4); }
+html.light .toast-info    { background: #eff6ff; color: #1d4ed8; border-color: rgba(37, 99, 235, 0.35); }
 
 #toast-container {
   position: fixed;
@@ -245,55 +259,50 @@ html.light .toast-info    { background: #eef2ff; color: #4338ca; border-color: r
   pointer-events: none;
 }
 
-/* ── FullCalendar Lumina overrides ───────────────────────── */
-.fc { font-family: 'Helvetica Neue', Arial, sans-serif !important; }
+/* ── FullCalendar Neutral/Blue Overrides ──────────────────── */
+.fc { font-family: system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif !important; }
 .fc .fc-toolbar-title { font-size: 1.1rem !important; font-weight: 700 !important; color: var(--color-on-surface) !important; }
 .fc .fc-button-primary {
-  background: #6366f1 !important; border-color: #6366f1 !important; 
-  font-size: 0.8rem !important; font-weight: 600 !important; 
+  background: #2563eb !important; border-color: #2563eb !important;
+  color: #ffffff !important;
+  font-size: 0.8rem !important; font-weight: 600 !important;
   border-radius: 8px !important; padding: 6px 12px !important;
   text-transform: capitalize !important;
 }
-.fc .fc-button-primary:hover { background: #4f46e5 !important; border-color: #4f46e5 !important; }
-.fc .fc-button-primary:not(:disabled).fc-button-active { background: #4338ca !important; border-color: #4338ca !important; }
+.fc .fc-button-primary:hover { background: #1d4ed8 !important; border-color: #1d4ed8 !important; }
+.fc .fc-button-primary:not(:disabled).fc-button-active { background: #1e40af !important; border-color: #1e40af !important; }
 
 :not(html.light) .fc .fc-col-header-cell { background: var(--color-surface-container-low) !important; }
-:not(html.light) .fc-theme-standard td, :not(html.light) .fc-theme-standard th { border-color: rgba(255,255,255,0.08) !important; }
-:not(html.light) .fc-theme-standard .fc-scrollgrid { border-color: rgba(255,255,255,0.08) !important; }
+:not(html.light) .fc-theme-standard td, :not(html.light) .fc-theme-standard th { border-color: var(--color-outline-variant) !important; }
+:not(html.light) .fc-theme-standard .fc-scrollgrid { border-color: var(--color-outline-variant) !important; }
 :not(html.light) .fc .fc-col-header-cell-cushion { color: var(--color-on-surface-variant) !important; }
 :not(html.light) .fc .fc-daygrid-day-number { color: var(--color-on-surface-variant) !important; }
-:not(html.light) .fc .fc-daygrid-day.fc-day-today { background: rgba(99,102,241,0.08) !important; }
+:not(html.light) .fc .fc-daygrid-day.fc-day-today { background: rgba(59, 130, 246, 0.1) !important; }
 :not(html.light) .fc { background: transparent; color: var(--color-on-surface) !important; }
 :not(html.light) .fc-view-harness { background: var(--color-surface-container-lowest) !important; border-radius: 8px; overflow: hidden; }
 
-html.light .fc .fc-col-header-cell { background: #eff4ff; }
-html.light .fc-theme-standard td, html.light .fc-theme-standard th { border-color: #c7c4d7; }
-html.light .fc .fc-toolbar-title { color: #0b1c30; }
-html.light .fc .fc-daygrid-day-number { color: #464554; }
-html.light .fc .fc-daygrid-day.fc-day-today { background: rgba(99,102,241,0.06); }
+html.light .fc .fc-col-header-cell { background: #f1f5f9; }
+html.light .fc-theme-standard td, html.light .fc-theme-standard th { border-color: #cbd5e1; }
+html.light .fc .fc-toolbar-title { color: #0f172a; }
+html.light .fc .fc-daygrid-day-number { color: #475569; }
+html.light .fc .fc-daygrid-day.fc-day-today { background: rgba(37, 99, 235, 0.08); }
 
-.fc .fc-event { 
-  border: none !important; padding: 2px 6px !important; 
-  font-size: 0.72rem !important; font-weight: 700 !important; 
-  cursor: pointer !important; border-radius: 4px !important; 
+.fc .fc-event {
+  border: none !important; padding: 2px 6px !important;
+  font-size: 0.72rem !important; font-weight: 700 !important;
+  cursor: pointer !important; border-radius: 4px !important;
 }
 
-/* ── Scrollbar hide ─────────────────────────────────────── */
-* { scrollbar-width: none; -ms-overflow-style: none; }
-*::-webkit-scrollbar { display: none; }
-
-/* ── Selection area (session list table & card compatibility) */
+/* ── Selection & Sidebar Active State ─────────────────────── */
 .confirm-list ul li { padding: 6px 0; border-bottom: 1px solid var(--color-outline-variant); font-size: 0.88rem; color: var(--color-on-surface); }
 .confirm-list ul li:last-child { border-bottom: none; }
 
-/* ── Sidebar link dark active state ─────────────────────── */
-:not(html.light) nav a[aria-current="page"] { background: rgba(129,140,248,0.15) !important; color: #a5b4fc !important; }
-:not(html.light) nav a:not([aria-current]):hover { background: rgba(255,255,255,0.06) !important; color: var(--color-on-surface) !important; }
+:not(html.light) nav a[aria-current="page"] { background: rgba(59, 130, 246, 0.16) !important; color: #60a5fa !important; }
+:not(html.light) nav a:not([aria-current]):hover { background: rgba(255, 255, 255, 0.06) !important; color: var(--color-on-surface) !important; }
 
-/* ── Calendar container dark ─────────────────────────────── */
-:not(html.light) #calendar-container { background: var(--color-surface-container-lowest) !important; border-color: rgba(255,255,255,0.08) !important; }
+:not(html.light) #calendar-container { background: var(--color-surface-container-lowest) !important; border-color: var(--color-outline-variant) !important; }
 
-/* ── Pelunasan Modals Root & Backdrop Overlays (Topmost Popup) ── */
+/* ── Pelunasan Modals ─────────────────────────────────────── */
 #pelunasan-modals-root {
   position: relative;
   z-index: 99999 !important;
@@ -310,8 +319,8 @@ html.light .fc .fc-daygrid-day.fc-day-today { background: rgba(99,102,241,0.06);
   padding: 1rem !important;
 }
 .pelunasan-modal-card {
-  background-color: var(--color-surface-container-lowest, #1a2030) !important;
-  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  background-color: var(--color-surface-container-lowest, #1a1f2e) !important;
+  border: 1px solid var(--color-outline-variant, #2a3142) !important;
   box-shadow: 0 25px 60px -10px rgba(0, 0, 0, 0.8) !important;
   max-height: 90vh;
   display: flex;
@@ -319,7 +328,7 @@ html.light .fc .fc-daygrid-day.fc-day-today { background: rgba(99,102,241,0.06);
 }
 html.light .pelunasan-modal-card {
   background-color: #ffffff !important;
-  border: 1px solid #c7c4d7 !important;
+  border: 1px solid #cbd5e1 !important;
   box-shadow: 0 25px 60px -10px rgba(0, 0, 0, 0.25) !important;
 }
 
@@ -334,16 +343,17 @@ html.light .pelunasan-modal-card {
     left: 0 !important;
     top: 0 !important;
     bottom: 0 !important;
-    width: var(--sidebar-w, 288px) !important;
-    height: 100vh !important;
+    width: var(--sidebar-w, 260px) !important;
+    height: 100dvh !important;
     transform: none !important;
     z-index: 40 !important;
   }
   .admin-main-wrapper {
-    margin-left: var(--sidebar-w, 288px) !important;
-    width: calc(100% - var(--sidebar-w, 288px)) !important;
+    margin-left: var(--sidebar-w, 260px) !important;
+    padding-left: 0 !important;
+    width: calc(100% - var(--sidebar-w, 260px)) !important;
     min-width: 0 !important;
-    max-width: calc(100vw - var(--sidebar-w, 288px)) !important;
+    max-width: calc(100vw - var(--sidebar-w, 260px)) !important;
   }
 }
 
@@ -353,11 +363,11 @@ html.light .pelunasan-modal-card {
     left: 0 !important;
     top: 0 !important;
     bottom: 0 !important;
-    width: var(--sidebar-w, 288px) !important;
+    width: var(--sidebar-w, 260px) !important;
     max-width: 85vw !important;
-    height: 100vh !important;
+    height: 100dvh !important;
     z-index: 60 !important;
-    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
   }
   #sidebar:not(.sidebar-open):not([data-open="true"]) {
     transform: translateX(-100%) !important;
@@ -368,19 +378,18 @@ html.light .pelunasan-modal-card {
   }
   .admin-main-wrapper {
     margin-left: 0 !important;
+    padding-left: 0 !important;
     width: 100% !important;
     min-width: 0 !important;
   }
 }
 
-/* Backdrop drawer mobile */
 .sidebar-backdrop {
   position: fixed;
   inset: 0;
-  background-color: rgba(0, 0, 0, 0.65);
+  background-color: rgba(0, 0, 0, 0.55);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
   z-index: 55;
-  transition: opacity 0.25s ease-in-out;
+  transition: opacity 0.2s ease-in-out;
 }
-

@@ -38,9 +38,9 @@
 
   <link
     rel="stylesheet" />
-  <link rel="stylesheet" href="/css/style.css?v=3">
-  <link rel="stylesheet" href="/css/admin-theme.css?v=1">
-  <script src="/js/theme.js?v=3"></script>
+  <link rel="stylesheet" href="/css/style.css?v=4">
+  <link rel="stylesheet" href="/css/admin-theme.css?v=2">
+  <script src="/js/theme.js?v=4"></script>
 </head>
 
 <body class="bg-background font-body-md text-on-background">
@@ -49,7 +49,7 @@
   <button
     class="btn btn-icon text-on-surface-variant hover:bg-surface-container transition-all absolute top-4 right-4 z-50 bg-surface-container-lowest shadow-sm"
     onclick="toggleTheme()" aria-label="Ganti tema">
-    <span class="material-symbols-outlined" data-theme-icon>light_mode</span>
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0" data-icon="light_mode" data-theme-icon><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
   </button>
 
   <main class="min-h-screen flex items-center justify-center p-md relative" role="main">
@@ -59,7 +59,7 @@
 
         <!-- Visual Area -->
         <div class="w-full md:w-1/2 flex rounded-[32px] overflow-hidden min-h-[250px] md:min-h-[500px] mb-6 md:mb-0">
-          <img src="/img/login.jpg" alt="Login Image" class="w-full h-full object-cover object-center rounded-[32px]">
+          <img loading="lazy" src="/img/login.jpg" alt="Login Image" class="w-full h-full object-cover object-center rounded-[32px]">
         </div>
 
         <!-- Right Column: Form Area -->
@@ -67,8 +67,8 @@
 
           <!-- Brand Logo / Title -->
           <div class="flex items-center gap-sm mb-10 justify-center md:justify-start">
-            <img src="/img/Logo warna.webp" alt="Jadiphoto.Moment" class="h-7 w-auto object-contain dark:hidden" />
-            <img src="/img/Logo putih.webp" alt="Jadiphoto.Moment"
+            <img loading="lazy" src="/img/Logo warna.webp" alt="Jadiphoto.Moment" class="h-7 w-auto object-contain dark:hidden" />
+            <img loading="lazy" src="/img/Logo putih.webp" alt="Jadiphoto.Moment"
               class="h-7 w-auto object-contain hidden dark:block" />
           </div>
 
@@ -103,7 +103,7 @@
                 <button
                   class="absolute right-0 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-primary transition-colors z-10"
                   type="button" id="toggle-password" aria-label="Tampilkan password">
-                  <span class="material-symbols-outlined text-[20px]">visibility_off</span>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-[20px]" data-icon="visibility_off"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>
                 </button>
               </div>
             </div>
@@ -115,8 +115,7 @@
                   class="w-4 h-4 rounded border border-outline-variant/60 flex items-center justify-center group-hover:border-primary transition-colors">
                   <!-- Custom checkbox styling could go here if needed, keeping it simple for now -->
                   <input type="checkbox" class="opacity-0 absolute w-0 h-0" />
-                  <span
-                    class="material-symbols-outlined text-[14px] text-primary hidden group-has-[:checked]:block">check</span>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-[14px] text-primary hidden group-has-[:checked]:block" data-icon="check"><path d="M20 6 9 17l-5-5"/></svg>
                 </div>
                 <span
                   class="text-[13px] font-medium text-on-surface-variant group-hover:text-on-surface transition-colors">Remember
@@ -140,7 +139,7 @@
             <button
               class="w-full bg-[#f2f4f7] dark:bg-surface-container hover:bg-[#e4e7ec] dark:hover:bg-surface-container-high text-[#344054] dark:text-on-surface font-semibold py-3.5 rounded-xl transition-colors flex justify-center items-center gap-3"
               type="button">
-              <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google" class="w-5 h-5" />
+              <img loading="lazy" src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google" class="w-5 h-5" />
               <span>Log in with Google</span>
             </button>
           </form>
@@ -158,6 +157,7 @@
   <div id="toast-container" role="status" aria-live="polite" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2">
   </div>
 
+  <script src="/js/admin-icons.js?v=1" defer></script>
   <script src="/js/admin-login.js?v=3" defer></script>
 </body>
 

@@ -152,9 +152,10 @@
       const cleanName = rawName.replace(/\s*\((Owner|Staff|Administrator)\)/gi, '').trim() || 'Admin';
       const fullTooltip = `${cleanName} • ${roleShortLabel}`;
 
+      const iconFn = window.renderAdminIcon || ((n, c) => `<span class="material-symbols-outlined ${c || ''}">${n}</span>`);
       profileContainer.innerHTML = `
         <div class="flex items-center gap-2 px-3 py-1.5 rounded-full ${roleBadgeClass} text-xs font-semibold max-w-[190px]" title="${fullTooltip}">
-          <span class="material-symbols-outlined text-sm shrink-0 leading-none">${roleIcon}</span>
+          ${iconFn(roleIcon, 'text-sm shrink-0')}
           <span class="truncate">${cleanName}</span>
           <span class="text-[10px] uppercase font-bold tracking-wider shrink-0 opacity-80">(${roleShortLabel})</span>
         </div>
@@ -232,8 +233,8 @@
         <div class="bg-surface-container-lowest border border-outline-variant/30 rounded-2xl w-full max-w-md p-6 shadow-xl relative text-on-surface">
           <div class="flex items-center justify-between mb-4">
             <h3 class="text-lg font-bold">Ganti Password Akun</h3>
-            <button class="text-on-surface-variant hover:text-on-surface" id="close-change-pass-btn">
-              <span class="material-symbols-outlined">close</span>
+            <button class="text-on-surface-variant hover:text-on-surface" id="close-change-pass-btn" aria-label="Tutup">
+              ${(window.renderAdminIcon || ((n) => `<span class="material-symbols-outlined">${n}</span>`))('close')}
             </button>
           </div>
           <form id="global-change-pass-form" class="space-y-4">
@@ -337,6 +338,7 @@
       sidebar.classList.remove('-translate-x-full');
       sidebar.setAttribute('data-open', 'true');
       backdrop.classList.remove('hidden');
+      document.documentElement.classList.add('overflow-hidden');
       document.body.classList.add('overflow-hidden');
       syncAriaExpanded(true);
     }
@@ -346,6 +348,7 @@
       sidebar.classList.add('-translate-x-full');
       sidebar.removeAttribute('data-open');
       backdrop.classList.add('hidden');
+      document.documentElement.classList.remove('overflow-hidden');
       document.body.classList.remove('overflow-hidden');
       syncAriaExpanded(false);
     }

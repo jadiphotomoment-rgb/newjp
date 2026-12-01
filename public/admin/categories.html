@@ -51,7 +51,7 @@
 
     .spinner {
       border: 3px solid rgba(0, 0, 0, 0.1);
-      border-left-color: var(--primary, #6366f1);
+      border-left-color: var(--primary, #2563eb);
       border-radius: 50%;
       width: 24px;
       height: 24px;
@@ -124,12 +124,12 @@
     }
 
     .btn-primary {
-      background: #6366f1;
+      background: #2563eb;
       color: #fff;
     }
 
     .btn-primary:hover {
-      background: #4f46e5;
+      background: #1d4ed8;
     }
 
     .btn-outline {
@@ -199,8 +199,8 @@
     .form-group input:focus,
     .form-group select:focus,
     .form-group textarea:focus {
-      border-color: #818cf8;
-      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+      border-color: #60a5fa;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
     }
 
     html.light .form-group input:not([type="color"]):not([type="checkbox"]),
@@ -227,8 +227,8 @@
     }
 
     .cat-card.editing {
-      border-color: #818cf8;
-      box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+      border-color: #60a5fa;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
     }
 
     .cat-color-swatch {
@@ -327,10 +327,10 @@
       align-items: center;
       gap: 4px;
       padding: 3px 10px;
-      background: rgba(129, 140, 248, 0.12);
-      border: 1px solid rgba(129, 140, 248, 0.25);
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.25);
       border-radius: 9999px;
-      color: #a5b4fc;
+      color: #93c5fd;
       font-family: monospace;
       font-size: 12px;
       font-weight: 600;
@@ -339,13 +339,13 @@
     }
 
     .var-chip-btn:hover {
-      background: rgba(129, 140, 248, 0.22);
+      background: rgba(59, 130, 246, 0.22);
     }
 
     html.light .var-chip-btn {
-      background: rgba(99, 102, 241, 0.08);
-      border-color: rgba(99, 102, 241, 0.2);
-      color: #4f46e5;
+      background: rgba(37, 99, 235, 0.08);
+      border-color: rgba(37, 99, 235, 0.2);
+      color: #1d4ed8;
     }
 
     .var-chip-btn.chip-form {
@@ -408,9 +408,9 @@
 
   <link
     rel="stylesheet" />
-  <link rel="stylesheet" href="/css/style.css?v=3">
-  <link rel="stylesheet" href="/css/admin-theme.css?v=1">
-  <script src="/js/theme.js?v=3"></script>
+  <link rel="stylesheet" href="/css/style.css?v=4">
+  <link rel="stylesheet" href="/css/admin-theme.css?v=2">
+  <script src="/js/theme.js?v=4"></script>
 
   <style>
     /* Reset some style.css configs */
@@ -432,14 +432,14 @@
 
   <!-- Sidebar -->
   <aside
-    class="fixed left-0 top-0 h-full w-72 bg-surface-container-lowest border-r border-outline-variant/30 z-50 flex flex-col transition-transform duration-300 transform -translate-x-full lg:translate-x-0"
+    class="fixed left-0 top-0 h-full w-[260px] bg-surface-container-lowest border-r border-outline-variant/30 z-50 flex flex-col transition-transform duration-300 transform -translate-x-full lg:translate-x-0"
     id="sidebar">
     <div class="p-lg flex items-center justify-between gap-sm mb-md border-b border-outline-variant/20 pb-4">
       <div class="flex items-center gap-2">
-        <img src="/img/Logo warna.webp" alt="Jadiphoto.Moment" class="h-8 w-auto object-contain" />
+        <img loading="lazy" src="/img/Logo warna.webp" alt="Jadiphoto.Moment" class="h-8 w-auto object-contain" />
       </div>
       <button type="button" data-sidebar-close aria-label="Tutup menu" class="lg:hidden text-on-surface-variant">
-        <span class="material-symbols-outlined">close</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0" data-icon="close"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
     </div>
 
@@ -456,66 +456,66 @@
     <nav class="flex-1 px-md space-y-2">
       <a href="/admin/dashboard.html"
         class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all">
-        <span class="material-symbols-outlined">dashboard</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0" data-icon="dashboard"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
         <span class="font-label-md">Dashboard</span>
       </a>
       <a href="/admin/bookings.html"
         class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all">
-        <span class="material-symbols-outlined">calendar_today</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0" data-icon="calendar_today"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
         <span class="font-label-md">Booking</span>
       </a>
       <a href="/admin/approvals.html"
         class="flex items-center justify-between px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all">
         <div class="flex items-center gap-3">
-          <span class="material-symbols-outlined">verified</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0" data-icon="verified"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg>
           <span class="font-label-md">Persetujuan</span>
         </div>
         <span id="approval-badge-count" class="hidden px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-500 text-black">0</span>
       </a>
       <a href="/admin/sessions.html"
         class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all">
-        <span class="material-symbols-outlined">add_a_photo</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0" data-icon="add_a_photo"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
         <span class="font-label-md">Sesi Sortir</span>
       </a>
       <a href="/admin/finance.html" data-role="owner"
         class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all">
-        <span class="material-symbols-outlined">payments</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0" data-icon="payments"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>
         <span class="font-label-md">Keuangan</span>
       </a>
       <a href="/admin/users.html" data-role="owner"
         class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all">
-        <span class="material-symbols-outlined">group</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0" data-icon="group"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
         <span class="font-label-md">Manajemen Staff</span>
       </a>
       <a href="/admin/monitoring.html" data-role="owner"
         class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all">
-        <span class="material-symbols-outlined">monitoring</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0" data-icon="monitoring"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
         <span class="font-label-md">Monitoring Staff</span>
       </a>
       <a href="/admin/activity.html" data-role="owner"
         class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all">
-        <span class="material-symbols-outlined">history</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0" data-icon="history"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
         <span class="font-label-md">Audit Log</span>
       </a>
       <a href="/admin/categories.html"
         class="flex items-center gap-3 px-4 py-3 rounded-lg transition-all bg-primary/10 text-primary font-semibold"
         aria-current="page">
-        <span class="material-symbols-outlined">category</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0" data-icon="category"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
         <span class="font-label-md">Kategori</span>
       </a>      <a href="/admin/wa-templates.html"
         class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all">
-        <span class="material-symbols-outlined">chat</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0" data-icon="chat"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
         <span class="font-label-md">Template WA</span>
       </a>
       <a href="/admin/terms.html"
         class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all">
-        <span class="material-symbols-outlined">gavel</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0" data-icon="gavel"><path d="m14.5 12.5-8 8a2.119 2.119 0 1 1-3-3l8-8"/><path d="m16 16 6-6M8 8l6-6M9 7l8 8M21 11l-8-8"/></svg>
         <span class="font-label-md">Term & Condition</span>
       </a>
 
       <a href="/admin/shortlinks.html"
         class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all">
-        <span class="material-symbols-outlined">link</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0" data-icon="link"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
         <span class="font-label-md">Shortlink</span>
       </a>
     </nav>
@@ -524,37 +524,37 @@
       <button
         class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container transition-all text-left"
         id="btn-change-pass">
-        <span class="material-symbols-outlined">lock_reset</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0" data-icon="lock_reset"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
         <span class="font-label-md">Ganti Password</span>
       </button>
       <button
         class="flex items-center gap-3 px-4 py-3 rounded-lg text-error hover:bg-error/10 transition-all text-left mt-2"
         id="btn-logout">
-        <span class="material-symbols-outlined">logout</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0" data-icon="logout"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
         <span class="font-label-md">Keluar</span>
       </button>
     </div>
   </aside>
 
   <!-- Main Content -->
-  <div class="lg:pl-72 flex flex-col min-h-screen">
+  <div class="admin-main-wrapper flex flex-col min-h-screen">
 
     <header
       class="sticky top-0 h-16 bg-surface-container-lowest/80 backdrop-blur-xl border-b border-outline-variant/20 z-40 flex items-center justify-between px-4 lg:px-8">
       <div class="flex items-center gap-4">
         <button type="button" data-sidebar-toggle aria-label="Buka menu" aria-controls="sidebar" aria-expanded="false"
           class="lg:hidden text-on-surface-variant inline-flex items-center justify-center w-11 h-11 -ml-2 rounded-lg">
-          <span class="material-symbols-outlined">menu</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0" data-icon="menu"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
         </button>
         <h1 class="font-headline-md text-on-surface hidden sm:block">Kategori Booking</h1>
       </div>
       <div class="flex items-center gap-4">
         <button class="btn btn-primary btn-sm" onclick="openAddCategoryModal()">
-          <span class="material-symbols-outlined text-[16px]">add</span> Tambah
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-[16px]" data-icon="add"><path d="M12 5v14M5 12h14"/></svg> Tambah
         </button>
         <button class="btn btn-icon text-on-surface-variant hover:bg-surface-container transition-all"
           onclick="toggleTheme()" aria-label="Ganti tema">
-          <span class="material-symbols-outlined" data-theme-icon>light_mode</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0" data-icon="light_mode" data-theme-icon><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
         </button>
       </div>
     </header>
@@ -562,7 +562,7 @@
     <main class="flex-1 p-4 lg:p-8 flex flex-col gap-6" role="main">
 
       <div class="bg-blue-500/10 border border-blue-500/20 text-blue-800 p-4 rounded-xl text-sm flex items-start gap-3">
-        <span class="material-symbols-outlined text-blue-600 shrink-0">info</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-blue-600 shrink-0" data-icon="info"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
         <p>Perubahan field form akan langsung berlaku pada halaman booking klien. Tidak perlu deploy ulang.</p>
       </div>
 
@@ -649,10 +649,10 @@
             </div>
             <div class="flex gap-2">
               <button class="btn ${editingId === cat.id ? 'bg-surface-container text-on-surface' : 'btn-outline'} btn-sm" onclick="toggleEdit(${cat.id})">
-                ${editingId === cat.id ? '<span class="material-symbols-outlined text-[16px]">close</span> Tutup' : '<span class="material-symbols-outlined text-[16px]">edit</span> Edit'}
+                ${editingId === cat.id ? '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-[16px]" data-icon="close"><path d="M18 6 6 18M6 6l12 12"/></svg> Tutup' : '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-[16px]" data-icon="edit"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg> Edit'}
               </button>
               <button class="btn btn-outline btn-sm ${cat.is_active ? 'text-orange-500 hover:bg-orange-500/10 hover:text-orange-600 border-orange-500/30' : 'text-emerald-500 hover:bg-emerald-500/10 hover:text-emerald-600 border-emerald-500/30'}" onclick="toggleActive(${cat.id})">
-                ${cat.is_active ? '<span class="material-symbols-outlined text-[16px]">pause</span> Nonaktifkan' : '<span class="material-symbols-outlined text-[16px]">play_arrow</span> Aktifkan'}
+                ${cat.is_active ? '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-[16px]" data-icon="pause"><rect width="4" height="16" x="6" y="4"/><rect width="4" height="16" x="14" y="4"/></svg> Nonaktifkan' : '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-[16px]" data-icon="play_arrow"><polygon points="6 3 20 12 6 21 6 3"/></svg> Aktifkan'}
               </button>
             </div>
           </div>
@@ -702,7 +702,7 @@
             ${(cat.time_slots || []).map((s, i) => renderSlotRow(cat.id, s, i)).join('')}
           </div>
           <button class="btn btn-outline btn-sm mt-3" onclick="addSlot(${cat.id})">
-            <span class="material-symbols-outlined text-[18px]">add</span> Tambah Slot Jam
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-[18px]" data-icon="add"><path d="M12 5v14M5 12h14"/></svg> Tambah Slot Jam
           </button>
 
           <div class="editor-panel-title mt-8">Daftar Paket Harga</div>
@@ -711,7 +711,7 @@
             ${(cat.packages || []).map((pkg, i) => renderPackageRow(cat.id, pkg, i)).join('')}
           </div>
           <button class="btn btn-outline btn-sm mt-3" onclick="addPackage(${cat.id})">
-            <span class="material-symbols-outlined text-[18px]">add</span> Tambah Paket Harga
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-[18px]" data-icon="add"><path d="M12 5v14M5 12h14"/></svg> Tambah Paket Harga
           </button>
 
           <div class="editor-panel-title mt-8">Form Fields Tambahan</div>
@@ -720,7 +720,7 @@
             ${cat.fields.map((f, i) => renderFieldRow(cat.id, f, i)).join('')}
           </div>
           <button class="btn btn-outline btn-sm mt-3" onclick="addField(${cat.id})">
-            <span class="material-symbols-outlined text-[18px]">add</span> Tambah Field
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-[18px]" data-icon="add"><path d="M12 5v14M5 12h14"/></svg> Tambah Field
           </button>
 
           <div class="editor-panel-title mt-8">📁 Folder Google Drive Bukti Transfer</div>
@@ -747,7 +747,7 @@
           <div class="flex flex-col sm:flex-row gap-3 mt-8 pt-4 border-t border-outline-variant/30">
             <button class="btn btn-outline order-2 sm:order-1" onclick="toggleEdit(${cat.id})">Batal</button>
             <button class="btn btn-primary order-1 sm:order-2 sm:flex-1" onclick="saveCategory(${cat.id})">
-              <span class="material-symbols-outlined text-[18px]">save</span> Simpan Perubahan
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-[18px]" data-icon="save"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> Simpan Perubahan
             </button>
           </div>
         </div>
@@ -766,7 +766,7 @@
             <input type="number" id="slot-quota-${catId}-${idx}" value="${slot.quota}" min="1">
           </div>
           <div class="pt-6">
-            <button class="btn btn-danger btn-icon" onclick="removeSlot(${catId}, ${idx})" aria-label="Hapus slot"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+            <button class="btn btn-danger btn-icon" onclick="removeSlot(${catId}, ${idx})" aria-label="Hapus slot"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-[18px]" data-icon="delete"><path d="M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg></button>
           </div>
         </div>
       `;
@@ -789,7 +789,7 @@
             <input type="text" id="pkg-desc-${catId}-${idx}" value="${pkg.description || ''}" placeholder="Fitur paket...">
           </div>
           <div class="pt-6">
-            <button class="btn btn-danger btn-icon" onclick="removePackage(${catId}, ${idx})" aria-label="Hapus paket"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+            <button class="btn btn-danger btn-icon" onclick="removePackage(${catId}, ${idx})" aria-label="Hapus paket"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-[18px]" data-icon="delete"><path d="M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg></button>
           </div>
         </div>
       `;
@@ -823,7 +823,7 @@
             </label>
           </div>
           <div class="pt-6 justify-self-end">
-            <button class="btn btn-danger btn-icon" onclick="removeField(${catId}, ${idx})" aria-label="Hapus field"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+            <button class="btn btn-danger btn-icon" onclick="removeField(${catId}, ${idx})" aria-label="Hapus field"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-[18px]" data-icon="delete"><path d="M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg></button>
           </div>
           ${optionsHtml}
         </div>
@@ -1084,7 +1084,8 @@
 
     loadCategories();
   </script>
-  <script src="/js/admin-nav.js?v=6"></script>
+  <script src="/js/admin-icons.js?v=1" defer></script>
+  <script src="/js/admin-nav.js?v=7"></script>
 </body>
 
 </html>

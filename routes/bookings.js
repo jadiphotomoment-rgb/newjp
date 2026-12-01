@@ -4,6 +4,7 @@ const express  = require('express');
 const router   = express.Router();
 const db       = require('../database');
 const auth     = require('../middleware/auth');
+const { verifyAdminSession } = require('../middleware/adminSecurity');
 const audit    = require('../services/audit');
 const approvalSvc = require('../services/approval');
 const { approveBooking, rejectBooking } = require('../services/bookingApproval');
@@ -251,14 +252,15 @@ async function handleCreateBooking(req, res) {
     const sumberDetail = rawDetail ? String(rawDetail).trim() : null;
 
     const resolvedPackageName = finalPackageName || category.name || null;
+    const publicToken = crypto.randomBytes(24).toString('hex');
 
     // 2. Eksekusi 1 DB Transaction: simpan booking + insert bukti persetujuan T&C
     client = await db.getClient();
     await client.query('BEGIN');
 
     const { rows } = await client.query(
-      `INSERT INTO bookings (category_id, client_name, client_phone, event_date, event_time, location, form_data, package_price, dp_amount, sumber_informasi, sumber_informasi_detail, package_name, terms_accepted_at)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, now()) RETURNING id`,
+      `INSERT INTO bookings (category_id, client_name, client_phone, event_date, event_time, location, form_data, package_price, dp_amount, sumber_informasi, sumber_informasi_detail, package_name, public_token, terms_accepted_at)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, now()) RETURNING id`,
       [
         category.id,
         clientName.trim(),
@@ -271,7 +273,8 @@ async function handleCreateBooking(req, res) {
         dpAmount > 0 ? dpAmount : null,
         sumberInfo,
         sumberDetail,
-        resolvedPackageName
+        resolvedPackageName,
+        publicToken
       ]
     );
     const bookingId = rows[0].id;
@@ -303,8 +306,9 @@ async function handleCreateBooking(req, res) {
 
     res.status(201).json({
       bookingId: bookingId,
+      publicToken: publicToken,
       message:   'Booking berhasil dibuat. Silakan upload bukti DP.',
-      nextStep:  `/upload-dp.html?booking=${bookingId}`,
+      nextStep:  `/upload-dp?booking=${bookingId}&token=${publicToken}`,
       terms_token: verificationToken
     });
   } catch (err) {
@@ -321,13 +325,34 @@ async function handleCreateBooking(req, res) {
 router.post('/:categorySlug', handleCreateBooking);
 router.post('/', handleCreateBooking);
 
-// GET /api/bookings/:id — detail booking (publik, untuk halaman upload)
+async function verifyBookingAccess(req, expectedPublicToken) {
+  const adminSession = await verifyAdminSession(req);
+  if (adminSession) return { ok: true, isAdmin: true };
+
+  const supplied = String(
+    req.query?.token || req.body?.token || req.headers['x-booking-token'] || ''
+  ).trim();
+  if (!supplied) {
+    return { ok: false, status: 401, error: 'Akses ditolak: token booking diperlukan' };
+  }
+  if (!expectedPublicToken) {
+    return { ok: false, status: 403, error: 'Token booking tidak tersedia' };
+  }
+  const a = Buffer.from(supplied, 'utf8');
+  const b = Buffer.from(String(expectedPublicToken), 'utf8');
+  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) {
+    return { ok: false, status: 403, error: 'Token booking tidak valid' };
+  }
+  return { ok: true, isAdmin: false };
+}
+
+// GET /api/bookings/:id — detail booking (wajib public_token atau session admin)
 router.get('/:id', async (req, res) => {
   try {
     const { rows } = await db.query(
       `SELECT b.id, b.client_name, b.client_phone, b.event_date, b.event_time,
-              b.location, b.form_data, b.package_price, b.dp_amount, b.status,
-              b.created_at,
+              b.location, b.form_data, b.package_name, b.package_price, b.dp_amount, b.status,
+              b.public_token, b.created_at,
               bc.name AS category_name, bc.slug AS category_slug,
               bc.dp_type, bc.dp_value, bc.color
        FROM bookings b
@@ -336,6 +361,11 @@ router.get('/:id', async (req, res) => {
       [req.params.id]
     );
     if (!rows[0]) return res.status(404).json({ error: 'Booking tidak ditemukan' });
+
+    const access = await verifyBookingAccess(req, rows[0].public_token);
+    if (!access.ok) {
+      return res.status(access.status).json({ error: access.error });
+    }
 
     const booking = rows[0];
     // Hitung dp_amount jika package_price sudah diisi
@@ -349,7 +379,28 @@ router.get('/:id', async (req, res) => {
       booking.calculated_dp = dp;
     }
 
-    // Ambil payment terkait (jika ada)
+    // Jika diakses klien publik (bukan admin), batasi field PII sensitif
+    if (!access.isAdmin) {
+      return res.json({
+        id: booking.id,
+        client_name: booking.client_name,
+        event_date: booking.event_date,
+        event_time: booking.event_time,
+        location: booking.location,
+        package_name: booking.package_name,
+        package_price: booking.package_price,
+        dp_amount: booking.dp_amount,
+        calculated_dp: booking.calculated_dp,
+        status: booking.status,
+        category_name: booking.category_name,
+        category_slug: booking.category_slug,
+        dp_type: booking.dp_type,
+        dp_value: booking.dp_value,
+        color: booking.color,
+      });
+    }
+
+    // Ambil payment terkait (admin only)
     const payRes = await db.query(
       `SELECT id, amount, payment_type, status, proof_url, blob_key, proof_filename, created_at FROM payments
        WHERE booking_id = $1 ORDER BY created_at DESC`,
@@ -357,7 +408,7 @@ router.get('/:id', async (req, res) => {
     );
     booking.payments = payRes.rows;
 
-    // Ambil attachments terkait (jika ada)
+    // Ambil attachments terkait (admin only)
     const attachRes = await db.query(
       `SELECT id, file_url, blob_key, file_name, file_type, mime_type, file_size, created_at
        FROM attachments
@@ -374,7 +425,7 @@ router.get('/:id', async (req, res) => {
 });
 
 // POST /api/bookings/:id/upload-dp — konfirmasi metadata setelah client upload ke Vercel Blob
-// Body JSON: { blobUrl, blobKey, fileName, mimeType, fileSize }
+// Body JSON: { token, blobUrl, blobKey, fileName, mimeType, fileSize }
 router.post('/:id/upload-dp', async (req, res) => {
   const bookingId = parseInt(req.params.id, 10);
   if (isNaN(bookingId)) return res.status(400).json({ error: 'ID booking tidak valid' });
@@ -399,7 +450,7 @@ router.post('/:id/upload-dp', async (req, res) => {
 
   try {
     const bookRes = await db.query(
-      `SELECT b.id, b.client_name, b.client_phone, b.dp_amount, b.status,
+      `SELECT b.id, b.client_name, b.client_phone, b.dp_amount, b.status, b.public_token,
               bc.dp_type, bc.dp_value
        FROM bookings b
        JOIN booking_categories bc ON b.category_id = bc.id
@@ -408,6 +459,11 @@ router.post('/:id/upload-dp', async (req, res) => {
     );
     if (!bookRes.rows[0]) return res.status(404).json({ error: 'Booking tidak ditemukan' });
     const booking = bookRes.rows[0];
+
+    const access = await verifyBookingAccess(req, booking.public_token);
+    if (!access.ok) {
+      return res.status(access.status).json({ error: access.error });
+    }
 
     if (booking.status === 'confirmed' || booking.status === 'cancelled') {
       return res.status(409).json({ error: `Booking sudah berstatus ${booking.status}` });
@@ -1484,7 +1540,8 @@ router.patch('/admin/:id/reject-dp', auth, auth.requirePermission('payment.verif
 
     // Notifikasi WA ke klien
     const reasonText = reason ? `\n\nAlasan: _${reason}_` : '';
-    const uploadDpUrl = buildPublicUrl(`/upload-dp.html?booking=${booking.id}`);
+    const tokenPart = booking.public_token ? `&token=${encodeURIComponent(booking.public_token)}` : '';
+    const uploadDpUrl = buildPublicUrl(`/upload-dp?booking=${booking.id}${tokenPart}`);
     // Coba template dari DB (dp_rejected)
     let msg = await getWaTemplate('dp_rejected', {
       client_name: booking.client_name,

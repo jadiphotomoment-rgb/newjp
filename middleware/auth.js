@@ -3,8 +3,8 @@
 const jwt = require('jsonwebtoken');
 const { hasPermission } = require('../constants/permissions');
 const { getUserState } = require('../utils/tokenVersionCache');
-
-const JWT_SECRET = process.env.JWT_SECRET || 'fallback_secret_change_me';
+const { parseCookies } = require('./adminSecurity');
+const { getJwtSecret } = require('../config/secrets');
 
 /**
  * Express middleware: Verifikasi JWT access token (15 menit)
@@ -20,13 +20,18 @@ async function authenticate(req, res, next) {
     token = req.query.token;
   }
 
+  if (!token && req.headers.cookie) {
+    const cookies = parseCookies(req.headers.cookie);
+    token = cookies.sf_access || null;
+  }
+
   if (!token) {
     return res.status(401).json({ error: 'Akses ditolak: token tidak ada' });
   }
 
   let decoded;
   try {
-    decoded = jwt.verify(token, JWT_SECRET);
+    decoded = jwt.verify(token, getJwtSecret());
   } catch (err) {
     const msg = err.name === 'TokenExpiredError'
       ? 'Sesi login telah berakhir, silakan refresh atau login kembali'

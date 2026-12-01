@@ -51,7 +51,7 @@
 
     .spinner {
       border: 3px solid rgba(0, 0, 0, 0.1);
-      border-left-color: var(--primary, #6366f1);
+      border-left-color: var(--primary, #2563eb);
       border-radius: 50%;
       width: 24px;
       height: 24px;
@@ -150,7 +150,7 @@
     }
 
     tr:hover td {
-      background: rgba(129, 140, 248, 0.04);
+      background: rgba(59, 130, 246, 0.04);
     }
 
     html.light th {
@@ -165,7 +165,7 @@
     }
 
     html.light tr:hover td {
-      background: rgba(99, 102, 241, 0.04);
+      background: rgba(37, 99, 235, 0.04);
     }
 
     /* Btns */
@@ -189,12 +189,12 @@
     }
 
     .btn-primary {
-      background: #6366f1;
+      background: #2563eb;
       color: #fff;
     }
 
     .btn-primary:hover {
-      background: #4f46e5;
+      background: #1d4ed8;
     }
 
     .btn-outline {
@@ -342,9 +342,9 @@
   <!-- Chart.js -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 
-  <link rel="stylesheet" href="/css/style.css?v=3">
-  <link rel="stylesheet" href="/css/admin-theme.css?v=1">
-  <script src="/js/theme.js?v=3"></script>
+  <link rel="stylesheet" href="/css/style.css?v=4">
+  <link rel="stylesheet" href="/css/admin-theme.css?v=2">
+  <script src="/js/theme.js?v=4"></script>
 
   <style>
     /* Reset some style.css configs */
@@ -366,15 +366,15 @@
 
   <!-- Sidebar -->
   <aside
-    class="fixed left-0 top-0 h-full w-72 bg-surface-container-lowest border-r border-outline-variant/30 z-50 flex flex-col transition-transform duration-300 transform -translate-x-full lg:translate-x-0"
+    class="fixed left-0 top-0 h-full w-[260px] bg-surface-container-lowest border-r border-outline-variant/30 z-50 flex flex-col transition-transform duration-300 transform -translate-x-full lg:translate-x-0"
     id="sidebar">
     <div class="p-lg flex items-center justify-between gap-sm mb-md border-b border-outline-variant/20 pb-4">
       <div class="flex items-center gap-2">
 
-        <img src="/img/Logo warna.webp" alt="Jadiphoto.Moment" class="h-8 w-auto object-contain" />
+        <img loading="lazy" src="/img/Logo warna.webp" alt="Jadiphoto.Moment" class="h-8 w-auto object-contain" />
       </div>
       <button type="button" data-sidebar-close aria-label="Tutup menu" class="lg:hidden text-on-surface-variant">
-        <span class="material-symbols-outlined">close</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0" data-icon="close"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
     </div>
 
@@ -391,66 +391,66 @@
     <nav class="flex-1 px-md space-y-2">
       <a href="/admin/dashboard.html"
         class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all">
-        <span class="material-symbols-outlined">dashboard</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0" data-icon="dashboard"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
         <span class="font-label-md">Dashboard</span>
       </a>
       <a href="/admin/bookings.html"
         class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all">
-        <span class="material-symbols-outlined">calendar_today</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0" data-icon="calendar_today"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
         <span class="font-label-md">Booking</span>
       </a>
       <a href="/admin/approvals.html"
         class="flex items-center justify-between px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all">
         <div class="flex items-center gap-3">
-          <span class="material-symbols-outlined">verified</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0" data-icon="verified"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg>
           <span class="font-label-md">Persetujuan</span>
         </div>
         <span id="approval-badge-count" class="hidden px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-500 text-black">0</span>
       </a>
       <a href="/admin/sessions.html"
         class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all">
-        <span class="material-symbols-outlined">add_a_photo</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0" data-icon="add_a_photo"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
         <span class="font-label-md">Sesi Sortir</span>
       </a>
       <a href="/admin/finance.html" data-role="owner"
         class="flex items-center gap-3 px-4 py-3 rounded-lg transition-all bg-primary/10 text-primary font-semibold"
         aria-current="page">
-        <span class="material-symbols-outlined">payments</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0" data-icon="payments"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>
         <span class="font-label-md">Keuangan</span>
       </a>
       <a href="/admin/users.html" data-role="owner"
         class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all">
-        <span class="material-symbols-outlined">group</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0" data-icon="group"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
         <span class="font-label-md">Manajemen Staff</span>
       </a>
       <a href="/admin/monitoring.html" data-role="owner"
         class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all">
-        <span class="material-symbols-outlined">monitoring</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0" data-icon="monitoring"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
         <span class="font-label-md">Monitoring Staff</span>
       </a>
       <a href="/admin/activity.html" data-role="owner"
         class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all">
-        <span class="material-symbols-outlined">history</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0" data-icon="history"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
         <span class="font-label-md">Audit Log</span>
       </a>
       <a href="/admin/categories.html"
         class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all">
-        <span class="material-symbols-outlined">category</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0" data-icon="category"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
         <span class="font-label-md">Kategori</span>
       </a>      <a href="/admin/wa-templates.html"
         class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all">
-        <span class="material-symbols-outlined">chat</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0" data-icon="chat"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
         <span class="font-label-md">Template WA</span>
       </a>
       <a href="/admin/terms.html"
         class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all">
-        <span class="material-symbols-outlined">gavel</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0" data-icon="gavel"><path d="m14.5 12.5-8 8a2.119 2.119 0 1 1-3-3l8-8"/><path d="m16 16 6-6M8 8l6-6M9 7l8 8M21 11l-8-8"/></svg>
         <span class="font-label-md">Term & Condition</span>
       </a>
 
       <a href="/admin/shortlinks.html"
         class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all">
-        <span class="material-symbols-outlined">link</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0" data-icon="link"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
         <span class="font-label-md">Shortlink</span>
       </a>
     </nav>
@@ -459,34 +459,34 @@
       <button
         class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container transition-all text-left"
         id="btn-change-pass">
-        <span class="material-symbols-outlined">lock_reset</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0" data-icon="lock_reset"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
         <span class="font-label-md">Ganti Password</span>
       </button>
       <button
         class="flex items-center gap-3 px-4 py-3 rounded-lg text-error hover:bg-error/10 transition-all text-left mt-2"
         id="btn-logout">
-        <span class="material-symbols-outlined">logout</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0" data-icon="logout"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
         <span class="font-label-md">Keluar</span>
       </button>
     </div>
   </aside>
 
   <!-- Main Content -->
-  <div class="lg:pl-72 flex flex-col min-h-screen">
+  <div class="admin-main-wrapper flex flex-col min-h-screen">
 
     <header
       class="sticky top-0 h-16 bg-surface-container-lowest/80 backdrop-blur-xl border-b border-outline-variant/20 z-40 flex items-center justify-between px-4 lg:px-8">
       <div class="flex items-center gap-4">
         <button type="button" data-sidebar-toggle aria-label="Buka menu" aria-controls="sidebar" aria-expanded="false"
           class="lg:hidden text-on-surface-variant inline-flex items-center justify-center w-11 h-11 -ml-2 rounded-lg">
-          <span class="material-symbols-outlined">menu</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0" data-icon="menu"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
         </button>
         <h1 class="font-headline-md text-on-surface hidden sm:block">Dashboard Keuangan</h1>
       </div>
       <div class="flex items-center gap-4">
         <button class="btn btn-icon text-on-surface-variant hover:bg-surface-container transition-all"
           onclick="toggleTheme()" aria-label="Ganti tema">
-          <span class="material-symbols-outlined" data-theme-icon>light_mode</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0" data-icon="light_mode" data-theme-icon><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
         </button>
       </div>
     </header>
@@ -536,7 +536,7 @@
         <!-- Monthly chart -->
         <div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-6">
           <h3 class="font-headline-sm text-on-surface mb-5 flex items-center gap-2">
-            <span class="material-symbols-outlined text-primary">bar_chart</span> Pemasukan per Bulan
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-primary" data-icon="bar_chart"><line x1="12" x2="12" y1="20" y2="10"/><line x1="18" x2="18" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="16"/></svg> Pemasukan per Bulan
           </h3>
           <div class="chart-wrap">
             <canvas id="monthly-chart"></canvas>
@@ -546,7 +546,7 @@
         <!-- Category breakdown -->
         <div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-6">
           <h3 class="font-headline-sm text-on-surface mb-5 flex items-center gap-2">
-            <span class="material-symbols-outlined text-primary">pie_chart</span> Breakdown Kategori
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-primary" data-icon="pie_chart"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg> Breakdown Kategori
           </h3>
           <div class="cat-breakdown" id="cat-breakdown">
             <div class="loading-overlay h-40">
@@ -559,11 +559,11 @@
       <!-- Tabs Switcher: Transaksi Kas vs Verifikasi Pembayaran -->
       <div class="flex items-center gap-2 border-b border-outline-variant/30 pb-3">
         <button id="tab-btn-tx" onclick="switchFinanceTab('transactions')" class="px-4 py-2.5 rounded-xl font-bold text-sm bg-primary text-on-primary shadow-sm flex items-center gap-2 transition-all">
-          <span class="material-symbols-outlined text-[18px]">account_balance_wallet</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-[18px]" data-icon="account_balance_wallet"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
           <span>Buku Kas & Transaksi</span>
         </button>
         <button id="tab-btn-payments" onclick="switchFinanceTab('payments')" class="px-4 py-2.5 rounded-xl font-bold text-sm text-on-surface-variant hover:bg-surface-container flex items-center gap-2 transition-all">
-          <span class="material-symbols-outlined text-[18px]">receipt_long</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-[18px]" data-icon="receipt_long"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M14 8H8M16 12H8M13 16H8"/></svg>
           <span>Verifikasi Pembayaran Client</span>
           <span id="tab-pending-badge" class="hidden px-2 py-0.5 rounded-full text-xs font-bold bg-amber-500 text-black">0</span>
         </button>
@@ -575,19 +575,19 @@
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div class="bg-surface-container-lowest p-5 rounded-xl border border-outline-variant/30 shadow-sm">
             <div class="text-xs text-on-surface-variant font-semibold uppercase flex items-center gap-1.5">
-              <span class="material-symbols-outlined text-emerald-500 text-base">arrow_downward</span> Total Pemasukan
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-emerald-500 text-base" data-icon="arrow_downward"><path d="M12 5v14M19 12l-7 7-7-7"/></svg> Total Pemasukan
             </div>
             <div class="text-2xl font-bold text-emerald-500 mt-2" id="tx-summary-income">Rp 0</div>
           </div>
           <div class="bg-surface-container-lowest p-5 rounded-xl border border-outline-variant/30 shadow-sm">
             <div class="text-xs text-on-surface-variant font-semibold uppercase flex items-center gap-1.5">
-              <span class="material-symbols-outlined text-error text-base">arrow_upward</span> Total Pengeluaran
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-error text-base" data-icon="arrow_upward"><path d="M12 19V5M5 12l7-7 7 7"/></svg> Total Pengeluaran
             </div>
             <div class="text-2xl font-bold text-error mt-2" id="tx-summary-expense">Rp 0</div>
           </div>
           <div class="bg-surface-container-lowest p-5 rounded-xl border border-outline-variant/30 shadow-sm">
             <div class="text-xs text-on-surface-variant font-semibold uppercase flex items-center gap-1.5">
-              <span class="material-symbols-outlined text-primary text-base">account_balance</span> Saldo Bersih
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-primary text-base" data-icon="account_balance"><path d="M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2 2 7h20z"/></svg> Saldo Bersih
             </div>
             <div class="text-2xl font-bold text-on-surface mt-2" id="tx-summary-balance">Rp 0</div>
           </div>
@@ -597,11 +597,11 @@
         <div class="bg-surface-container-lowest rounded-xl border border-outline-variant/30 flex flex-col overflow-hidden shadow-sm">
           <div class="p-5 border-b border-outline-variant/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-surface-bright">
             <div class="flex items-center gap-2">
-              <span class="material-symbols-outlined text-primary">account_balance_wallet</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-primary" data-icon="account_balance_wallet"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
               <h2 class="font-headline-md text-on-surface">Daftar Transaksi Kas</h2>
             </div>
             <button class="btn btn-primary btn-sm flex items-center gap-2 px-3.5 py-2 rounded-lg font-semibold shadow-sm" onclick="openCreateTxModal()">
-              <span class="material-symbols-outlined text-[18px]">add</span> Tambah Transaksi
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-[18px]" data-icon="add"><path d="M12 5v14M5 12h14"/></svg> Tambah Transaksi
             </button>
           </div>
 
@@ -646,7 +646,7 @@
             <div class="spinner border-primary"></div>
           </div>
           <div id="tx-empty" class="hidden flex flex-col items-center justify-center p-12 text-center h-48">
-            <span class="material-symbols-outlined text-on-surface-variant text-[36px] mb-2">payments</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-on-surface-variant text-[36px] mb-2" data-icon="payments"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>
             <p class="text-sm text-on-surface-variant">Belum ada transaksi pada periode ini.</p>
           </div>
 
@@ -675,11 +675,11 @@
       <div id="container-payments" class="hidden bg-surface-container-lowest rounded-xl border border-outline-variant/30 flex flex-col overflow-hidden">
         <div class="p-5 border-b border-outline-variant/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-surface-bright">
           <h2 class="font-headline-md text-on-surface flex items-center gap-2">
-            <span class="material-symbols-outlined">receipt_long</span> Daftar Pembayaran Client
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0" data-icon="receipt_long"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M14 8H8M16 12H8M13 16H8"/></svg> Daftar Pembayaran Client
           </h2>
           <button class="btn btn-outline border-outline-variant/50 bg-surface-container-lowest" id="btn-export-csv"
             onclick="exportCsv()">
-            <span class="material-symbols-outlined text-[18px]">download</span> Ekspor CSV
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-[18px]" data-icon="download"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg> Ekspor CSV
           </button>
         </div>
 
@@ -707,7 +707,7 @@
 
         <div id="payments-empty" class="hidden flex flex-col items-center justify-center p-12 text-center h-48">
           <div class="w-16 h-16 bg-surface-container rounded-full flex items-center justify-center mb-4">
-            <span class="material-symbols-outlined text-on-surface-variant text-[32px]">credit_card_off</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-on-surface-variant text-[32px]" data-icon="credit_card_off"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20M2 2l20 20"/></svg>
           </div>
           <h3 class="font-headline-sm text-on-surface">Belum ada pembayaran</h3>
         </div>
@@ -746,7 +746,7 @@
     <div class="proof-popup" style="z-index:10001; max-width:400px">
       <div class="flex flex-col items-center text-center p-4">
         <div class="w-14 h-14 rounded-full bg-error/10 flex items-center justify-center mb-4">
-          <span class="material-symbols-outlined text-error text-[32px]">warning</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-error text-[32px]" data-icon="warning"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/></svg>
         </div>
         <h3 class="font-headline-sm text-on-surface mb-2">Hapus Data Pembayaran?</h3>
         <p id="modal-del-payment-desc" class="text-on-surface-variant text-sm mb-6">
@@ -832,7 +832,7 @@
   <div id="modal-del-tx" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm hidden">
     <div class="bg-surface-container-lowest border border-outline-variant/30 rounded-2xl w-full max-w-sm p-6 shadow-2xl relative text-on-surface text-center">
       <div class="w-12 h-12 rounded-full bg-error/15 text-error flex items-center justify-center mx-auto mb-3">
-        <span class="material-symbols-outlined text-2xl">delete</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-2xl" data-icon="delete"><path d="M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
       </div>
       <h3 class="text-base font-bold mb-1">Hapus Transaksi?</h3>
       <p class="text-xs text-on-surface-variant mb-4" id="modal-del-tx-desc">Transaksi ini akan dihapus (soft delete) dari buku kas dan rekap saldo.</p>
@@ -1033,21 +1033,21 @@
           <td class="text-xs text-on-surface-variant">${p.package_price ? fmtMoney(p.package_price) : '—'}</td>
           <td>
             ${p.proof_url
-          ? `<button class="btn btn-outline btn-sm bg-surface-container-lowest" onclick='showProofPopup(paymentsData[${idx}])'><span class="material-symbols-outlined text-[16px]">visibility</span> Review</button>`
+          ? `<button class="btn btn-outline btn-sm bg-surface-container-lowest" onclick='showProofPopup(paymentsData[${idx}])'><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-[16px]" data-icon="visibility"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg> Review</button>`
           : '<span class="text-xs text-on-surface-variant italic">Belum upload</span>'}
           </td>
           <td><span class="badge badge-${p.status}">${p.status === 'pending' ? '⏳ Menunggu' : p.status === 'approved' ? '✅ Disetujui' : '❌ Ditolak'}</span></td>
           <td>
             ${p.status === 'pending' ? `
               <div class="flex gap-2">
-                <button class="btn btn-primary btn-sm px-2" title="Approve" onclick="approvePayment(${p.id})"><span class="material-symbols-outlined text-[16px]">check</span></button>
-                <button class="btn btn-danger btn-sm px-2" title="Reject" onclick="rejectPayment(${p.id})"><span class="material-symbols-outlined text-[16px]">close</span></button>
+                <button class="btn btn-primary btn-sm px-2" title="Approve" onclick="approvePayment(${p.id})"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-[16px]" data-icon="check"><path d="M20 6 9 17l-5-5"/></svg></button>
+                <button class="btn btn-danger btn-sm px-2" title="Reject" onclick="rejectPayment(${p.id})"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-[16px]" data-icon="close"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
               </div>
             ` : p.approved_by_name ? `<span class="text-xs text-on-surface-variant">oleh ${p.approved_by_name}</span>` : '—'}
           </td>
           <td>
             <button class="btn btn-icon btn-sm text-error hover:bg-error/10" title="Hapus permanen" onclick="confirmDeletePayment(${p.id}, '${(p.client_name || '').replace(/'/g, "&#39;")}')">
-              <span class="material-symbols-outlined text-[18px]">delete</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-[18px]" data-icon="delete"><path d="M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
             </button>
           </td>
         </tr>
@@ -1073,7 +1073,7 @@
               <button class="btn btn-primary btn-sm flex-1" onclick="approvePayment(${p.id})">Approve</button>
               <button class="btn btn-danger btn-sm flex-1" onclick="rejectPayment(${p.id})">Reject</button>
             ` : ''}
-            <button class="btn btn-icon btn-sm text-error hover:bg-error/10" title="Hapus" onclick="confirmDeletePayment(${p.id}, '${(p.client_name || '').replace(/'/g, "&#39;")}')"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+            <button class="btn btn-icon btn-sm text-error hover:bg-error/10" title="Hapus" onclick="confirmDeletePayment(${p.id}, '${(p.client_name || '').replace(/'/g, "&#39;")}')"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-[18px]" data-icon="delete"><path d="M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg></button>
           </div>
         </div>
       `).join('');
@@ -1097,11 +1097,11 @@
         <div class="font-headline-sm text-on-surface mb-4 border-b border-outline-variant/30 pb-2 flex justify-between items-center">
           <span>${proofLabel}</span>
           <button class="btn btn-icon btn-outline border-none hover:bg-surface-container" onclick="closeProofPopup()">
-            <span class="material-symbols-outlined">close</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0" data-icon="close"><path d="M18 6 6 18M6 6l12 12"/></svg>
           </button>
         </div>
-        ${isImg ? `<div class="rounded-lg overflow-hidden border border-outline-variant/30 bg-black/5 mb-4 flex items-center justify-center min-h-[150px]"><img src="${secureUrl}" alt="${proofLabel}" class="w-full max-h-[300px] object-contain"></div>` : ''}
-        ${isPdf && p.proof_url ? `<div class="p-4 bg-surface-container-low border border-outline-variant/30 rounded-lg text-center mb-4"><span class="material-symbols-outlined text-4xl text-primary mb-2">picture_as_pdf</span><p class="text-sm font-semibold mb-2">${p.proof_filename || 'Dokumen PDF'}</p><a href="${secureUrl}" target="_blank" class="btn btn-primary btn-sm inline-flex">📄 Buka ${proofLabel} (PDF)</a></div>` : ''}
+        ${isImg ? `<div class="rounded-lg overflow-hidden border border-outline-variant/30 bg-black/5 mb-4 flex items-center justify-center min-h-[150px]"><img loading="lazy" src="${secureUrl}" alt="${proofLabel}" class="w-full max-h-[300px] object-contain"></div>` : ''}
+        ${isPdf && p.proof_url ? `<div class="p-4 bg-surface-container-low border border-outline-variant/30 rounded-lg text-center mb-4"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-4xl text-primary mb-2" data-icon="picture_as_pdf"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15h6M9 11h2"/></svg><p class="text-sm font-semibold mb-2">${p.proof_filename || 'Dokumen PDF'}</p><a href="${secureUrl}" target="_blank" class="btn btn-primary btn-sm inline-flex">📄 Buka ${proofLabel} (PDF)</a></div>` : ''}
         
         <div class="flex flex-col gap-2 text-sm mb-4 bg-surface-container-low p-4 rounded-lg">
           <div class="flex"><span class="text-on-surface-variant w-24">Klien</span><span class="font-semibold">${p.client_name}</span></div>
@@ -1114,15 +1114,15 @@
         </div>
         
         
-        ${p.proof_url ? `<a href="${secureUrl}" target="_blank" class="btn btn-outline w-full justify-center mb-4"><span class="material-symbols-outlined text-[18px]">open_in_new</span> Buka File Asli</a>` : ''}
+        ${p.proof_url ? `<a href="${secureUrl}" target="_blank" class="btn btn-outline w-full justify-center mb-4"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-[18px]" data-icon="open_in_new"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg> Buka File Asli</a>` : ''}
         
         <div class="flex gap-2">
           ${p.status === 'pending' ? `
             <button class="btn btn-primary flex-1 justify-center" onclick="approvePayment(${p.id}); closeProofPopup()">
-              <span class="material-symbols-outlined text-[18px]">check_circle</span> Approve
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-[18px]" data-icon="check_circle"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg> Approve
             </button>
             <button class="btn btn-danger flex-1 justify-center" onclick="rejectPayment(${p.id}); closeProofPopup()">
-              <span class="material-symbols-outlined text-[18px]">cancel</span> Reject
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-[18px]" data-icon="cancel"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg> Reject
             </button>
           ` : `<button class="btn btn-outline flex-1 justify-center" onclick="closeProofPopup()">Tutup</button>`}
         </div>
@@ -1462,7 +1462,8 @@
     loadTransactions();
     loadPayments();
   </script>
-  <script src="/js/admin-nav.js?v=6"></script>
+  <script src="/js/admin-icons.js?v=1" defer></script>
+  <script src="/js/admin-nav.js?v=7"></script>
 </body>
 
 </html>

@@ -910,7 +910,7 @@
       // Upload via server-side proxy (sama dengan DP)
       var formData = new FormData();
       formData.append('file', selectedFile);
-      formData.append('pathname', pathname);
+      formData.append('pelunasanToken', TOKEN);
       formData.append('fileType', 'pelunasan_proof');
 
       var uploadRes = await fetch('/api/upload/file', { method: 'POST', body: formData });

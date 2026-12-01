@@ -1410,7 +1410,7 @@
           return;
         }
 
-        window.location.href = `/upload-dp.html?booking=${data.bookingId}`;
+        window.location.href = data.nextStep || `/upload-dp?booking=${data.bookingId}${data.publicToken ? `&token=${encodeURIComponent(data.publicToken)}` : ''}`;
       } catch (err) {
         alertEl.textContent = 'Terjadi kesalahan. Coba lagi.';
         alertEl.classList.remove('hidden');

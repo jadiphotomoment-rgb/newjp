@@ -1,0 +1,5 @@
+.env*
+*.db*
+tests/
+public/test-upload.html
+

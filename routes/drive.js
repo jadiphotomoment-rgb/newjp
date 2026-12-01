@@ -5,6 +5,9 @@ const router  = express.Router();
 const https   = require('https');
 const http    = require('http');
 const db      = require('../database');
+const { verifyAdminSession } = require('../middleware/adminSecurity');
+
+const sessionFilesMap = new Map(); // sessionUuid -> { folderId, fileIds: Set, ts }
 
 // ── In-memory cache untuk file list (TTL 5 menit) ────────────────
 const fileListCache = new Map();
@@ -111,13 +114,19 @@ router.get('/files', async (req, res) => {
       });
     }
 
-    // Gunakan endpoint /api/drive/thumbnail/:id sebagai proxy (relative path aman dari Mixed Content)
+    // Gunakan endpoint /api/drive/thumbnail/:id sebagai proxy (wajib sertakan session UUID)
     const files  = parsed.files.map(f => ({
       id:           f.id,
       name:         f.name,
-      thumbnailUrl: `/api/drive/thumbnail/${f.id}?sz=s400`,
-      fullUrl:      `/api/drive/thumbnail/${f.id}?sz=s1200`,
+      thumbnailUrl: `/api/drive/thumbnail/${f.id}?sz=s400&session=${encodeURIComponent(sessionUuid)}`,
+      fullUrl:      `/api/drive/thumbnail/${f.id}?sz=s1200&session=${encodeURIComponent(sessionUuid)}`,
     }));
+
+    sessionFilesMap.set(String(sessionUuid), {
+      folderId,
+      fileIds: new Set(parsed.files.map(f => f.id)),
+      ts: Date.now(),
+    });
 
     const result = { files, total: files.length };
     setCache(cacheKey, result);
@@ -139,10 +148,33 @@ const THUMB_TTL  = 30 * 60 * 1000; // 30 menit
 router.get('/thumbnail/:fileId', async (req, res) => {
   const { fileId } = req.params;
   const sz = req.query.sz || 's400';
+  const sessionUuid = String(req.query.session || '').trim();
 
   // Validasi fileId
   if (!/^[A-Za-z0-9_-]{10,}$/.test(fileId)) {
     return res.status(400).send('Invalid file ID');
+  }
+
+  // Wajibkan session aktif atau admin session yang terautentikasi
+  const adminSession = await verifyAdminSession(req);
+  if (!adminSession) {
+    if (!sessionUuid) {
+      return res.status(401).json({ error: 'Parameter session diperlukan untuk mengakses foto' });
+    }
+    try {
+      const { rows } = await db.query('SELECT folder_id, status FROM sessions WHERE uuid = $1', [sessionUuid]);
+      const sess = rows[0];
+      if (!sess || sess.status !== 'active') {
+        return res.status(403).json({ error: 'Sesi tidak ditemukan atau sudah tidak aktif' });
+      }
+      const cachedSess = sessionFilesMap.get(sessionUuid);
+      if (cachedSess && Date.now() - cachedSess.ts < CACHE_TTL_MS && !cachedSess.fileIds.has(fileId)) {
+        return res.status(403).json({ error: 'File tidak termasuk dalam sesi ini' });
+      }
+    } catch (err) {
+      console.error('[drive] thumbnail auth error:', err);
+      return res.status(500).json({ error: 'Database error' });
+    }
   }
 
   const cacheKey = `${fileId}_${sz}`;

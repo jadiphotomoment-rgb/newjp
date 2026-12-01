@@ -51,7 +51,7 @@
 
     .spinner {
       border: 3px solid rgba(0, 0, 0, 0.1);
-      border-left-color: #818cf8;
+      border-left-color: #60a5fa;
       border-radius: 50%;
       width: 24px;
       height: 24px;
@@ -90,7 +90,7 @@
     }
 
     .tab-btn.active {
-      color: #818cf8;
+      color: #60a5fa;
     }
 
     .tab-btn.active::after {
@@ -100,7 +100,7 @@
       left: 0;
       right: 0;
       height: 2px;
-      background: #818cf8;
+      background: #60a5fa;
       border-radius: 2px;
     }
 
@@ -109,11 +109,11 @@
     }
 
     html.light .tab-btn.active {
-      color: #6366f1;
+      color: #2563eb;
     }
 
     html.light .tab-btn.active::after {
-      background: #6366f1;
+      background: #2563eb;
     }
 
     .tab-panel {
@@ -155,7 +155,7 @@
     }
 
     tr:hover td {
-      background: rgba(129, 140, 248, 0.04);
+      background: rgba(59, 130, 246, 0.04);
     }
 
     html.light th {
@@ -170,7 +170,7 @@
     }
 
     html.light tr:hover td {
-      background: rgba(99, 102, 241, 0.04);
+      background: rgba(37, 99, 235, 0.04);
     }
 
     /* ── Badges ── */
@@ -410,8 +410,8 @@
 
     .edit-form input:focus,
     .edit-form select:focus {
-      border-color: #818cf8;
-      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+      border-color: #60a5fa;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
     }
 
     html.light .edit-form input,
@@ -465,12 +465,12 @@
     }
 
     .btn-primary {
-      background: #6366f1;
+      background: #2563eb;
       color: #fff;
     }
 
     .btn-primary:hover {
-      background: #4f46e5;
+      background: #1d4ed8;
     }
 
     .btn-outline {
@@ -513,9 +513,9 @@
     rel="stylesheet" />
   <!-- FullCalendar -->
   <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/index.global.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=3">
-  <link rel="stylesheet" href="/css/admin-theme.css?v=1">
-  <script src="/js/theme.js?v=3"></script>
+  <link rel="stylesheet" href="/css/style.css?v=4">
+  <link rel="stylesheet" href="/css/admin-theme.css?v=2">
+  <script src="/js/theme.js?v=4"></script>
 
   <style>
     /* Reset some style.css configs */
@@ -537,15 +537,15 @@
 
   <!-- Sidebar -->
   <aside
-    class="fixed left-0 top-0 h-full w-72 bg-surface-container-lowest border-r border-outline-variant/30 z-50 flex flex-col transition-transform duration-300 transform -translate-x-full lg:translate-x-0"
+    class="fixed left-0 top-0 h-full w-[260px] bg-surface-container-lowest border-r border-outline-variant/30 z-50 flex flex-col transition-transform duration-300 transform -translate-x-full lg:translate-x-0"
     id="sidebar">
     <div class="p-lg flex items-center justify-between gap-sm mb-md border-b border-outline-variant/20 pb-4">
       <div class="flex items-center gap-2">
 
-        <img src="/img/Logo warna.webp" alt="Jadiphoto.Moment" class="h-8 w-auto object-contain" />
+        <img loading="lazy" src="/img/Logo warna.webp" alt="Jadiphoto.Moment" class="h-8 w-auto object-contain" />
       </div>
       <button type="button" data-sidebar-close aria-label="Tutup menu" class="lg:hidden text-on-surface-variant">
-        <span class="material-symbols-outlined">close</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0" data-icon="close"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
     </div>
 
@@ -562,66 +562,66 @@
     <nav class="flex-1 px-md space-y-2">
       <a href="/admin/dashboard.html"
         class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all">
-        <span class="material-symbols-outlined">dashboard</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0" data-icon="dashboard"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
         <span class="font-label-md">Dashboard</span>
       </a>
       <a href="/admin/bookings.html"
         class="flex items-center gap-3 px-4 py-3 rounded-lg transition-all bg-primary/10 text-primary font-semibold"
         aria-current="page">
-        <span class="material-symbols-outlined">calendar_today</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0" data-icon="calendar_today"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
         <span class="font-label-md">Booking</span>
       </a>
       <a href="/admin/approvals.html"
         class="flex items-center justify-between px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all">
         <div class="flex items-center gap-3">
-          <span class="material-symbols-outlined">verified</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0" data-icon="verified"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg>
           <span class="font-label-md">Persetujuan</span>
         </div>
         <span id="approval-badge-count" class="hidden px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-500 text-black">0</span>
       </a>
       <a href="/admin/sessions.html"
         class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all">
-        <span class="material-symbols-outlined">add_a_photo</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0" data-icon="add_a_photo"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
         <span class="font-label-md">Sesi Sortir</span>
       </a>
       <a href="/admin/finance.html" data-role="owner"
         class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all">
-        <span class="material-symbols-outlined">payments</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0" data-icon="payments"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>
         <span class="font-label-md">Keuangan</span>
       </a>
       <a href="/admin/users.html" data-role="owner"
         class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all">
-        <span class="material-symbols-outlined">group</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0" data-icon="group"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
         <span class="font-label-md">Manajemen Staff</span>
       </a>
       <a href="/admin/monitoring.html" data-role="owner"
         class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all">
-        <span class="material-symbols-outlined">monitoring</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0" data-icon="monitoring"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
         <span class="font-label-md">Monitoring Staff</span>
       </a>
       <a href="/admin/activity.html" data-role="owner"
         class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all">
-        <span class="material-symbols-outlined">history</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0" data-icon="history"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
         <span class="font-label-md">Audit Log</span>
       </a>
       <a href="/admin/categories.html"
         class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all">
-        <span class="material-symbols-outlined">category</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0" data-icon="category"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
         <span class="font-label-md">Kategori</span>
       </a>      <a href="/admin/wa-templates.html"
         class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all">
-        <span class="material-symbols-outlined">chat</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0" data-icon="chat"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
         <span class="font-label-md">Template WA</span>
       </a>
       <a href="/admin/terms.html"
         class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all">
-        <span class="material-symbols-outlined">gavel</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0" data-icon="gavel"><path d="m14.5 12.5-8 8a2.119 2.119 0 1 1-3-3l8-8"/><path d="m16 16 6-6M8 8l6-6M9 7l8 8M21 11l-8-8"/></svg>
         <span class="font-label-md">Term & Condition</span>
       </a>
 
       <a href="/admin/shortlinks.html"
         class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all">
-        <span class="material-symbols-outlined">link</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0" data-icon="link"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
         <span class="font-label-md">Shortlink</span>
       </a>
     </nav>
@@ -630,40 +630,40 @@
       <button
         class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container transition-all text-left"
         id="btn-change-pass">
-        <span class="material-symbols-outlined">lock_reset</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0" data-icon="lock_reset"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
         <span class="font-label-md">Ganti Password</span>
       </button>
       <button
         class="flex items-center gap-3 px-4 py-3 rounded-lg text-error hover:bg-error/10 transition-all text-left mt-2"
         id="btn-logout">
-        <span class="material-symbols-outlined">logout</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0" data-icon="logout"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
         <span class="font-label-md">Keluar</span>
       </button>
     </div>
   </aside>
 
   <!-- Main Content -->
-  <div class="lg:pl-72 flex flex-col min-h-screen">
+  <div class="admin-main-wrapper flex flex-col min-h-screen">
 
     <header
       class="sticky top-0 h-16 bg-surface-container-lowest/80 backdrop-blur-xl border-b border-outline-variant/20 z-40 flex items-center justify-between px-4 lg:px-8">
       <div class="flex items-center gap-4">
         <button type="button" data-sidebar-toggle aria-label="Buka menu" aria-controls="sidebar" aria-expanded="false"
           class="lg:hidden text-on-surface-variant inline-flex items-center justify-center w-11 h-11 -ml-2 rounded-lg">
-          <span class="material-symbols-outlined">menu</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0" data-icon="menu"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
         </button>
         <h1 class="font-headline-md text-on-surface hidden sm:block">Manajemen Booking</h1>
       </div>
       <div class="flex items-center gap-4">
         <button id="btn-connect-google" class="btn btn-outline btn-sm bg-surface-container-lowest border-primary/30 text-primary hidden" onclick="connectGoogle()">
-          <span class="material-symbols-outlined text-[16px]">calendar_month</span> Hubungkan Kalender
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-[16px]" data-icon="calendar_month"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></svg> Hubungkan Kalender
         </button>
         <span id="badge-google-connected" class="badge badge-approved hidden" title="Google Calendar Terhubung">
-          <span class="material-symbols-outlined text-[14px] align-middle mr-1">check_circle</span> Kalender Terhubung
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-[14px] align-middle mr-1" data-icon="check_circle"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg> Kalender Terhubung
         </span>
         <button class="btn btn-icon text-on-surface-variant hover:bg-surface-container transition-all"
           onclick="toggleTheme()" aria-label="Ganti tema">
-          <span class="material-symbols-outlined" data-theme-icon>light_mode</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0" data-icon="light_mode" data-theme-icon><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
         </button>
       </div>
     </header>
@@ -699,7 +699,7 @@
         class="bg-primary/5 rounded-xl p-5 border border-primary/20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-full bg-primary/20 text-primary flex items-center justify-center">
-            <span class="material-symbols-outlined">link</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0" data-icon="link"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
           </div>
           <div>
             <div class="font-label-md text-primary mb-1">Link Booking Klien</div>
@@ -711,7 +711,7 @@
           <a id="booking-link" href="/booking.html" target="_blank"
             class="btn btn-outline border-primary/30 text-primary bg-surface-container-lowest">Buka Form</a>
           <button class="btn btn-primary" id="btn-copy-booking-link">
-            <span class="material-symbols-outlined text-[18px]">content_copy</span> Salin Link
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-[18px]" data-icon="content_copy"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg> Salin Link
           </button>
         </div>
       </div>
@@ -763,7 +763,7 @@
               <button class="btn btn-primary btn-sm px-4" id="btn-filter" aria-label="Terapkan filter">Filter</button>
               <button class="btn btn-outline btn-sm px-4" id="btn-reset-filter" aria-label="Reset semua filter">Reset</button>
               <button class="btn btn-primary btn-sm px-4 ml-auto flex items-center gap-1.5" onclick="window.AdminPelunasan ? window.AdminPelunasan.openCreateBookingModal() : null">
-                <span class="material-symbols-outlined text-[16px]">add</span> Tambah Booking Manual
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-[16px]" data-icon="add"><path d="M12 5v14M5 12h14"/></svg> Tambah Booking Manual
               </button>
             </div>
 
@@ -771,7 +771,7 @@
             <div class="flex flex-wrap items-center justify-between gap-2.5 pt-2 border-t border-outline-variant/10 text-xs">
               <div class="flex flex-wrap items-center gap-2">
                 <span class="text-on-surface-variant font-medium flex items-center gap-1">
-                  <span class="material-symbols-outlined text-[15px]">calendar_today</span> Tanggal:
+                  <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-[15px]" data-icon="calendar_today"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> Tanggal:
                 </span>
                 <input type="date" id="filter-date" aria-label="Filter satu tanggal" title="Pilih satu tanggal spesifik"
                   class="border border-outline-variant rounded-lg px-2.5 py-1 text-xs bg-surface-container-low text-on-surface focus:ring-1 focus:ring-primary focus:outline-none">
@@ -807,7 +807,7 @@
             <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-outline-variant/20">
               <div class="flex items-center gap-2.5">
                 <div class="w-9 h-9 rounded-lg bg-primary/20 text-primary flex items-center justify-center font-bold">
-                  <span class="material-symbols-outlined text-[20px]">calendar_month</span>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-[20px]" data-icon="calendar_month"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></svg>
                 </div>
                 <div>
                   <h3 id="summary-card-title" class="font-bold text-sm text-on-surface">Jadwal Foto</h3>
@@ -815,7 +815,7 @@
                 </div>
               </div>
               <button type="button" id="btn-copy-schedule" aria-label="Salin jadwal ke clipboard" class="btn btn-outline btn-sm border-primary/40 text-primary hover:bg-primary/10 flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">
-                <span class="material-symbols-outlined text-[16px]">content_copy</span> Salin Jadwal
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-[16px]" data-icon="content_copy"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg> Salin Jadwal
               </button>
             </div>
 
@@ -832,7 +832,7 @@
 
           <div id="bookings-empty" class="hidden flex flex-col items-center justify-center p-12 text-center h-64">
             <div class="w-16 h-16 bg-surface-container rounded-full flex items-center justify-center mb-4">
-              <span class="material-symbols-outlined text-on-surface-variant text-[32px]">event_busy</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-on-surface-variant text-[32px]" data-icon="event_busy"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M10 14l4 4M14 14l-4 4"/></svg>
             </div>
             <h3 class="font-headline-sm text-on-surface mb-2">Belum ada booking</h3>
             <p class="text-on-surface-variant text-sm">Booking dari klien akan muncul di sini.</p>
@@ -875,11 +875,11 @@
                     <div class="flex items-center gap-4">
                       <button
                         class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-colors"
-                        id="btn-cal-prev"><span class="material-symbols-outlined">chevron_left</span></button>
+                        id="btn-cal-prev"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0" data-icon="chevron_left"><path d="m15 18-6-6 6-6"/></svg></button>
                       <h2 class="font-headline-md text-on-surface" id="calendar-month-title">October 2023</h2>
                       <button
                         class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-colors"
-                        id="btn-cal-next"><span class="material-symbols-outlined">chevron_right</span></button>
+                        id="btn-cal-next"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0" data-icon="chevron_right"><path d="m9 18 6-6-6-6"/></svg></button>
                     </div>
                     <div class="flex items-center gap-2 bg-surface-container-low rounded-xl p-1">
                       <button
@@ -903,7 +903,7 @@
                   <div
                     class="bg-surface-container-lowest p-6 rounded-2xl shadow-md shadow-black/5 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 flex flex-col gap-2">
                     <div class="flex items-center justify-between">
-                      <span class="material-symbols-outlined text-tertiary-container">book_online</span>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-tertiary-container" data-icon="book_online"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01M9 8h6M9 12h4"/></svg>
                       <svg class="w-16 h-6 text-tertiary-container/30" preserveaspectratio="none" viewbox="0 0 100 20">
                         <path d="M0 20 Q 10 5, 20 15 T 40 10 T 60 15 T 80 5 T 100 10 L 100 20 L 0 20 Z"
                           fill="currentColor"></path>
@@ -917,7 +917,7 @@
                   <div
                     class="bg-surface-container-lowest p-6 rounded-2xl shadow-md shadow-black/5 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 flex flex-col gap-2">
                     <div class="flex items-center justify-between">
-                      <span class="material-symbols-outlined text-primary">payments</span>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-primary" data-icon="payments"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>
                       <svg class="w-16 h-6 text-primary/30" preserveaspectratio="none" viewbox="0 0 100 20">
                         <path d="M0 15 Q 20 20, 40 5 T 80 15 T 100 5 L 100 20 L 0 20 Z" fill="currentColor"></path>
                         <path d="M0 15 Q 20 20, 40 5 T 80 15 T 100 5" fill="none" stroke="currentColor"
@@ -930,7 +930,7 @@
                   <div
                     class="bg-surface-container-lowest p-6 rounded-2xl shadow-md shadow-black/5 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 flex flex-col gap-2">
                     <div class="flex items-center justify-between">
-                      <span class="material-symbols-outlined text-secondary">assignment</span>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-secondary" data-icon="assignment"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h6"/></svg>
                       <svg class="w-16 h-6 text-secondary/30" preserveaspectratio="none" viewbox="0 0 100 20">
                         <path d="M0 10 Q 25 15, 50 10 T 100 10 L 100 20 L 0 20 Z" fill="currentColor"></path>
                         <path d="M0 10 Q 25 15, 50 10 T 100 10" fill="none" stroke="currentColor" stroke-width="2">
@@ -958,20 +958,20 @@
                   <label class="flex items-center gap-4 group cursor-pointer task-checkbox">
                     <div
                       class="w-5 h-5 rounded border border-outline-variant flex items-center justify-center group-hover:border-primary transition-colors">
-                      <span class="material-symbols-outlined text-[16px] text-transparent">check</span>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-[16px] text-transparent" data-icon="check"><path d="M20 6 9 17l-5-5"/></svg>
                     </div>
                     <span class="font-body-sm text-on-surface flex-1">Confirm venue for weekend shoot</span>
                   </label>
                   <label class="flex items-center gap-4 group cursor-pointer task-checkbox">
                     <div
                       class="w-5 h-5 rounded border border-outline-variant flex items-center justify-center group-hover:border-primary transition-colors">
-                      <span class="material-symbols-outlined text-[16px] text-transparent">check</span>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-[16px] text-transparent" data-icon="check"><path d="M20 6 9 17l-5-5"/></svg>
                     </div>
                     <span class="font-body-sm text-on-surface flex-1">Send invoice to Delta Corp</span>
                   </label>
                   <label class="flex items-center gap-4 group cursor-pointer task-checkbox opacity-50 line-through">
                     <div class="w-5 h-5 rounded bg-primary flex items-center justify-center transition-colors">
-                      <span class="material-symbols-outlined text-[16px] text-on-primary">check</span>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-[16px] text-on-primary" data-icon="check"><path d="M20 6 9 17l-5-5"/></svg>
                     </div>
                     <span class="font-body-sm text-on-surface flex-1">Backup SD cards</span>
                   </label>
@@ -1004,7 +1004,7 @@
     <div class="detail-panel-header">
       <button class="btn btn-icon btn-outline border-none hover:bg-surface-container" onclick="closePanel()"
         aria-label="Tutup">
-        <span class="material-symbols-outlined">close</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0" data-icon="close"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
       <h3 class="font-headline-sm text-on-surface flex-1 m-0">Detail Booking</h3>
       <span class="badge" id="panel-status-badge">—</span>
@@ -1020,7 +1020,7 @@
   </div>
 
   <!-- Scripts -->
-  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/index.global.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/index.global.min.js" defer></script>
   <script src="/js/admin-pelunasan.js?v=20261117b"></script>
   <script>
     const TOKEN = localStorage.getItem('sf_token');
@@ -1220,7 +1220,7 @@
           <div class="flex items-center gap-1.5 shrink-0">
             <span class="badge badge-${b.status} text-[10px] py-0.5 px-1.5">${esc(stLabel)}</span>
             ${payBadge}
-            <span class="material-symbols-outlined text-[16px] text-on-surface-variant/40 group-hover:text-primary transition-colors">chevron_right</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-[16px] text-on-surface-variant/40 group-hover:text-primary transition-colors" data-icon="chevron_right"><path d="m9 18 6-6-6-6"/></svg>
           </div>
         </div>`;
       }).join('');
@@ -1292,12 +1292,12 @@
 
       if (date) {
         bar.classList.remove('hidden');
-        textEl.innerHTML = `<span class="material-symbols-outlined text-[15px]">event</span> <strong>${totalCount} sesi</strong> pada ${escapeHtml(formatIndoDate(date))}`;
+        textEl.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-[15px]" data-icon="event"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> <strong>${totalCount} sesi</strong> pada ${escapeHtml(formatIndoDate(date))}`;
       } else if (from || to) {
         bar.classList.remove('hidden');
         const fromLabel = from ? escapeHtml(formatIndoDate(from)) : 'Awal';
         const toLabel = to ? escapeHtml(formatIndoDate(to)) : 'Sekarang';
-        textEl.innerHTML = `<span class="material-symbols-outlined text-[15px]">date_range</span> <strong>${totalCount} sesi</strong> pada ${fromLabel} s/d ${toLabel}`;
+        textEl.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-[15px]" data-icon="date_range"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h8"/></svg> <strong>${totalCount} sesi</strong> pada ${fromLabel} s/d ${toLabel}`;
       } else {
         bar.classList.add('hidden');
         textEl.textContent = '';
@@ -1341,11 +1341,11 @@
             <div class="text-xs text-on-surface-variant flex items-center gap-1.5 flex-wrap">
               <span>${esc(b.client_phone)}</span>
               ${b.sumber_informasi ? `<span class="text-[10px] bg-surface-container px-1.5 py-0.5 rounded text-on-surface-variant">via ${esc(b.sumber_informasi)}</span>` : ''}
-              ${b.notes ? `<span class="text-[10px] bg-amber-500/10 text-amber-600 px-1 py-0.2 rounded flex items-center gap-0.5" title="${esc(b.notes)}"><span class="material-symbols-outlined text-[11px]">notes</span> Catatan</span>` : ''}
+              ${b.notes ? `<span class="text-[10px] bg-amber-500/10 text-amber-600 px-1 py-0.2 rounded flex items-center gap-0.5" title="${esc(b.notes)}"><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-[11px]" data-icon="notes"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg> Catatan</span>` : ''}
             </div>
           </td>
           <td>
-            <span class="badge" style="background:color-mix(in srgb,${b.color || '#6366f1'} 15%,transparent);color:${b.color || '#6366f1'};">${esc(b.category_name || '-')}</span>
+            <span class="badge" style="background:color-mix(in srgb,${b.color || '#2563eb'} 15%,transparent);color:${b.color || '#2563eb'};">${esc(b.category_name || '-')}</span>
             ${b.package_name ? `<div class="text-[11px] text-on-surface-variant truncate max-w-[120px] mt-0.5">${esc(b.package_name)}</div>` : ''}
           </td>
           <td>
@@ -1364,7 +1364,7 @@
               <span>Dibayar:</span>
               <span class="font-bold text-emerald-600 dark:text-emerald-400">${fmtMoney(paidAmt)}</span>
               <button class="text-primary hover:underline ml-1 p-0.5 rounded hover:bg-primary/10 inline-flex items-center" onclick="openPaidModal(${b.id}, ${paidAmt}, ${pkgPrice}, '${esc(b.client_name)}', ${b.version || 1})" title="Ubah Jumlah Dibayar">
-                <span class="material-symbols-outlined text-[13px]">edit</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-[13px]" data-icon="edit"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
               </button>
             </div>
             <div class="text-xs ${sisaAmt > 0 ? 'text-amber-600 dark:text-amber-400 font-semibold' : 'text-on-surface-variant'}">Sisa: ${fmtMoney(sisaAmt)}</div>
@@ -1377,7 +1377,7 @@
                   ? '<span class="badge badge-rejected mb-1 w-full text-center">Failed</span>'
                   : ''}
               <button class="btn btn-outline btn-sm bg-surface-container-lowest w-full text-[11px]" onclick="syncCalendar(${b.id}, this)">
-                <span class="material-symbols-outlined text-[14px]">sync</span> ${b.calendar_sync_status === 'synced' ? 'Update' : 'Sync'}
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-[14px]" data-icon="sync"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg> ${b.calendar_sync_status === 'synced' ? 'Update' : 'Sync'}
               </button>
             </div>
           </td>
@@ -1392,7 +1392,7 @@
               ` : ''}
               ${Number(b.pending_pelunasan || 0) > 0 ? `
                 <button class="btn btn-primary btn-sm bg-sky-600 hover:bg-sky-700 text-white flex items-center gap-1" onclick="openPanel(${b.id})" title="Review Bukti Pelunasan">
-                  <span class="material-symbols-outlined text-[14px]">payments</span> Review
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-[14px]" data-icon="payments"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg> Review
                 </button>
               ` : ''}
             </div>
@@ -1423,9 +1423,9 @@
             </div>
           </div>
           <div class="text-sm flex flex-col gap-1 mb-3 bg-surface-container-low p-2 rounded">
-            <div class="flex gap-2"><span class="material-symbols-outlined text-[16px] text-on-surface-variant">event</span> ${fmtDate(b.event_date)}</div>
-            ${b.location ? `<div class="flex gap-2"><span class="material-symbols-outlined text-[16px] text-on-surface-variant">location_on</span> ${esc(b.location)}</div>` : ''}
-            ${b.notes ? `<div class="text-xs text-on-surface-variant pt-1 border-t border-outline-variant/30 flex gap-1"><span class="material-symbols-outlined text-[14px]">notes</span> ${esc(b.notes)}</div>` : ''}
+            <div class="flex gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-[16px] text-on-surface-variant" data-icon="event"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> ${fmtDate(b.event_date)}</div>
+            ${b.location ? `<div class="flex gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-[16px] text-on-surface-variant" data-icon="location_on"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> ${esc(b.location)}</div>` : ''}
+            ${b.notes ? `<div class="text-xs text-on-surface-variant pt-1 border-t border-outline-variant/30 flex gap-1"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-[14px]" data-icon="notes"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg> ${esc(b.notes)}</div>` : ''}
           </div>
           <div class="text-sm bg-surface-container-lowest border border-outline-variant/30 p-2.5 rounded-lg mb-3 flex flex-col gap-1">
             <div class="flex justify-between">
@@ -1449,7 +1449,7 @@
               <span class="font-semibold ${b.calendar_sync_status === 'synced' ? 'text-emerald-500' : b.calendar_sync_status === 'failed' ? 'text-red-500' : 'text-on-surface-variant'}">${b.calendar_sync_status || 'not synced'}</span>
             </div>
             <button class="btn btn-outline btn-sm" onclick="syncCalendar(${b.id}, this)">
-              <span class="material-symbols-outlined text-[14px]">sync</span> Sync
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-[14px]" data-icon="sync"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg> Sync
             </button>
           </div>
           <div class="flex gap-2 flex-wrap">
@@ -1462,7 +1462,7 @@
             ` : ''}
             ${Number(b.pending_pelunasan || 0) > 0 ? `
               <button class="btn btn-primary btn-sm flex-1 bg-sky-600 hover:bg-sky-700 text-white flex items-center justify-center gap-1" onclick="openPanel(${b.id})">
-                <span class="material-symbols-outlined text-[14px]">payments</span> Review Pelunasan
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-[14px]" data-icon="payments"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg> Review Pelunasan
               </button>
             ` : ''}
           </div>
@@ -1530,7 +1530,7 @@
             <div class="rounded-lg overflow-hidden border border-outline-variant/30 bg-black/5 flex flex-col">
               ${isPdf
             ? `<a href="${secureUrl}" target="_blank" class="p-3 text-center text-primary font-semibold text-sm hover:bg-black/5">📄 Buka ${labelText} (PDF)</a>`
-            : `<img src="${secureUrl}" alt="${labelText}" class="w-full max-h-[200px] object-contain bg-black/10">
+            : `<img loading="lazy" src="${secureUrl}" alt="${labelText}" class="w-full max-h-[200px] object-contain bg-black/10">
                    <a href="${secureUrl}" target="_blank" class="p-2 text-center text-primary font-semibold text-xs border-t border-outline-variant/30 hover:bg-black/5">🔍 Lihat Full Size</a>`}
             </div>`
           })() : ''}
@@ -1545,7 +1545,7 @@
             ${payBadge}
           </div>
           <button class="btn btn-outline btn-sm" onclick="enterEditMode(${b.id})">
-            <span class="material-symbols-outlined text-[16px]">edit</span> Edit Booking
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-[16px]" data-icon="edit"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg> Edit Booking
           </button>
         </div>
         
@@ -1580,7 +1580,7 @@
           <div class="detail-section-title flex items-center justify-between">
             <span>Rincian Tagihan & Pembayaran</span>
             <button type="button" class="btn btn-outline btn-xs text-[11px] text-primary flex items-center gap-1 border-primary/30 hover:bg-primary/10" onclick="resyncBookingBilling(${b.id})" title="Hitung ulang tagihan dari ledger kas (Owner)">
-              <span class="material-symbols-outlined text-[13px]">refresh</span> Hitung Ulang
+              <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-[13px]" data-icon="refresh"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg> Hitung Ulang
             </button>
           </div>
           <div class="detail-row"><span class="dk">Total Harga Paket</span><span class="dv font-bold text-on-surface">${fmtMoney(b.package_price)}</span></div>
@@ -1676,14 +1676,14 @@
             ` : ''}
             <div class="mt-3 pt-2.5 border-t border-outline-variant/20 flex flex-wrap gap-2">
               <button type="button" class="btn btn-outline btn-sm text-xs flex items-center gap-1.5" onclick="viewTermsSnapshot(${b.id})">
-                <span class="material-symbols-outlined text-sm">visibility</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-sm" data-icon="visibility"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
                 Lihat Isi Persetujuan
               </button>
               ${b.terms_acceptance.verification_token ? `
                 <a href="/api/terms/verify/${b.terms_acceptance.verification_token}" target="_blank" class="btn btn-outline btn-sm text-xs flex items-center gap-1.5 text-primary">
-                  <span class="material-symbols-outlined text-sm">verified</span>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-sm" data-icon="verified"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg>
                   Verifikasi Publik
-                  <span class="material-symbols-outlined text-xs">open_in_new</span>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-xs" data-icon="open_in_new"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
                 </a>
               ` : ''}
             </div>
@@ -1698,7 +1698,7 @@
         <div class="bg-surface-container-lowest border border-outline-variant/30 p-4 rounded-lg mt-4">
           <div class="flex items-center justify-between mb-3">
             <div class="detail-section-title !mb-0 flex items-center gap-1.5">
-              <span class="material-symbols-outlined text-[18px]">history</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-[18px]" data-icon="history"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
               Riwayat Perubahan (Audit)
             </div>
             <button type="button" class="text-xs text-primary hover:underline font-medium" onclick="loadBookingHistory(${b.id})">
@@ -1713,25 +1713,25 @@
         </div>
           ${b.status === 'dp_review' ? `
             <button id="btn-approve-panel-${b.id}" class="btn btn-primary justify-center w-full" onclick="approveBookingDirect(${b.id}, ${b.version ?? 'undefined'}, this, true)">
-              <span class="material-symbols-outlined text-[18px]">check_circle</span> Approve DP & Konfirmasi
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-[18px]" data-icon="check_circle"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg> Approve DP & Konfirmasi
             </button>
             <button id="btn-reject-panel-${b.id}" class="btn btn-danger justify-center w-full" onclick="rejectBookingDirect(${b.id}, ${b.version ?? 'undefined'}, this, true)">
-              <span class="material-symbols-outlined text-[18px]">cancel</span> Reject & Minta Upload Ulang
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-[18px]" data-icon="cancel"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg> Reject & Minta Upload Ulang
             </button>
           ` : ''}
           ${(b.status === 'confirmed' || b.status === 'lunas') && !b.session_id ? `
             <div class="flex gap-2">
               <button class="btn btn-primary flex-1 justify-center" onclick="openCreateSessionModal(${b.id})">
-                <span class="material-symbols-outlined text-[16px]">add_circle</span> Buat Sesi Sortir
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-[16px]" data-icon="add_circle"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg> Buat Sesi Sortir
               </button>
               <button class="btn btn-outline flex-1 justify-center text-primary border-primary/30" onclick="linkSession(${b.id})">
-                <span class="material-symbols-outlined text-[16px]">link</span> Hubungkan Existing
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-[16px]" data-icon="link"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> Hubungkan Existing
               </button>
             </div>
           ` : ''}
           ${(b.status === 'confirmed' || b.status === 'completed' || b.status === 'lunas') ? `
             <button class="btn btn-outline justify-center w-full text-[#25D366] border-[#25D366]/30 bg-[#25D366]/5 hover:bg-[#25D366]/10 mt-2" onclick="sendWAConfirmation(${b.id})">
-              <span class="material-symbols-outlined text-[18px]">send</span> Kirim Konfirmasi WhatsApp
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-[18px]" data-icon="send"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg> Kirim Konfirmasi WhatsApp
             </button>
           ` : ''}
           
@@ -1755,7 +1755,7 @@
 
           <div class="border-t border-outline-variant/30 pt-4 mt-2">
             <button class="btn btn-outline justify-center w-full text-error border-error/30 hover:bg-error/10" onclick="confirmDeleteBooking(${b.id}, '${esc(b.client_name)}')">
-              <span class="material-symbols-outlined text-[18px]">delete</span> Hapus Booking (Soft Delete)
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-[18px]" data-icon="delete"><path d="M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg> Hapus Booking (Soft Delete)
             </button>
           </div>
         </div>
@@ -1858,7 +1858,7 @@
         <div class="edit-form flex flex-col gap-4">
           <div class="flex items-center justify-between border-b border-outline-variant/30 pb-3">
             <h4 class="font-bold text-lg text-on-surface flex items-center gap-1.5">
-              <span class="material-symbols-outlined text-primary">edit_note</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-primary" data-icon="edit_note"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
               Edit Booking #${b.id}
             </h4>
             <span class="text-xs text-on-surface-variant font-mono">v${b.version || 1}</span>
@@ -2062,7 +2062,7 @@
       // 2. Cegah Double Submit: Disable Tombol & Tampilkan Loading
       if (btnSave) {
         btnSave.disabled = true;
-        btnSave.innerHTML = '<span class="material-symbols-outlined text-sm animate-spin">progress_activity</span><span>Menyimpan...</span>';
+        btnSave.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 animate-spin text-sm animate-spin" data-icon="progress_activity"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg><span>Menyimpan...</span>';
       }
 
       try {
@@ -2354,7 +2354,7 @@
                   <h4 class="font-label-md text-on-surface truncate">${ev.title}</h4>
                   <p class="font-body-sm text-on-surface-variant truncate">${ev.extendedProps?.location || 'Tidak ada lokasi'} • ${d.getHours().toString().padStart(2, '0')}:${d.getMinutes().toString().padStart(2, '0')}</p>
                 </div>
-                <span class="material-symbols-outlined text-on-surface-variant/50 group-hover:text-primary transition-colors mt-2">arrow_forward</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-on-surface-variant/50 group-hover:text-primary transition-colors mt-2" data-icon="arrow_forward"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
               </div>
             `;
           }).join('');
@@ -2377,15 +2377,15 @@
       label.addEventListener('click', (e) => {
         e.preventDefault();
         const checkbox = label.querySelector('.w-5');
-        const icon = label.querySelector('.material-symbols-outlined');
+        const icon = label.querySelector('.admin-svg-icon, .material-symbols-outlined');
         if (label.classList.contains('opacity-50')) {
           label.classList.remove('opacity-50', 'line-through');
           checkbox.className = 'w-5 h-5 rounded border border-outline-variant flex items-center justify-center group-hover:border-primary transition-colors';
-          icon.className = 'material-symbols-outlined text-[16px] text-transparent';
+          if (icon) icon.setAttribute('class', 'admin-svg-icon shrink-0 text-[16px] text-transparent');
         } else {
           label.classList.add('opacity-50', 'line-through');
           checkbox.className = 'w-5 h-5 rounded bg-primary flex items-center justify-center transition-colors';
-          icon.className = 'material-symbols-outlined text-[16px] text-on-primary';
+          if (icon) icon.setAttribute('class', 'admin-svg-icon shrink-0 text-[16px] text-on-primary');
         }
       });
     });
@@ -2761,7 +2761,8 @@
     initDateFilters();
     loadBookings();
   </script>
-  <script src="/js/admin-nav.js?v=6"></script>
+  <script src="/js/admin-icons.js?v=1" defer></script>
+  <script src="/js/admin-nav.js?v=7"></script>
 
   <!-- Modal: Buat Sesi Sortir dari Booking -->
   <div id="modal-create-session"
@@ -2772,7 +2773,7 @@
       <div class="flex items-center justify-between mb-4">
         <h2 id="modal-session-title" class="font-bold text-lg text-on-surface">Buat Sesi Sortir Baru</h2>
         <button class="btn btn-icon text-on-surface-variant" onclick="closeCreateSessionModal()" aria-label="Tutup">
-          <span class="material-symbols-outlined">close</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0" data-icon="close"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
       </div>
       <p id="modal-session-note" class="text-xs text-on-surface-variant bg-surface-container rounded px-3 py-2 mb-4"></p>
@@ -2869,7 +2870,7 @@
               ${waValid ? '' : 'disabled title="Nomor WA tidak valid atau kosong"'}
               onclick="sendSessionLinkWA('${body.clientPhone}', '${body.clientName}', '${shortUrl}', '${data.uuid}')"
             >
-              <span class="material-symbols-outlined text-[14px]">send</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-[14px]" data-icon="send"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
               Kirim Link ke WA Klien
             </button>
           </div>
@@ -2885,7 +2886,7 @@
       const cleanPhone = phone ? phone.replace(/[^\d]/g, '') : '';
       if (!cleanPhone) { toast('Nomor WA tidak valid', 'error'); return; }
       const btn = document.getElementById('btn-send-wa-session');
-      if (btn) { btn.disabled = true; btn.innerHTML = '<span class="material-symbols-outlined text-[14px]">hourglass_empty</span> Mengirim...'; }
+      if (btn) { btn.disabled = true; btn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-[14px]" data-icon="hourglass_empty"><path d="M5 22h14M5 2h14M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></svg> Mengirim...'; }
       try {
         const res = await fetch(`/api/sessions/${sessionUuid}/notify-done`, {
           method: 'POST', headers: H,
@@ -2900,7 +2901,7 @@
           return;
         }
         toast('Pesan WA berhasil dikirim!', 'success');
-        if (btn) btn.innerHTML = '<span class="material-symbols-outlined text-[14px]">check</span> Terkirim';
+        if (btn) btn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-[14px]" data-icon="check"><path d="M20 6 9 17l-5-5"/></svg> Terkirim';
       } catch (e) {
         const msg = encodeURIComponent(`Halo ${name}, link seleksi foto Anda: ${shortUrl}`);
         window.open(`https://wa.me/${cleanPhone}?text=${msg}`, '_blank');
@@ -3041,7 +3042,7 @@
         // Tangani penolakan atau peringatan
         if (data.active_session) {
           warnBox.className = 'p-3 rounded-lg text-xs mb-4 bg-error/10 text-error border border-error/30 flex items-start gap-1.5';
-          warnBox.innerHTML = `<span class="material-symbols-outlined text-[16px] shrink-0">block</span><span>${esc(data.error)}</span>`;
+          warnBox.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-[16px] shrink-0" data-icon="block"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></svg><span>${esc(data.error)}</span>`;
           confirmBtn.disabled = true;
           confirmBtn.textContent = 'Tidak Dapat Dihapus';
           return;
@@ -3051,7 +3052,7 @@
           warnBox.className = 'p-3 rounded-lg text-xs mb-4 bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/30 flex flex-col gap-1';
           warnBox.innerHTML = `
             <div class="font-bold flex items-center gap-1">
-              <span class="material-symbols-outlined text-[16px]">warning</span> Peringatan Transaksi Aktif
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-[16px]" data-icon="warning"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/></svg> Peringatan Transaksi Aktif
             </div>
             <div>${esc(data.error)}</div>
             <div class="text-[11px] text-on-surface-variant mt-1">Jika memilih hapus paksa, seluruh transaksi keuangan aktif pada booking ini akan dibatalkan otomatis.</div>
@@ -3110,11 +3111,11 @@
     <div class="relative bg-surface rounded-2xl shadow-2xl w-full max-w-lg mx-4 p-6 z-10 border border-outline-variant/30 flex flex-col max-h-[85vh]">
       <div class="flex items-center justify-between mb-3 border-b border-outline-variant/30 pb-3">
         <h2 id="modal-snapshot-title" class="font-bold text-base text-on-surface flex items-center gap-2">
-          <span class="material-symbols-outlined text-primary">verified</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-primary" data-icon="verified"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg>
           Bukti Persetujuan T&C
         </h2>
         <button class="btn btn-icon text-on-surface-variant hover:text-on-surface" onclick="closeTermsSnapshotModal()" aria-label="Tutup">
-          <span class="material-symbols-outlined">close</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0" data-icon="close"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
       </div>
       <div id="modal-snapshot-meta" class="text-xs text-on-surface-variant mb-3 font-mono bg-surface-container-low p-2 rounded-lg border border-outline-variant/20"></div>
@@ -3134,11 +3135,11 @@
     <div class="relative bg-surface rounded-2xl shadow-2xl w-full max-w-md mx-4 p-6 z-10 border border-outline-variant/30">
       <div class="flex items-center justify-between mb-4">
         <h2 id="mpa-title" class="font-bold text-lg text-on-surface flex items-center gap-2">
-          <span class="material-symbols-outlined text-primary">payments</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-primary" data-icon="payments"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>
           Edit Jumlah Dibayar
         </h2>
         <button class="btn btn-icon text-on-surface-variant" onclick="closePaidModal()" aria-label="Tutup">
-          <span class="material-symbols-outlined">close</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0" data-icon="close"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
       </div>
       <div class="bg-surface-container rounded-lg p-3 text-xs mb-4 space-y-1.5">
@@ -3167,7 +3168,7 @@
           </div>
           <div id="mpa-warning" class="text-xs text-error font-medium hidden"></div>
           <div class="text-[11px] text-on-surface-variant bg-surface-container-low p-2.5 rounded-lg flex items-start gap-1.5">
-            <span class="material-symbols-outlined text-[16px] text-primary shrink-0">info</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-[16px] text-primary shrink-0" data-icon="info"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
             <span>Perubahan "Jumlah Dibayar" akan otomatis dicatat sebagai transaksi penyesuaian di buku kas keuangan (finance).</span>
           </div>
         </div>
@@ -3185,11 +3186,11 @@
     <div class="relative bg-surface rounded-2xl shadow-2xl w-full max-w-md mx-4 p-6 z-10 border border-outline-variant/30">
       <div class="flex items-center justify-between mb-3">
         <h2 id="mdb-title" class="font-bold text-lg text-error flex items-center gap-2">
-          <span class="material-symbols-outlined text-error">warning</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0 text-error" data-icon="warning"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/></svg>
           Hapus Booking
         </h2>
         <button class="btn btn-icon text-on-surface-variant" onclick="closeDeleteModal()" aria-label="Tutup">
-          <span class="material-symbols-outlined">close</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="admin-svg-icon shrink-0" data-icon="close"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
       </div>
       <input type="hidden" id="mdb-booking-id" value="">

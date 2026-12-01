@@ -5,6 +5,23 @@ const router  = express.Router();
 const https   = require('https');
 const db      = require('../database');
 const { getWaTemplate } = require('../utils/template');
+const { getTrustedClientIp } = require('../utils/loginRateLimit');
+
+const notifyRateMap = new Map();
+function checkNotifyRateLimit(key, maxCount, windowMs = 15 * 60 * 1000) {
+  const now = Date.now();
+  const entry = notifyRateMap.get(key) || { count: 0, resetAt: now + windowMs };
+  if (now > entry.resetAt) {
+    entry.count = 0;
+    entry.resetAt = now + windowMs;
+  }
+  entry.count += 1;
+  notifyRateMap.set(key, entry);
+  if (entry.count > maxCount) {
+    return { limited: true, retryAfterSeconds: Math.max(1, Math.ceil((entry.resetAt - now) / 1000)) };
+  }
+  return { limited: false, retryAfterSeconds: 0 };
+}
 
 // ── Send message via Fonnte API ───────────────────────────────
 function sendWhatsApp(target, message) {
@@ -49,7 +66,21 @@ function formatDateWIB(date = new Date()) {
 
 // ── POST /api/notify ──────────────────────────────────────────
 router.post('/', async (req, res) => {
+  const ip = getTrustedClientIp(req);
   const { sessionUuid, selectedFiles } = req.body;
+
+  const ipCheck = checkNotifyRateLimit(`ip:${ip}`, 10);
+  if (ipCheck.limited) {
+    res.set('Retry-After', String(ipCheck.retryAfterSeconds));
+    return res.status(429).json({ error: 'Terlalu banyak permintaan notifikasi. Silakan coba beberapa menit lagi.' });
+  }
+  if (sessionUuid) {
+    const sessCheck = checkNotifyRateLimit(`sess:${String(sessionUuid)}`, 5);
+    if (sessCheck.limited) {
+      res.set('Retry-After', String(sessCheck.retryAfterSeconds));
+      return res.status(429).json({ error: 'Terlalu banyak percobaan pengiriman untuk sesi ini.' });
+    }
+  }
 
   // ── Validate input ────────────────────────────────────────
   if (!sessionUuid || !Array.isArray(selectedFiles) || selectedFiles.length === 0) {

@@ -87,7 +87,18 @@ form.addEventListener('submit', async (e) => {
       body:    JSON.stringify({ username, password }),
     });
 
-    const data = await res.json();
+    let data = {};
+    try {
+      data = await res.json();
+    } catch (_) {}
+
+    if (res.status === 429) {
+      const retrySec = Number(res.headers.get('Retry-After') || data.retryAfter || 900);
+      const waitMin = Math.max(1, Math.ceil(retrySec / 60));
+      showAlert(data.error || `Terlalu banyak percobaan login yang gagal. Silakan tunggu sekitar ${waitMin} menit lagi.`);
+      setLoading(false);
+      return;
+    }
 
     if (!res.ok) {
       showAlert(data.error || 'Login gagal. Coba lagi.');
@@ -107,7 +118,12 @@ form.addEventListener('submit', async (e) => {
       return;
     }
 
-    window.location.replace('/admin/dashboard.html');
+    const params = new URLSearchParams(window.location.search);
+    const nextPath = params.get('next');
+    const safeNext = nextPath && nextPath.startsWith('/admin') && !nextPath.startsWith('//')
+      ? nextPath
+      : '/admin';
+    window.location.replace(safeNext);
 
   } catch (err) {
     showAlert('Tidak dapat terhubung ke server. Periksa koneksi Anda.');
@@ -194,7 +210,12 @@ function promptMandatoryPasswordChange(token, currentPassword) {
           localStorage.setItem('sf_admin', JSON.stringify(resData.user || resData.admin));
         }
 
-        window.location.replace('/admin/dashboard.html');
+        const params = new URLSearchParams(window.location.search);
+    const nextPath = params.get('next');
+    const safeNext = nextPath && nextPath.startsWith('/admin') && !nextPath.startsWith('//')
+      ? nextPath
+      : '/admin';
+    window.location.replace(safeNext);
       } catch (_) {
         alertEl.textContent = 'Terjadi kesalahan jaringan.';
         alertEl.classList.remove('hidden');

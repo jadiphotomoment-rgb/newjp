@@ -47,6 +47,7 @@ const db = {
           photo_limit  INTEGER NOT NULL DEFAULT 10,
           status       VARCHAR(50) NOT NULL DEFAULT 'active',
           edit_status  VARCHAR(30) NOT NULL DEFAULT 'received',
+          workflow_status VARCHAR(30) NOT NULL DEFAULT 'SIAP_SORTIR',
           edit_note    TEXT,
           notified_at  TIMESTAMP,
           user_id      INT REFERENCES admins(id) NULL,
@@ -91,6 +92,12 @@ const db = {
           IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='sessions' AND column_name='edit_note') THEN
             ALTER TABLE sessions ADD COLUMN edit_note TEXT;
           END IF;
+          IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='sessions' AND column_name='workflow_status') THEN
+            ALTER TABLE sessions ADD COLUMN workflow_status VARCHAR(30) NOT NULL DEFAULT 'SIAP_SORTIR';
+          END IF;
+          IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='sessions' AND column_name='notified_at') THEN
+            ALTER TABLE sessions ADD COLUMN notified_at TIMESTAMP;
+          END IF;
           IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='selections' AND column_name='note') THEN
             ALTER TABLE selections ADD COLUMN note TEXT;
           END IF;
@@ -117,6 +124,9 @@ const db = {
           END IF;
           IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='bookings' AND column_name='calendar_sync_status') THEN
             ALTER TABLE bookings ADD COLUMN calendar_sync_status VARCHAR(20) DEFAULT 'not_synced';
+          END IF;
+          IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='bookings' AND column_name='public_token') THEN
+            ALTER TABLE bookings ADD COLUMN public_token VARCHAR(64);
           END IF;
 
           -- ── FASE 0: Scale Pelunasan ─────────────────────────────────
@@ -194,6 +204,7 @@ const db = {
           dp_amount      NUMERIC(12,2),
           dp_deadline    TIMESTAMP NULL,
           status         VARCHAR(20) NOT NULL DEFAULT 'pending_dp',
+          public_token   VARCHAR(64) UNIQUE,
           session_id     INT REFERENCES sessions(id) NULL,
           google_event_id VARCHAR(255) NULL,
           calendar_sync_status VARCHAR(20) DEFAULT 'not_synced',
@@ -367,6 +378,22 @@ const db = {
         );
 
         CREATE INDEX IF NOT EXISTS idx_wa_templates_key ON wa_templates(key);
+
+        CREATE TABLE IF NOT EXISTS session_deliveries (
+          id              SERIAL PRIMARY KEY,
+          session_id      INTEGER NOT NULL REFERENCES sessions(id) ON DELETE CASCADE,
+          template_type   VARCHAR(20) NOT NULL CHECK (template_type IN ('DELIVERY', 'EDIT', 'SELESAI')),
+          template_key    VARCHAR(60) NOT NULL,
+          recipient_phone VARCHAR(50),
+          message_preview TEXT NOT NULL,
+          status          VARCHAR(20) NOT NULL CHECK (status IN ('terkirim', 'gagal')),
+          error_message   TEXT,
+          sent_by         INTEGER NULL,
+          sent_at         TIMESTAMP NOT NULL DEFAULT now()
+        );
+
+        CREATE INDEX IF NOT EXISTS ix_session_deliveries_session
+          ON session_deliveries (session_id, sent_at DESC);
       `);
 
       // ── Seed default WA templates ──────────────────────────────
@@ -435,6 +462,58 @@ Kabar gembira! Foto-foto pilihan Anda telah selesai diedit dan siap untuk diundu
 {{note_section}}
 Terima kasih telah mempercayai layanan fotografi Jadiphoto.Moment! Silakan beri tahu kami jika ada pertanyaan atau kendala unduhan. 📸✨`,
           variables: 'client_name, drive_url, note_section',
+          category: 'sortir',
+        },
+        {
+          key: 'session_delivery',
+          label: 'DELIVERY — Pengiriman Link Sortir',
+          description: 'Dikirim setelah sesi sortir dibuat dari booking (DP lunas)',
+          template: `📸 *Link Sortir Foto — Jadiphoto.Moment*
+
+Halo *{{nama_klien}}*,
+Sesi foto *{{nama_sesi}}* (tanggal *{{tanggal}}*) sudah siap untuk Anda pilih.
+
+🔗 *Link Galeri Sortir:*
+{{link}}
+
+📌 *Instruksi Singkat:*
+1. Buka link di atas dan pilih foto terbaik sesuai kuota paket Anda.
+2. Klik tombol *Kirim Pilihan* jika sudah selesai memilih.
+{{catatan}}
+Terima kasih! 🙏`,
+          variables: 'nama_klien, nama_sesi, tanggal, link, catatan',
+          category: 'sortir',
+        },
+        {
+          key: 'session_edit',
+          label: 'EDIT — Link Proses Edit Foto',
+          description: 'Dikirim saat status sesi sedang dalam tahap editing (EDITING)',
+          template: `🎨 *Update Proses Edit Foto — Jadiphoto.Moment*
+
+Halo *{{nama_klien}}*,
+Foto pilihan Anda untuk sesi *{{nama_sesi}}* (tanggal *{{tanggal}}*) saat ini sedang dalam proses editing.
+
+🔗 *Link Referensi / Folder Edit:*
+{{link}}
+{{catatan}}
+Kami akan segera mengabari kembali setelah seluruh proses editing selesai. Terima kasih! 📸`,
+          variables: 'nama_klien, nama_sesi, tanggal, link, catatan',
+          category: 'sortir',
+        },
+        {
+          key: 'session_selesai',
+          label: 'SELESAI — Link Hasil Foto Final',
+          description: 'Dikirim setelah pelunasan dan seluruh foto final selesai',
+          template: `🎉 *Hasil Foto Final Siap Diunduh — Jadiphoto.Moment*
+
+Halo *{{nama_klien}}*,
+Kabar gembira! Seluruh foto final untuk sesi *{{nama_sesi}}* (tanggal *{{tanggal}}*) telah selesai dan siap diunduh.
+
+📁 *Link Hasil Final:*
+{{link}}
+{{catatan}}
+Terima kasih telah mempercayai Jadiphoto.Moment untuk mengabadikan momen Anda! ✨`,
+          variables: 'nama_klien, nama_sesi, tanggal, link, catatan',
           category: 'sortir',
         },
         {
@@ -725,15 +804,10 @@ Terima kasih atas pengertiannya. 🙏`,
         );
       }
 
-      // ── Seed default admin ────────────────────────────────────────
+      // ── Cek admin awal (nonaktifkan password default hardcoded) ─────
       const { rows } = await pool.query('SELECT COUNT(*) AS cnt FROM admins');
-      if (parseInt(rows[0].cnt, 10) === 0) {
-        const hash = bcrypt.hashSync('admin123', 10);
-        await pool.query(
-          'INSERT INTO admins (username, password_hash, name) VALUES ($1, $2, $3)',
-          ['admin', hash, 'Administrator']
-        );
-        console.log('✅ Default admin created (username: admin, password: admin123)');
+      if (parseInt(rows[0].cnt, 10) === 0 && process.env.NODE_ENV !== 'production') {
+        console.warn('⚠️  Tabel admins kosong. Jalankan `npm run owner:create` untuk membuat akun owner.');
       }
       console.log('✅ Database Neon (PostgreSQL) terhubung dan siap.');
     } catch (error) {
