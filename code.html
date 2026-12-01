@@ -1,0 +1,245 @@
+<!DOCTYPE html><html class="dark" lang="id"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Jadiphoto.Moment — Online Booking</title>
+<!-- Tailwind CSS CDN with forms and container queries -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;450;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind Configuration -->
+<script data-purpose="tailwind-config" id="tailwind-config">
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            obsidian: {
+              950: '#0b0f17',
+              900: '#0d1117',
+              850: '#111622',
+              800: '#151c28',
+              750: '#1a2332',
+              700: '#222d3f',
+            }
+          }
+        }
+      }
+    };
+  </script>
+<!-- BEGIN: Custom Styles -->
+<style data-purpose="base-styling">
+    body {
+      background-color: #0b0f17;
+      color: #e2e8f0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+  </style>
+<style data-purpose="card-interactions">
+    /* Subtle interactive card transition without excessive shadows */
+    .category-card {
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .category-card:hover {
+      border-color: rgba(255, 255, 255, 0.18);
+      background-color: #161e2b;
+    }
+    .category-card.is-selected {
+      border-color: rgba(226, 232, 240, 0.45);
+      background-color: #17202e;
+    }
+    .category-card.is-selected .radio-circle {
+      border-color: #e2e8f0;
+      background-color: #e2e8f0;
+    }
+    .category-card.is-selected .radio-dot {
+      opacity: 1;
+      transform: scale(1);
+    }
+  </style>
+<!-- END: Custom Styles -->
+<meta content="web_standard" name="shell-type"></head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-slate-700 selection:text-white">
+<!-- BEGIN: SiteHeader -->
+<header class="w-full border-b border-white/[0.06] bg-obsidian-950/80 backdrop-blur-md sticky top-0 z-50">
+<div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+<!-- Brand Logo Minimalis -->
+<a aria-label="Jadiphoto.Moment Homepage" class="flex items-center gap-2.5 group focus:outline-none" href="#">
+<div class="w-8 h-8 rounded-lg bg-[#E82A75]/10 border border-[#E82A75]/30 flex items-center justify-center text-[#E82A75] group-hover:border-[#E82A75]/60 transition-colors">
+<svg class="w-4 h-4 text-[#E82A75]" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+<path d="M6.827 6.175A2.31 2.31 0 0 1 5.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 0 0 2.25 2.25h15A2.25 2.25 0 0 0 21.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 0 0-1.134-.175 2.31 2.31 0 0 1-1.64-1.055l-.822-1.316a2.192 2.192 0 0 0-1.736-1.039 48.774 48.774 0 0 0-5.232 0 2.192 2.192 0 0 0-1.736 1.039l-.821 1.316Z" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M16.5 12.75a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0ZM18.75 10.5h.008v.008h-.008V10.5Z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<div class="flex items-baseline tracking-tight">
+<span class="text-sm font-semibold text-slate-200">Jadiphoto</span>
+<span class="text-sm font-light text-[#E82A75]">.Moment</span>
+</div>
+</a>
+<!-- Right Action Controls -->
+<div class="flex items-center gap-3">
+<!-- Minimal Theme Toggle Button -->
+<button aria-label="Toggle visual theme" class="w-9 h-9 rounded-lg border border-white/[0.08] bg-obsidian-850 hover:bg-obsidian-800 text-slate-400 hover:text-slate-200 flex items-center justify-center transition-colors" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+<path d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+</div>
+</header>
+<!-- END: SiteHeader -->
+<!-- BEGIN: MainContent -->
+<main class="flex-grow flex items-center justify-center py-14 sm:py-20 px-6"><div class="flex flex-col w-full items-center justify-center max-w-5xl mx-auto px-4 py-6">
+<!-- Ambient Atmospheric Glow Backdrop -->
+<div class="relative w-full flex flex-col items-center text-center">
+<div class="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-96 bg-primary-container/15 rounded-full blur-[110px] pointer-events-none"></div>
+<div class="absolute top-12 left-1/2 -translate-x-1/2 w-[520px] h-48 bg-primary/10 rounded-full blur-[90px] pointer-events-none"></div>
+<!-- Status Code Pill / Badge -->
+<div class="relative inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-surface-container-low shadow-sm mb-6">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary-container opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-primary-container"></span>
+</span>
+<span class="material-symbols-outlined text-[15px] text-primary" style="font-variation-settings: 'FILL' 1;">camera</span>
+<span class="font-label-caps text-label-caps tracking-widest text-on-surface uppercase">KODE STATUS 404 • SHUTTER MISSED</span>
+</div>
+<!-- Giant Minimalist Typographic 404 with Stylized Lens Aperture -->
+<div class="relative flex items-center justify-center select-none my-2">
+<div class="flex items-center tracking-tighter font-extrabold text-[120px] sm:text-[170px] leading-none text-on-surface">
+<span class="text-on-surface/90">4</span>
+<!-- Central Optical Lens Element as the "0" -->
+<div class="relative mx-1 sm:mx-3 flex items-center justify-center w-24 h-24 sm:w-36 sm:h-36 rounded-full bg-surface-container shadow-2xl">
+<!-- Outer gradient aura -->
+<div class="absolute inset-0 rounded-full bg-gradient-to-tr from-primary-container/20 to-primary/10"></div>
+<!-- Inner Lens Elements & Aperture Blades -->
+<div class="w-16 h-16 sm:w-24 sm:h-24 rounded-full bg-surface-container-lowest flex items-center justify-center relative overflow-hidden">
+<!-- Shutter Blade Guides (inline SVG) -->
+<svg class="w-full h-full text-primary-container/40 animate-[spin_30s_linear_infinite]" fill="none" viewBox="0 0 100 100">
+<circle cx="50" cy="50" r="46" stroke="currentColor" stroke-dasharray="3 3" stroke-width="1.5"></circle>
+<path d="M50 4 L50 36 M50 96 L50 64 M4 50 L36 50 M96 50 L64 50" opacity="0.6" stroke="currentColor" stroke-width="1.5"></path>
+<path d="M17.5 17.5 L40.1 40.1 M82.5 82.5 L59.9 59.9 M17.5 82.5 L40.1 59.9 M82.5 17.5 L59.9 40.1" opacity="0.4" stroke="currentColor" stroke-width="1.2"></path>
+</svg>
+<!-- Shutter Core Pupil -->
+<div class="absolute w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-primary-container/25 flex items-center justify-center">
+<div class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-primary-container shadow-md"></div>
+</div>
+<!-- Lens Glass Reflection Accent -->
+<div class="absolute -top-4 -left-4 w-12 h-12 bg-white/10 rounded-full blur-[2px] transform -rotate-45 pointer-events-none"></div>
+</div>
+<!-- Subtle Focal Ring Ticks -->
+<span class="absolute top-1 text-[9px] font-mono tracking-widest text-on-surface-variant/40">F/1.4</span>
+<span class="absolute bottom-1 text-[9px] font-mono tracking-widest text-on-surface-variant/40">50MM</span>
+</div>
+<span class="text-on-surface/90">4</span>
+</div>
+</div>
+<!-- Editorial Sans Headline -->
+<h1 class="font-title-lg text-title-lg sm:text-[28px] sm:leading-9 font-bold text-on-surface tracking-tight mt-2 max-w-2xl">
+      Fokus Lensa Terlewat — Momen Ini Tidak Ditemukan
+    </h1>
+<!-- Explanatory Subtitle -->
+<p class="font-body-md text-body-md text-secondary max-w-xl mx-auto mt-3">
+      Halaman portofolio atau tautan yang Anda tuju mungkin telah dialihkan, diperbarui namanya, atau jadwal sesi dokumentasi ini belum terdaftar di sistem Jadiphoto.Moment.
+    </p>
+<!-- Quick Navigation Action Bar -->
+<div class="flex flex-wrap items-center justify-center gap-3.5 mt-8 w-full max-w-xl">
+<!-- Primary CTA: Back to Home -->
+<a class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-primary-container text-white font-title-sm text-title-sm hover:brightness-110 shadow-lg shadow-primary-container/25 transition-all active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+<span>Kembali ke Beranda</span>
+</a>
+<!-- Secondary CTA: Booking Form -->
+<a class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-surface-container-high text-on-surface font-title-sm text-title-sm hover:bg-surface-container-highest transition-colors active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-[18px] text-primary">calendar_month</span>
+<span>Booking Jadwal Sesi</span>
+</a>
+<!-- Ghost / Studio Chat CTA -->
+<a class="inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl bg-surface-container-low text-secondary hover:text-on-surface hover:bg-surface-container transition-colors" href="https://wa.me/6281234567890" rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined text-[18px] text-emerald-400">chat</span>
+<span class="font-body-sm text-body-sm font-semibold">Tanya Admin Studio</span>
+</a>
+</div>
+<!-- Discovery Card: Quick Service Routes in Solo Raya -->
+<div class="w-full max-w-2xl mt-12 pt-6 border-t border-white/[0.06] text-center">
+  <p class="font-label-caps text-label-caps text-secondary/70 uppercase tracking-widest mb-4">
+    Mungkin Anda mencari layanan studio kami:
+  </p>
+  <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
+    <a href="#" class="group inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-surface-container hover:bg-surface-container-high border border-white/[0.06] text-on-surface text-xs font-medium transition-all">
+      <span class="material-symbols-outlined text-[16px] text-primary group-hover:scale-110 transition-transform">videocam</span>
+      <span>Videografi &amp; Konser Event</span>
+    </a>
+    <a href="#" class="group inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-surface-container hover:bg-surface-container-high border border-white/[0.06] text-on-surface text-xs font-medium transition-all">
+      <span class="material-symbols-outlined text-[16px] text-primary group-hover:scale-110 transition-transform">favorite</span>
+      <span>Wedding &amp; Siraman Solo</span>
+    </a>
+    <a href="#" class="group inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-surface-container hover:bg-surface-container-high border border-white/[0.06] text-on-surface text-xs font-medium transition-all">
+      <span class="material-symbols-outlined text-[16px] text-primary group-hover:scale-110 transition-transform">school</span>
+      <span>Wisuda Kampus Solo</span>
+    </a>
+    <a href="#" class="group inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-surface-container hover:bg-surface-container-high border border-white/[0.06] text-on-surface text-xs font-medium transition-all">
+      <span class="material-symbols-outlined text-[16px] text-primary group-hover:scale-110 transition-transform">fact_check</span>
+      <span>Cek Jadwal Studio</span>
+    </a>
+  </div>
+  <p class="mt-5 flex items-center justify-center gap-1.5 text-xs text-secondary/60 font-body-sm">
+    <span class="material-symbols-outlined text-[15px] text-primary/80">lightbulb</span>
+    <span>Tips: Pastikan ejaan URL sudah benar atau periksa kembali koneksi internet Anda.</span>
+  </p>
+</div>
+</div>
+</div></main>
+<!-- END: MainContent -->
+<!-- BEGIN: SiteFooter -->
+<footer class="w-full border-t border-white/[0.06] py-6 bg-obsidian-950/40">
+<div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 font-normal">
+<div class="flex items-center gap-2">
+<span>© 2026 Jadiphoto.Moment</span>
+<span>•</span>
+<span>Studio Fotografi &amp; Dokumentasi</span>
+</div>
+<div class="flex items-center gap-4 text-slate-500">
+<a class="hover:text-slate-300 transition-colors" href="#">Bantuan</a>
+<a class="hover:text-slate-300 transition-colors" href="#">Syarat &amp; Ketentuan</a>
+<a class="hover:text-slate-300 transition-colors" href="#">Kontak Studio</a>
+</div>
+</div>
+</footer>
+<!-- END: SiteFooter -->
+<!-- BEGIN: InteractionHandlers -->
+<script data-purpose="category-selection-script">
+    let selectedCategory = 'graduation';
+
+    function selectCategory(category) {
+      selectedCategory = category;
+      
+      const gradCard = document.getElementById('card-graduation');
+      const wedCard = document.getElementById('card-wedding');
+
+      if (category === 'graduation') {
+        gradCard.classList.add('is-selected');
+        gradCard.setAttribute('aria-checked', 'true');
+        
+        wedCard.classList.remove('is-selected');
+        wedCard.setAttribute('aria-checked', 'false');
+      } else {
+        wedCard.classList.add('is-selected');
+        wedCard.setAttribute('aria-checked', 'true');
+        
+        gradCard.classList.remove('is-selected');
+        gradCard.setAttribute('aria-checked', 'false');
+      }
+    }
+  </script>
+<!-- END: InteractionHandlers -->
+
+
+</body></html>

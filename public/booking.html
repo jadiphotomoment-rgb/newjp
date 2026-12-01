@@ -1,390 +1,1056 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Booking Sesi Foto — Jadiphoto.Moment</title>
-  <meta name="description" content="Booking sesi foto untuk Graduation, Wedding, Event, dan Corporation bersama Jadiphoto.Moment. Isi form online dan konfirmasi jadwal Anda.">
+  <meta name="description"
+    content="Booking sesi foto untuk Graduation, Wedding, Event, dan Corporation bersama Jadiphoto.Moment. Isi form online dan konfirmasi jadwal Anda.">
 
   <!-- Open Graph / Link Preview Tags -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Jadiphoto.Moment">
   <meta property="og:title" content="Booking Sesi Foto — Jadiphoto.Moment">
-  <meta property="og:description" content="Booking sesi foto untuk Graduation, Wedding, Event, dan Corporation bersama Jadiphoto.Moment. Isi form online dan konfirmasi jadwal Anda.">
+  <meta property="og:description"
+    content="Booking sesi foto untuk Graduation, Wedding, Event, dan Corporation bersama Jadiphoto.Moment. Isi form online dan konfirmasi jadwal Anda.">
   <meta property="og:image" content="/og-preview.png">
 
   <!-- Twitter Card Tags -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Booking Sesi Foto — Jadiphoto.Moment">
-  <meta name="twitter:description" content="Booking sesi foto untuk Graduation, Wedding, Event, dan Corporation bersama Jadiphoto.Moment. Isi form online dan konfirmasi jadwal Anda.">
+  <meta name="twitter:description"
+    content="Booking sesi foto untuk Graduation, Wedding, Event, dan Corporation bersama Jadiphoto.Moment. Isi form online dan konfirmasi jadwal Anda.">
   <meta name="twitter:image" content="/og-preview.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=3">
-  <script src="/js/theme.js?v=3"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css?v=4">
+  <script src="/js/theme.js?v=4"></script>
   <style>
-    /* ── Booking Page ── */
+    /* ── Obsidian + Rose-Magenta Design Tokens (booking UI) ── */
+    :root {
+      --bg-0: #0b0f17;
+      --bg-1: #0d1117;
+      --bg-2: #111622;
+      --bg-card: #151c28;
+      --bg-card-hover: #1a2332;
+      --bg-input: #111622;
+      --bg-surface: #151c28;
+      --bg-elevated: #1a2332;
+
+      --accent: #E82A75;
+      --accent-hover: #d41e65;
+      --accent-soft: rgba(232, 42, 117, 0.14);
+      --accent-border: rgba(232, 42, 117, 0.35);
+
+      --purple: #E82A75;
+      --purple-2: #f472b6;
+      --purple-dark: #be185d;
+      --green: #10b981;
+      --red: #f87171;
+      --orange: #fb923c;
+      --grad: linear-gradient(135deg, #E82A75 0%, #fb7185 100%);
+
+      --text-0: #f8fafc;
+      --text-1: #e2e8f0;
+      --text-2: #94a3b8;
+      --text-3: #64748b;
+
+      --border: #222d3f;
+      --border-color: #222d3f;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-focus: #E82A75;
+
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+      --shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.6);
+      --shadow-glow: 0 0 40px rgba(232, 42, 117, 0.12);
+
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    html.light {
+      --bg-0: #f8fafc;
+      --bg-1: #ffffff;
+      --bg-2: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f8fafc;
+      --bg-input: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-elevated: #f1f5f9;
+
+      --text-0: #0f172a;
+      --text-1: #1e293b;
+      --text-2: #475569;
+      --text-3: #64748b;
+
+      --border: #e2e8f0;
+      --border-color: #e2e8f0;
+      --border-subtle: rgba(15, 23, 42, 0.08);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.12);
+      --shadow-glow: 0 0 32px rgba(232, 42, 117, 0.08);
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-0);
+      color: var(--text-0);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .bg-mesh {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 70% 45% at 50% -10%, rgba(232, 42, 117, 0.10), transparent 70%),
+        radial-gradient(ellipse 50% 40% at 90% 90%, rgba(16, 185, 129, 0.05), transparent 65%);
+    }
+
+    html.light .bg-mesh {
+      background:
+        radial-gradient(ellipse 70% 45% at 50% -10%, rgba(232, 42, 117, 0.06), transparent 70%);
+    }
+
+    /* ── Header / Nav ── */
+    .booking-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: 64px;
+      background: rgba(13, 17, 23, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    html.light .booking-nav {
+      background: rgba(255, 255, 255, 0.88);
+    }
+
+    .booking-nav-inner {
+      max-width: 1024px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-sans);
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      color: var(--text-0);
+      text-decoration: none;
+    }
+
+    .nav-brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      font-size: 1.05rem;
+    }
+
+    .btn-theme-toggle {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text-1);
+      transition: all 0.2s ease;
+    }
+
+    .btn-theme-toggle:hover {
+      border-color: var(--accent);
+      background: var(--bg-card-hover);
+    }
+
+    /* ── Booking Hero ── */
     .booking-hero {
       text-align: center;
-      padding: var(--sp-10) var(--sp-6) var(--sp-8);
-      max-width: 700px; margin: 0 auto;
+      padding: 40px 20px 28px;
+      max-width: 680px;
+      margin: 0 auto;
     }
-    .booking-hero .hero-badge {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 6px 16px; border-radius: var(--r-full);
-      background: rgba(124,109,250,0.12); border: 1px solid rgba(124,109,250,0.25);
-      font-size: 0.78rem; font-weight: 600; color: var(--purple-2);
-      margin-bottom: var(--sp-5);
-    }
-    .booking-hero h1 {
-      font-family: 'Outfit', sans-serif; font-size: clamp(1.8rem, 5vw, 2.8rem);
-      font-weight: 900; line-height: 1.15;
-      background: var(--grad); -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent; background-clip: text;
-      margin-bottom: var(--sp-4);
-    }
-    .booking-hero p { color: var(--text-2); font-size: 1rem; line-height: 1.7; }
 
-    /* Category grid */
+    .booking-hero .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .booking-hero h1 {
+      font-family: var(--font-sans);
+      font-size: clamp(1.75rem, 4.5vw, 2.65rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: var(--text-0);
+      margin-bottom: 12px;
+    }
+
+    .booking-hero p {
+      color: var(--text-2);
+      font-size: 0.96rem;
+      line-height: 1.65;
+    }
+
+    /* ── Category Grid & Cards (Obsidian) ── */
     .category-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: var(--sp-4);
-      max-width: 960px; margin: 0 auto var(--sp-8);
-      padding: 0 var(--sp-5);
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      gap: 16px;
+      max-width: 980px;
+      margin: 0 auto 36px;
+      padding: 0 20px;
     }
+
     .category-card {
       background: var(--bg-card);
-      border: 2px solid var(--border);
-      border-radius: var(--r-xl);
-      padding: var(--sp-6);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
       cursor: pointer;
-      transition: all 0.25s cubic-bezier(0.34,1.56,0.64,1);
-      position: relative; overflow: hidden;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
     }
+
     .category-card::before {
       content: '';
-      position: absolute; inset: 0;
-      background: var(--cat-color, var(--purple));
-      opacity: 0; transition: opacity 0.25s;
+      position: absolute;
+      inset: 0;
+      background: var(--cat-color, var(--accent));
+      opacity: 0;
+      transition: opacity 0.2s ease;
     }
-    .category-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
-    .category-card:hover::before { opacity: 0.06; }
+
+    .category-card:hover {
+      border-color: rgba(232, 42, 117, 0.45);
+      background: var(--bg-card-hover);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+
+    .category-card:hover::before {
+      opacity: 0.04;
+    }
+
     .category-card.active {
-      border-color: var(--cat-color, var(--purple));
-      box-shadow: 0 0 0 3px color-mix(in srgb, var(--cat-color, var(--purple)) 25%, transparent);
-      transform: translateY(-4px);
+      border-color: var(--accent);
+      background: var(--bg-card-hover);
+      box-shadow: 0 0 0 1px var(--accent), 0 10px 28px -8px rgba(232, 42, 117, 0.28);
+      transform: translateY(-2px);
     }
-    .category-card.active::before { opacity: 0.10; }
-    .category-card > * { position: relative; z-index: 1; }
+
+    .category-card.active::before {
+      opacity: 0.07;
+    }
+
+    .category-card>* {
+      position: relative;
+      z-index: 1;
+    }
+
+    .cat-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
 
     .cat-icon {
-      width: 52px; height: 52px; border-radius: 14px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.6rem;
-      background: color-mix(in srgb, var(--cat-color, var(--purple)) 15%, transparent);
-      margin-bottom: var(--sp-4);
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+      background: color-mix(in srgb, var(--cat-color, var(--accent)) 14%, transparent);
+      border: 1px solid color-mix(in srgb, var(--cat-color, var(--accent)) 28%, transparent);
     }
-    .cat-name { font-weight: 800; font-family: 'Outfit', sans-serif; font-size: 1.1rem; margin-bottom: var(--sp-2); }
-    .cat-desc { font-size: 0.8rem; color: var(--text-2); line-height: 1.5; }
+
+    .radio-circle {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .radio-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #fff;
+      opacity: 0;
+      transform: scale(0.5);
+      transition: all 0.2s ease;
+    }
+
+    .category-card.active .radio-circle {
+      border-color: var(--accent);
+      background: var(--accent);
+    }
+
+    .category-card.active .radio-dot {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .cat-name {
+      font-weight: 700;
+      font-family: var(--font-sans);
+      font-size: 1.05rem;
+      color: var(--text-0);
+      margin-bottom: 6px;
+    }
+
+    .cat-desc {
+      font-size: 0.8rem;
+      color: var(--text-2);
+      line-height: 1.5;
+      flex: 1;
+    }
+
     .cat-dp-badge {
-      display: inline-flex; margin-top: var(--sp-3);
-      padding: 3px 10px; border-radius: var(--r-full);
-      font-size: 0.72rem; font-weight: 700;
-      background: color-mix(in srgb, var(--cat-color, var(--purple)) 15%, transparent);
-      color: var(--cat-color, var(--purple));
-      border: 1px solid color-mix(in srgb, var(--cat-color, var(--purple)) 30%, transparent);
+      display: inline-flex;
+      align-self: flex-start;
+      margin-top: 14px;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      background: var(--bg-2);
+      color: var(--text-1);
+      border: 1px solid var(--border);
+    }
+
+    .category-card.active .cat-dp-badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent-border);
     }
 
     /* Dynamic form */
     .booking-form-wrap {
-      max-width: 720px; margin: 0 auto;
-      padding: 0 var(--sp-5) var(--sp-16);
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 0 20px 96px;
     }
+
     .booking-form-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: var(--r-xl);
-      padding: var(--sp-8);
+      border-radius: 20px;
+      padding: 32px;
       box-shadow: var(--shadow-glow), var(--shadow);
       animation: fadeUp 0.35s ease;
     }
+
     .booking-form-card .form-title {
-      font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 1.2rem;
-      margin-bottom: var(--sp-6); display: flex; align-items: center; gap: var(--sp-3);
+      font-family: var(--font-sans);
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+      color: var(--text-0);
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
-    .form-section { margin-bottom: var(--sp-6); }
+
+    .form-section {
+      margin-bottom: 28px;
+    }
+
     .form-section-title {
-      font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
-      letter-spacing: 0.08em; color: var(--text-3);
-      margin-bottom: var(--sp-4); padding-bottom: var(--sp-2);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-3);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
       border-bottom: 1px solid var(--border);
     }
+
     .form-row {
-      display: grid; grid-template-columns: 1fr 1fr;
-      gap: var(--sp-4);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
     }
-    @media (max-width: 520px) { .form-row { grid-template-columns: 1fr; } }
+
+    @media (max-width: 520px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .booking-form-card label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-1);
+      margin-bottom: 6px;
+    }
+
+    .booking-form-card input[type="text"],
+    .booking-form-card input[type="tel"],
+    .booking-form-card input[type="email"],
+    .booking-form-card input[type="number"],
+    .booking-form-card input[type="date"],
+    .booking-form-card input[type="time"],
+    .booking-form-card select,
+    .booking-form-card textarea {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      color: var(--text-0);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .booking-form-card input:focus,
+    .booking-form-card select:focus,
+    .booking-form-card textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .btn-primary {
+      background: var(--accent) !important;
+      border-color: var(--accent) !important;
+      color: #ffffff !important;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px -6px rgba(232, 42, 117, 0.45);
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover) !important;
+      transform: translateY(-1px);
+      box-shadow: 0 12px 28px -6px rgba(232, 42, 117, 0.55);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
 
     /* DP info box */
     .dp-info-box {
-      background: rgba(34,211,116,0.08);
-      border: 1px solid rgba(34,211,116,0.25);
-      border-radius: var(--r-lg);
-      padding: var(--sp-5);
-      margin-bottom: var(--sp-6);
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 24px;
     }
-    .dp-info-box .dp-label { font-size: 0.8rem; color: var(--text-2); margin-bottom: var(--sp-1); }
+
+    .dp-info-box .dp-label {
+      font-size: 0.8rem;
+      color: var(--text-2);
+      margin-bottom: 4px;
+    }
+
     .dp-info-box .dp-amount {
-      font-family: 'Outfit', sans-serif; font-size: 1.8rem;
-      font-weight: 800; color: var(--green);
+      font-family: var(--font-mono);
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--green);
     }
-    .dp-info-box .dp-note { font-size: 0.75rem; color: var(--text-3); margin-top: 4px; }
+
+    .dp-info-box .dp-note {
+      font-size: 0.76rem;
+      color: var(--text-3);
+      margin-top: 4px;
+    }
 
     /* Steps */
     .steps {
-      display: flex; gap: 0; margin-bottom: var(--sp-8);
-      max-width: 500px; margin-left: auto; margin-right: auto;
+      display: flex;
+      gap: 0;
+      margin-bottom: 36px;
+      max-width: 520px;
+      margin-left: auto;
+      margin-right: auto;
+      padding: 0 16px;
     }
+
     .step {
-      flex: 1; text-align: center; position: relative;
+      flex: 1;
+      text-align: center;
+      position: relative;
     }
+
     .step::after {
-      content: ''; position: absolute;
-      top: 16px; left: 50%; width: 100%; height: 2px;
+      content: '';
+      position: absolute;
+      top: 17px;
+      left: 50%;
+      width: 100%;
+      height: 2px;
       background: var(--border);
     }
-    .step:last-child::after { display: none; }
-    .step-dot {
-      width: 32px; height: 32px; border-radius: 50%;
-      background: var(--bg-2); border: 2px solid var(--border);
-      display: flex; align-items: center; justify-content: center;
-      margin: 0 auto var(--sp-2); font-size: 0.8rem; font-weight: 700;
-      position: relative; z-index: 1;
-      transition: all 0.3s ease;
+
+    .step:last-child::after {
+      display: none;
     }
-    .step.active .step-dot { background: var(--purple); border-color: var(--purple); color: #fff; }
-    .step.done .step-dot { background: var(--green); border-color: var(--green); color: #fff; }
-    .step-label { font-size: 0.7rem; color: var(--text-3); }
-    .step.active .step-label { color: var(--purple-2); font-weight: 600; }
+
+    .step-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      color: var(--text-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 8px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      position: relative;
+      z-index: 1;
+      transition: all 0.25s ease;
+    }
+
+    .step.active .step-dot {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+
+    .step.done .step-dot {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fff;
+    }
+
+    .step-label {
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--text-3);
+    }
+
+    .step.active .step-label {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .step.done .step-label {
+      color: var(--green);
+      font-weight: 600;
+    }
 
     /* ========== TIX ID Style Components ========== */
 
     /* Calendar Modal UI */
-    .date-picker-wrap { margin-bottom: var(--sp-5); }
+    .date-picker-wrap {
+      margin-bottom: var(--sp-5);
+    }
+
     .date-picker-label {
-      font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
-      letter-spacing: 0.08em; color: var(--text-3); margin-bottom: var(--sp-3);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-3);
+      margin-bottom: var(--sp-3);
     }
+
     .btn-open-calendar {
-      width: 100%; display: flex; align-items: center; justify-content: space-between;
-      padding: 16px; background: var(--bg-2); border: 2px solid var(--border);
-      border-radius: var(--r-lg); cursor: pointer; text-align: left;
-      font-family: 'Outfit', sans-serif; font-size: 1rem; font-weight: 600;
-      color: var(--text-0); transition: all 0.2s;
-    }
-    .btn-open-calendar:hover { border-color: var(--cat-color, var(--purple)); background: var(--bg-card); }
-    
-    .calendar-modal-overlay {
-      position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-      background: rgba(0,0,0,0.5); backdrop-filter: blur(4px);
-      z-index: 999; display: flex; align-items: flex-end; justify-content: center;
-      opacity: 0; pointer-events: none; transition: opacity 0.3s;
-    }
-    .calendar-modal-overlay.show { opacity: 1; pointer-events: auto; }
-    .calendar-modal {
-      background: var(--bg-card); width: 100%; max-width: 500px;
-      border-radius: 24px 24px 0 0; padding: var(--sp-6) var(--sp-5);
-      transform: translateY(100%); transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-      max-height: 90vh; overflow-y: auto; display: flex; flex-direction: column;
-    }
-    .calendar-modal-overlay.show .calendar-modal { transform: translateY(0); }
-    @media (min-width: 520px) {
-      .calendar-modal-overlay { align-items: center; }
-      .calendar-modal { border-radius: var(--r-xl); max-height: 85vh; }
-    }
-    .calendar-modal-header {
-      display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--sp-5);
-    }
-    .calendar-modal-title { font-family: 'Outfit', sans-serif; font-size: 1.2rem; font-weight: 800; }
-    .btn-close-modal {
-      background: var(--bg-2); border: none; width: 32px; height: 32px;
-      border-radius: 50%; display: flex; align-items: center; justify-content: center;
-      cursor: pointer; font-size: 1.2rem; color: var(--text-2);
-    }
-    .calendar-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--sp-4); }
-    .calendar-nav button {
-      background: var(--bg-2); border: 1px solid var(--border);
-      border-radius: var(--r-md); padding: 4px 12px; cursor: pointer;
-      font-weight: 600; color: var(--text-1);
-    }
-    .calendar-month-year { font-weight: 700; font-size: 1rem; color: var(--text-0); }
-    .calendar-grid {
-      display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px;
-      text-align: center; margin-bottom: var(--sp-4);
-    }
-    .calendar-day-header {
-      font-size: 0.72rem; font-weight: 700; color: var(--text-3);
-      padding-bottom: 8px; text-transform: uppercase;
-    }
-    .calendar-date {
-      aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
-      font-weight: 600; font-size: 0.9rem; border-radius: 50%;
-      cursor: pointer; color: var(--text-0); border: 2px solid transparent;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px;
+      background: var(--bg-2);
+      border: 2px solid var(--border);
+      border-radius: var(--r-lg);
+      cursor: pointer;
+      text-align: left;
+      font-family: 'Outfit', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-0);
       transition: all 0.2s;
     }
-    .calendar-date:hover:not(.disabled):not(.empty) { background: var(--bg-2); border-color: var(--border); }
+
+    .btn-open-calendar:hover {
+      border-color: var(--cat-color, var(--purple));
+      background: var(--bg-card);
+    }
+
+    .calendar-modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(4px);
+      z-index: 999;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+
+    .calendar-modal-overlay.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .calendar-modal {
+      background: var(--bg-card);
+      width: 100%;
+      max-width: 500px;
+      border-radius: 24px 24px 0 0;
+      padding: var(--sp-6) var(--sp-5);
+      transform: translateY(100%);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      max-height: 90vh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .calendar-modal-overlay.show .calendar-modal {
+      transform: translateY(0);
+    }
+
+    @media (min-width: 520px) {
+      .calendar-modal-overlay {
+        align-items: center;
+      }
+
+      .calendar-modal {
+        border-radius: var(--r-xl);
+        max-height: 85vh;
+      }
+    }
+
+    .calendar-modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--sp-5);
+    }
+
+    .calendar-modal-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .btn-close-modal {
+      background: var(--bg-2);
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.2rem;
+      color: var(--text-2);
+    }
+
+    .calendar-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--sp-4);
+    }
+
+    .calendar-nav button {
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 4px 12px;
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text-1);
+    }
+
+    .calendar-month-year {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text-0);
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      text-align: center;
+      margin-bottom: var(--sp-4);
+    }
+
+    .calendar-day-header {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-3);
+      padding-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .calendar-date {
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border-radius: 50%;
+      cursor: pointer;
+      color: var(--text-0);
+      border: 2px solid transparent;
+      transition: all 0.2s;
+    }
+
+    .calendar-date:hover:not(.disabled):not(.empty) {
+      background: var(--bg-2);
+      border-color: var(--border);
+    }
+
     .calendar-date.active {
-      background: var(--cat-color, var(--purple)); color: #fff;
+      background: var(--cat-color, var(--purple));
+      color: #fff;
       box-shadow: 0 4px 12px color-mix(in srgb, var(--cat-color, var(--purple)) 30%, transparent);
     }
-    .calendar-date.disabled { opacity: 0.3; cursor: not-allowed; }
-    .calendar-date.empty { cursor: default; }
+
+    .calendar-date.disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    .calendar-date.empty {
+      cursor: default;
+    }
 
     /* Slot Time Grid */
     .slot-section {
       margin-bottom: var(--sp-5);
       animation: fadeUp 0.25s ease;
     }
+
     .slot-loading {
-      display: flex; align-items: center; gap: var(--sp-2);
-      color: var(--text-3); font-size: 0.82rem; padding: var(--sp-4) 0;
+      display: flex;
+      align-items: center;
+      gap: var(--sp-2);
+      color: var(--text-3);
+      font-size: 0.82rem;
+      padding: var(--sp-4) 0;
     }
+
     .slot-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
       gap: var(--sp-2);
     }
+
     .slot-box {
-      display: flex; flex-direction: column; align-items: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       padding: var(--sp-3) var(--sp-2);
-      border-radius: var(--r-lg); border: 2px solid var(--border);
-      cursor: pointer; background: var(--bg-2);
+      border-radius: var(--r-lg);
+      border: 2px solid var(--border);
+      cursor: pointer;
+      background: var(--bg-2);
       transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
-      position: relative; overflow: hidden;
+      position: relative;
+      overflow: hidden;
       user-select: none;
     }
+
     .slot-box::before {
-      content: ''; position: absolute; inset: 0;
+      content: '';
+      position: absolute;
+      inset: 0;
       background: var(--cat-color, var(--purple));
-      opacity: 0; transition: opacity 0.2s;
+      opacity: 0;
+      transition: opacity 0.2s;
     }
+
     .slot-box:hover:not(.slot-full):not(.slot-free-time) {
       border-color: var(--cat-color, var(--purple));
       transform: translateY(-2px);
     }
-    .slot-box:hover:not(.slot-full)::before { opacity: 0.08; }
+
+    .slot-box:hover:not(.slot-full)::before {
+      opacity: 0.08;
+    }
+
     .slot-box.slot-selected {
       border-color: var(--cat-color, var(--purple));
       background: color-mix(in srgb, var(--cat-color, var(--purple)) 10%, var(--bg-2));
       box-shadow: 0 0 0 3px color-mix(in srgb, var(--cat-color, var(--purple)) 20%, transparent);
       transform: translateY(-2px);
     }
-    .slot-box.slot-selected::before { opacity: 0.06; }
+
+    .slot-box.slot-selected::before {
+      opacity: 0.06;
+    }
+
     .slot-box.slot-full {
-      opacity: 0.4; cursor: not-allowed;
+      opacity: 0.4;
+      cursor: not-allowed;
     }
+
     .slot-box.slot-limited {
-      border-color: rgba(251,146,60,0.5);
+      border-color: rgba(251, 146, 60, 0.5);
     }
+
     .slot-box.slot-free-time {
-      cursor: default; border-style: dashed;
+      cursor: default;
+      border-style: dashed;
     }
-    .slot-box * { position: relative; z-index: 1; }
+
+    .slot-box * {
+      position: relative;
+      z-index: 1;
+    }
+
     .slot-time {
-      font-family: 'Outfit', sans-serif; font-size: 1rem; font-weight: 800;
+      font-family: 'Outfit', sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
       color: var(--text-0);
     }
-    .slot-box.slot-selected .slot-time { color: var(--cat-color, var(--purple)); }
+
+    .slot-box.slot-selected .slot-time {
+      color: var(--cat-color, var(--purple));
+    }
+
     .slot-quota {
-      font-size: 0.65rem; font-weight: 600; margin-top: 2px;
+      font-size: 0.65rem;
+      font-weight: 600;
+      margin-top: 2px;
       color: var(--text-3);
     }
-    .slot-box.slot-selected .slot-quota { color: var(--cat-color, var(--purple)); opacity: 0.8; }
-    .slot-box.slot-limited .slot-quota { color: var(--orange); }
-    .slot-box.slot-full .slot-quota { color: var(--red); }
+
+    .slot-box.slot-selected .slot-quota {
+      color: var(--cat-color, var(--purple));
+      opacity: 0.8;
+    }
+
+    .slot-box.slot-limited .slot-quota {
+      color: var(--orange);
+    }
+
+    .slot-box.slot-full .slot-quota {
+      color: var(--red);
+    }
+
     .slot-check {
-      position: absolute; top: 4px; right: 6px;
-      font-size: 0.65rem; opacity: 0;
+      position: absolute;
+      top: 4px;
+      right: 6px;
+      font-size: 0.65rem;
+      opacity: 0;
       transition: opacity 0.2s;
     }
-    .slot-box.slot-selected .slot-check { opacity: 1; }
+
+    .slot-box.slot-selected .slot-check {
+      opacity: 1;
+    }
 
     /* Free time input (when no slots configured) */
     .free-time-input-wrap {
-      display: flex; align-items: center; gap: var(--sp-3);
+      display: flex;
+      align-items: center;
+      gap: var(--sp-3);
       padding: var(--sp-4);
       background: var(--bg-2);
       border: 1px solid var(--border);
       border-radius: var(--r-lg);
     }
+
     .free-time-input-wrap label {
-      margin: 0; font-size: 0.82rem; white-space: nowrap; color: var(--text-2);
+      margin: 0;
+      font-size: 0.82rem;
+      white-space: nowrap;
+      color: var(--text-2);
     }
-    .free-time-input-wrap input[type=time] { margin: 0; max-width: 160px; }
+
+    .free-time-input-wrap input[type=time] {
+      margin: 0;
+      max-width: 160px;
+    }
 
     /* Premium Package Stack */
     .pkg-stack {
-      display: flex; flex-direction: column; gap: var(--sp-3);
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-3);
       margin-bottom: var(--sp-5);
     }
+
     .pkg-stack-item {
-      display: flex; align-items: stretch;
+      display: flex;
+      align-items: stretch;
       border: 2px solid var(--border);
       border-radius: var(--r-xl);
-      cursor: pointer; overflow: hidden;
+      cursor: pointer;
+      overflow: hidden;
       transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
       background: var(--bg-2);
       position: relative;
     }
+
     .pkg-stack-item:hover {
       border-color: var(--cat-color, var(--purple));
       transform: translateX(4px);
       background: var(--bg-card);
     }
+
     .pkg-stack-item.selected {
       border-color: var(--cat-color, var(--purple));
       background: color-mix(in srgb, var(--cat-color, var(--purple)) 6%, var(--bg-card));
       box-shadow: 0 0 0 3px color-mix(in srgb, var(--cat-color, var(--purple)) 20%, transparent),
-                  0 4px 20px rgba(0,0,0,0.15);
+        0 4px 20px rgba(0, 0, 0, 0.15);
       transform: translateX(4px);
     }
+
     .pkg-stack-accent {
-      width: 5px; flex-shrink: 0;
+      width: 5px;
+      flex-shrink: 0;
       background: var(--cat-color, var(--purple));
       opacity: 0.4;
       transition: opacity 0.25s;
     }
-    .pkg-stack-item.selected .pkg-stack-accent { opacity: 1; }
+
+    .pkg-stack-item.selected .pkg-stack-accent {
+      opacity: 1;
+    }
+
     .pkg-stack-body {
-      flex: 1; padding: var(--sp-4) var(--sp-5);
-      display: flex; align-items: center; gap: var(--sp-4);
+      flex: 1;
+      padding: var(--sp-4) var(--sp-5);
+      display: flex;
+      align-items: center;
+      gap: var(--sp-4);
     }
-    .pkg-stack-info { flex: 1; }
+
+    .pkg-stack-info {
+      flex: 1;
+    }
+
     .pkg-stack-name {
-      font-family: 'Outfit', sans-serif; font-weight: 800;
-      font-size: 0.98rem; margin-bottom: 4px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 0.98rem;
+      margin-bottom: 4px;
     }
-    .pkg-stack-item.selected .pkg-stack-name { color: var(--cat-color, var(--purple)); }
-    .pkg-stack-desc { font-size: 0.78rem; color: var(--text-2); line-height: 1.5; }
-    .pkg-stack-right { text-align: right; flex-shrink: 0; }
+
+    .pkg-stack-item.selected .pkg-stack-name {
+      color: var(--cat-color, var(--purple));
+    }
+
+    .pkg-stack-desc {
+      font-size: 0.78rem;
+      color: var(--text-2);
+      line-height: 1.5;
+    }
+
+    .pkg-stack-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
     .pkg-stack-price {
-      font-family: 'Outfit', sans-serif; font-weight: 900;
-      font-size: 1.05rem; color: var(--text-0);
+      font-family: 'Outfit', sans-serif;
+      font-weight: 900;
+      font-size: 1.05rem;
+      color: var(--text-0);
     }
-    .pkg-stack-item.selected .pkg-stack-price { color: var(--cat-color, var(--purple)); }
+
+    .pkg-stack-item.selected .pkg-stack-price {
+      color: var(--cat-color, var(--purple));
+    }
+
     .pkg-stack-dp {
-      font-size: 0.68rem; color: var(--text-3); margin-top: 2px;
+      font-size: 0.68rem;
+      color: var(--text-3);
+      margin-top: 2px;
     }
+
     .pkg-stack-check {
-      width: 22px; height: 22px; border-radius: 50%;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
       border: 2px solid var(--border);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 0.75rem; flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      flex-shrink: 0;
       transition: all 0.2s;
     }
+
     .pkg-stack-item.selected .pkg-stack-check {
       background: var(--cat-color, var(--purple));
       border-color: var(--cat-color, var(--purple));
@@ -393,29 +1059,56 @@
 
     /* Sticky Summary Bar */
     .sticky-summary {
-      position: fixed; bottom: 0; left: 0; right: 0;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
       z-index: 100;
       background: var(--bg-card);
       border-top: 1px solid var(--border);
       padding: var(--sp-4) var(--sp-5);
       display: none;
-      align-items: center; gap: var(--sp-4);
-      box-shadow: 0 -8px 32px rgba(0,0,0,0.12);
+      align-items: center;
+      gap: var(--sp-4);
+      box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.12);
       backdrop-filter: blur(12px);
     }
-    .sticky-summary.visible { display: flex; }
-    .sticky-summary-info { flex: 1; display: flex; gap: var(--sp-4); flex-wrap: wrap; }
+
+    .sticky-summary.visible {
+      display: flex;
+    }
+
+    .sticky-summary-info {
+      flex: 1;
+      display: flex;
+      gap: var(--sp-4);
+      flex-wrap: wrap;
+    }
+
     .sticky-chip {
-      display: flex; align-items: center; gap: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
       font-size: 0.78rem;
     }
-    .sticky-chip-label { color: var(--text-3); }
-    .sticky-chip-value { font-weight: 700; color: var(--text-0); }
+
+    .sticky-chip-label {
+      color: var(--text-3);
+    }
+
+    .sticky-chip-value {
+      font-weight: 700;
+      color: var(--text-0);
+    }
+
     .sticky-chip-dp {
-      font-size: 0.72rem; padding: 2px 8px;
-      background: rgba(34,211,116,0.12);
-      border: 1px solid rgba(34,211,116,0.3);
-      border-radius: 20px; font-weight: 700; color: var(--green);
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      background: rgba(34, 211, 116, 0.12);
+      border: 1px solid rgba(34, 211, 116, 0.3);
+      border-radius: 20px;
+      font-weight: 700;
+      color: var(--green);
     }
 
     /* ── Mobile First Responsiveness (layar kecil / smartphones >=320px) ── */
@@ -423,73 +1116,91 @@
       .booking-hero {
         padding: var(--sp-6) var(--sp-4) var(--sp-4);
       }
+
       .booking-hero h1 {
         font-size: 1.65rem;
       }
+
       .booking-hero p {
         font-size: 0.88rem;
       }
+
       .category-grid {
         grid-template-columns: 1fr;
         padding: 0 var(--sp-4);
         gap: var(--sp-3);
       }
+
       .category-card {
         padding: var(--sp-4);
       }
+
       .steps {
         padding: 0 var(--sp-3);
         margin-bottom: var(--sp-6);
       }
+
       .step-label {
         font-size: 0.65rem;
       }
+
       .booking-form-wrap {
         padding: 0 var(--sp-3) calc(var(--sp-16) + 40px);
       }
+
       .booking-form-card {
         padding: var(--sp-5) var(--sp-4);
         border-radius: var(--r-lg);
       }
+
       .booking-form-card .form-title {
         font-size: 1.1rem;
         margin-bottom: var(--sp-4);
       }
+
       .pkg-stack-body {
         padding: var(--sp-3);
         gap: var(--sp-3);
       }
+
       .pkg-stack-price {
         font-size: 0.95rem;
       }
+
       .dp-amount {
         font-size: 1.45rem !important;
       }
+
       .sticky-summary {
         padding: var(--sp-3);
         gap: var(--sp-2);
       }
+
       .sticky-chip {
         font-size: 0.72rem;
       }
+
       /* QRIS responsive */
       #qris-payment-section img {
         width: min(200px, 60vw) !important;
         height: auto !important;
         max-width: 100%;
       }
+
       /* Modal T&C Popup responsif mobile */
       #modal-terms-card {
         max-height: 90vh !important;
         border-radius: 16px 16px 0 0 !important;
         margin-top: auto;
       }
+
       #modal-terms-content {
         padding: 14px 16px !important;
         font-size: 0.82rem !important;
       }
-      #modal-terms-card > div:first-child,
-      #modal-terms-card > div:last-child {
+
+      #modal-terms-card>div:first-child,
+      #modal-terms-card>div:last-child {
         padding: 12px 16px !important;
       }
     }
@@ -498,9 +1209,11 @@
       .booking-hero h1 {
         font-size: 1.45rem;
       }
+
       .booking-form-card {
         padding: var(--sp-4) var(--sp-3);
       }
+
       .step-dot {
         width: 28px;
         height: 28px;
@@ -510,174 +1223,180 @@
   </style>
 
 </head>
+
 <body>
   <div class="bg-mesh" aria-hidden="true"></div>
 
   <!-- Nav -->
-  <nav class="admin-nav" role="navigation">
-    <div class="admin-nav-inner">
-      <div class="nav-brand">
+  <nav class="booking-nav" role="navigation">
+    <div class="booking-nav-inner">
+      <a href="/" class="nav-brand">
         <div class="nav-brand-icon" aria-hidden="true">📷</div>
         <span>Jadiphoto.Moment</span>
-      </div>
+      </a>
       <div class="nav-actions">
-        <button class="btn btn-outline btn-sm" onclick="toggleTheme()"><span class="theme-icon">☀️</span></button>
+        <button type="button" class="btn-theme-toggle" onclick="toggleTheme()" aria-label="Ganti tema tampilan"><span
+            class="theme-icon">☀️</span></button>
       </div>
     </div>
   </nav>
 
-  <!-- Hero -->
-  <section class="booking-hero" aria-labelledby="booking-title">
-    <div class="hero-badge">📅 Online Booking</div>
-    <h1 id="booking-title">Booking Sesi Foto Anda</h1>
-    <p>Pilih kategori layanan, isi form, dan kami akan segera konfirmasi jadwal Anda setelah pembayaran DP diverifikasi.</p>
-  </section>
+  <main style="flex:1;">
+    <!-- Hero -->
+    <section class="booking-hero" aria-labelledby="booking-title">
+      <div class="hero-badge">
+        <span aria-hidden="true">📅</span>
+        <span>Online Booking</span>
+      </div>
+      <h1 id="booking-title">Booking Sesi Foto Anda</h1>
+      <p>Pilih kategori layanan, isi form, dan kami akan segera konfirmasi jadwal Anda setelah pembayaran DP
+        diverifikasi.</p>
+    </section>
 
-  <!-- Steps indicator -->
-  <div class="steps" aria-label="Langkah booking">
-    <div class="step active" id="step-1">
-      <div class="step-dot">1</div>
-      <div class="step-label">Pilih Kategori</div>
-    </div>
-    <div class="step" id="step-2">
-      <div class="step-dot">2</div>
-      <div class="step-label">Isi Form</div>
-    </div>
-    <div class="step" id="step-3">
-      <div class="step-dot">3</div>
-      <div class="step-label">Upload DP</div>
-    </div>
-  </div>
-
-  <!-- Category selection -->
-  <div id="category-section" aria-label="Pilih kategori layanan">
-    <div class="category-grid" id="category-grid">
-      <div class="loading-overlay" style="grid-column: 1/-1; min-height: 180px;">
-        <div class="spinner"></div>
-        <p>Memuat kategori...</p>
+    <!-- Steps indicator -->
+    <div class="steps" aria-label="Langkah booking">
+      <div class="step active" id="step-1">
+        <div class="step-dot">1</div>
+        <div class="step-label">Kategori</div>
+      </div>
+      <div class="step" id="step-2">
+        <div class="step-dot">2</div>
+        <div class="step-label">Formulir</div>
+      </div>
+      <div class="step" id="step-3">
+        <div class="step-dot">3</div>
+        <div class="step-label">Upload DP</div>
       </div>
     </div>
-  </div>
 
-  <!-- Booking form (hidden until category selected) -->
-  <div class="booking-form-wrap hidden" id="form-section">
-    <div class="booking-form-card">
-      <div class="form-title" id="form-title">
-        <span id="form-cat-icon"></span>
-        <span id="form-cat-name">Form Booking</span>
+    <!-- Category selection -->
+    <div id="category-section" aria-label="Pilih kategori layanan">
+      <div class="category-grid" id="category-grid">
+        <div class="loading-overlay" style="grid-column: 1/-1; min-height: 180px;">
+          <div class="spinner"></div>
+          <p>Memuat kategori...</p>
+        </div>
       </div>
+    </div>
 
-      <div id="form-alert" class="alert alert-error hidden" role="alert"></div>
-
-      <form id="booking-form" novalidate>
-        <!-- Package Selection — Premium TIX-style Stack -->
-        <div class="form-section" id="package-section" style="display:none;">
-          <div class="form-section-title">Pilih Paket Layanan</div>
-          <div class="pkg-stack" id="package-grid"></div>
+    <!-- Booking form (hidden until category selected) -->
+    <div class="booking-form-wrap hidden" id="form-section">
+      <div class="booking-form-card">
+        <div class="form-title" id="form-title">
+          <span id="form-cat-icon"></span>
+          <span id="form-cat-name">Form Booking</span>
         </div>
 
-        <!-- Data Klien -->
-        <div class="form-section">
-          <div class="form-section-title">Data Klien</div>
-          <div class="form-row">
-            <div class="form-group">
-              <label for="client-name">Nama Lengkap *</label>
-              <input type="text" id="client-name" placeholder="Nama Anda" required maxlength="150">
+        <div id="form-alert" class="alert alert-error hidden" role="alert"></div>
+
+        <form id="booking-form" novalidate>
+          <!-- Package Selection — Premium TIX-style Stack -->
+          <div class="form-section" id="package-section" style="display:none;">
+            <div class="form-section-title">Pilih Paket Layanan</div>
+            <div class="pkg-stack" id="package-grid"></div>
+          </div>
+
+          <!-- Data Klien -->
+          <div class="form-section">
+            <div class="form-section-title">Data Klien</div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="client-name">Nama Lengkap *</label>
+                <input type="text" id="client-name" placeholder="Nama Anda" required maxlength="150">
+              </div>
+              <div class="form-group">
+                <label for="client-phone">No. WhatsApp *</label>
+                <input type="tel" id="client-phone" placeholder="08xxxxxxxxxx" required>
+              </div>
             </div>
-            <div class="form-group">
-              <label for="client-phone">No. WhatsApp *</label>
-              <input type="tel" id="client-phone" placeholder="08xxxxxxxxxx" required>
+            <div class="form-group" style="margin-top: 16px;">
+              <label for="client-source">Tahu Jadiphoto dari mana? *</label>
+              <select id="client-source" required>
+                <option value="" disabled selected>Pilih salah satu...</option>
+                <option value="instagram">Instagram</option>
+                <option value="tiktok">TikTok</option>
+                <option value="google">Google Search</option>
+                <option value="referral">Rekomendasi teman / keluarga</option>
+                <option value="event">Event / Pameran</option>
+                <option value="lainnya">Lainnya (isian teks)</option>
+              </select>
+            </div>
+            <div class="form-group" id="client-source-detail-wrap" style="display:none; margin-top: 12px;">
+              <label for="client-source-detail" id="client-source-detail-label">Keterangan Sumber *</label>
+              <input type="text" id="client-source-detail" placeholder="Nama perekomendasi atau info lainnya">
             </div>
           </div>
-          <div class="form-group" style="margin-top: 16px;">
-            <label for="client-source">Tahu Jadiphoto dari mana? *</label>
-            <select id="client-source" required>
-              <option value="" disabled selected>Pilih salah satu...</option>
-              <option value="instagram">Instagram</option>
-              <option value="tiktok">TikTok</option>
-              <option value="google">Google Search</option>
-              <option value="referral">Rekomendasi teman / keluarga</option>
-              <option value="event">Event / Pameran</option>
-              <option value="lainnya">Lainnya (isian teks)</option>
-            </select>
-          </div>
-          <div class="form-group" id="client-source-detail-wrap" style="display:none; margin-top: 12px;">
-            <label for="client-source-detail" id="client-source-detail-label">Keterangan Sumber *</label>
-            <input type="text" id="client-source-detail" placeholder="Nama perekomendasi atau info lainnya">
-          </div>
-        </div>
 
-        <!-- TIX ID-style: Pilih Tanggal + Sesi -->
-        <div class="form-section" id="schedule-section">
-          <div class="form-section-title">Pilih Tanggal &amp; Sesi</div>
+          <!-- TIX ID-style: Pilih Tanggal + Sesi -->
+          <div class="form-section" id="schedule-section">
+            <div class="form-section-title">Pilih Tanggal &amp; Sesi</div>
 
-          <!-- Date Trigger -->
-          <div class="date-picker-wrap">
-            <div class="date-picker-label">📅 Pilih Tanggal &amp; Sesi</div>
-            <button type="button" class="btn-open-calendar" id="btn-open-calendar" onclick="openCalendarModal()">
-              <span id="calendar-trigger-text">Belum memilih tanggal</span>
-              <span class="icon" aria-hidden="true">📅</span>
-            </button>
+            <!-- Date Trigger -->
+            <div class="date-picker-wrap">
+              <div class="date-picker-label">📅 Pilih Tanggal &amp; Sesi</div>
+              <button type="button" class="btn-open-calendar" id="btn-open-calendar" onclick="openCalendarModal()">
+                <span id="calendar-trigger-text">Belum memilih tanggal</span>
+                <span class="icon" aria-hidden="true">📅</span>
+              </button>
+            </div>
+
+            <!-- Location -->
+            <div class="form-group" style="margin-top: var(--sp-4);">
+              <label for="event-location">Lokasi Acara</label>
+              <input type="text" id="event-location" placeholder="Nama gedung / kota">
+            </div>
           </div>
 
-          <!-- Location -->
-          <div class="form-group" style="margin-top: var(--sp-4);">
-            <label for="event-location">Lokasi Acara</label>
-            <input type="text" id="event-location" placeholder="Nama gedung / kota">
+          <!-- Dynamic fields -->
+          <div class="form-section">
+            <div class="form-section-title" id="dynamic-section-title">Detail Tambahan</div>
+            <div id="dynamic-fields"></div>
           </div>
-        </div>
 
-        <!-- Dynamic fields -->
-        <div class="form-section">
-          <div class="form-section-title" id="dynamic-section-title">Detail Tambahan</div>
-          <div id="dynamic-fields"></div>
-        </div>
+          <!-- DP Info -->
+          <div class="dp-info-box" id="dp-info-box" style="display:none;">
+            <div class="dp-label">Estimasi Down Payment (DP)</div>
+            <div class="dp-amount" id="dp-amount-display">—</div>
+            <div class="dp-note" id="dp-note"></div>
+          </div>
 
-        <!-- DP Info -->
-        <div class="dp-info-box" id="dp-info-box" style="display:none;">
-          <div class="dp-label">Estimasi Down Payment (DP)</div>
-          <div class="dp-amount" id="dp-amount-display">—</div>
-          <div class="dp-note" id="dp-note"></div>
-        </div>
-
-        <!-- QRIS Payment Section (muncul setelah DP info terisi) -->
-        <div id="qris-payment-section" style="display:none; margin-bottom: var(--sp-5);">
-          <div style="
-            background: linear-gradient(135deg, rgba(139,92,246,0.08), rgba(99,102,241,0.06));
-            border: 1.5px solid rgba(139,92,246,0.25);
-            border-radius: var(--r-xl);
-            padding: var(--sp-6);
+          <!-- QRIS Payment Section (muncul setelah DP info terisi) -->
+          <div id="qris-payment-section" style="display:none; margin-bottom: 24px;">
+            <div style="
+            background: var(--bg-2);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
             text-align: center;
           ">
-            <div style="display:flex; align-items:center; justify-content:center; gap:8px; margin-bottom: var(--sp-2);">
-              <span style="font-size:1.4rem;">📱</span>
-              <h3 style="font-size:1rem; font-weight:800; color:var(--text-0); margin:0;">Pembayaran DP via QRIS</h3>
-            </div>
-            <p style="font-size:0.8rem; color:var(--text-2); margin-bottom:var(--sp-4); line-height:1.6;">
-              Scan QR Code di bawah untuk transfer DP langsung.<br>
-              Setelah bayar, <strong>screenshot bukti pembayaran</strong> untuk diupload.
-            </p>
-            <div style="
+              <div style="display:flex; align-items:center; justify-content:center; gap:8px; margin-bottom: 8px;">
+                <span style="font-size:1.3rem;">📱</span>
+                <h3 style="font-size:1rem; font-weight:800; color:var(--text-0); margin:0;">Pembayaran DP via QRIS</h3>
+              </div>
+              <p style="font-size:0.82rem; color:var(--text-2); margin-bottom:16px; line-height:1.6;">
+                Scan QR Code di bawah untuk transfer DP langsung.<br>
+                Setelah bayar, <strong>screenshot bukti pembayaran</strong> untuk diupload.
+              </p>
+              <div style="
               display: inline-block;
               background: #fff;
               border-radius: 16px;
               padding: 12px;
-              box-shadow: 0 4px 24px rgba(0,0,0,0.12);
-              margin-bottom: var(--sp-4);
+              box-shadow: 0 4px 24px rgba(0,0,0,0.2);
+              margin-bottom: 16px;
             ">
-              <img
-                src="/img/Qris Jadiphoto.webp"
-                alt="QRIS Jadiphoto.Moment"
-                style="width: 220px; height: 220px; object-fit: contain; display: block;"
-              />
-            </div>
-            <div style="margin-bottom: var(--sp-4);">
-              <a href="/img/Qris Jadiphoto.png" download="QRIS_Jadiphoto.png" class="btn btn-outline btn-sm" style="display: inline-flex; align-items: center; gap: 8px; background: #fff; border-color: rgba(139,92,246,0.25);">
-                <span aria-hidden="true">⬇️</span> Download QRIS
-              </a>
-            </div>
-            <div style="
-              background: rgba(139,92,246,0.10);
+                <img src="/img/Qris Jadiphoto.webp" alt="QRIS Jadiphoto.Moment"
+                  style="width: 220px; height: 220px; object-fit: contain; display: block;" />
+              </div>
+              <div style="margin-bottom: 16px;">
+                <a href="/img/Qris Jadiphoto.png" download="QRIS_Jadiphoto.png" class="btn btn-outline btn-sm"
+                  style="display: inline-flex; align-items: center; gap: 8px; background: var(--bg-card); color: var(--text-0); border: 1px solid var(--border); padding: 8px 14px; border-radius: 10px; font-size: 0.8rem; font-weight: 600; text-decoration: none;">
+                  <span aria-hidden="true">⬇️</span> Download QRIS
+                </a>
+              </div>
+              <div style="
+              background: var(--accent-soft);
+              border: 1px solid var(--accent-border);
               border-radius: 8px;
               padding: 8px 16px;
               display: inline-block;
@@ -685,42 +1404,57 @@
               color: var(--text-1);
               font-weight: 600;
             ">
-              💡 QRIS berlaku untuk semua bank & e-wallet
+                💡 QRIS berlaku untuk semua bank &amp; e-wallet
+              </div>
             </div>
           </div>
-        </div>
 
-        <!-- Syarat & Ketentuan (T&C) Container -->
-        <div class="tnc-card" id="tnc-container" style="background:var(--bg-elevated); border:1px solid var(--border-color); border-radius:12px; padding:14px 16px; margin-bottom:var(--sp-4);">
-          <div style="display:flex; align-items:flex-start; gap:12px;">
-            <input type="checkbox" id="terms-checkbox" name="terms_accepted" style="margin-top:2px; accent-color:var(--accent); width:18px; height:18px; flex-shrink:0; cursor:pointer;">
-            <label for="terms-checkbox" style="font-size:0.85rem; color:var(--text-1); line-height:1.5; cursor:pointer; user-select:none;">
-              Saya telah membaca dan menyetujui 
-              <button type="button" id="btn-view-full-terms" style="background:none; border:none; padding:0; color:var(--accent); font-weight:600; text-decoration:underline; cursor:pointer; font-size:inherit; font-family:inherit;">
-                Syarat &amp; Ketentuan
-              </button>
-              <span id="terms-version-pill" style="font-size:0.72rem; padding:2px 6px; border-radius:4px; background:rgba(99,102,241,0.15); color:var(--accent); font-weight:700; margin-left:4px; display:none;"></span>
-            </label>
+          <!-- Syarat & Ketentuan (T&C) Container -->
+          <div class="tnc-card" id="tnc-container"
+            style="background:var(--bg-2); border:1px solid var(--border); border-radius:12px; padding:14px 16px; margin-bottom:20px;">
+            <div style="display:flex; align-items:flex-start; gap:12px;">
+              <input type="checkbox" id="terms-checkbox" name="terms_accepted"
+                style="margin-top:2px; accent-color:var(--accent); width:18px; height:18px; flex-shrink:0; cursor:pointer;">
+              <label for="terms-checkbox"
+                style="font-size:0.85rem; color:var(--text-1); line-height:1.5; cursor:pointer; user-select:none; margin:0;">
+                Saya telah membaca dan menyetujui
+                <button type="button" id="btn-view-full-terms"
+                  style="background:none; border:none; padding:0; color:var(--accent); font-weight:600; text-decoration:underline; cursor:pointer; font-size:inherit; font-family:inherit;">
+                  Syarat &amp; Ketentuan
+                </button>
+                <span id="terms-version-pill"
+                  style="font-size:0.72rem; padding:2px 6px; border-radius:4px; background:var(--accent-soft); color:var(--accent); font-weight:700; margin-left:4px; display:none;"></span>
+              </label>
+            </div>
+            <div id="tnc-loading-state"
+              style="font-size:0.75rem; color:var(--text-3); margin-top:6px; margin-left:30px;">
+              Memuat Syarat &amp; Ketentuan...
+            </div>
+            <div id="tnc-load-error"
+              style="display:none; margin-top:8px; margin-left:30px; font-size:0.78rem; color:#f87171; align-items:center; gap:6px;">
+              <span>Gagal memuat aturan studio.</span>
+              <button type="button" id="btn-retry-terms"
+                style="background:none; border:none; text-decoration:underline; color:var(--accent); font-size:inherit; cursor:pointer; font-weight:600; font-family:inherit;">Coba
+                lagi</button>
+            </div>
           </div>
-          <div id="tnc-loading-state" style="font-size:0.75rem; color:var(--text-3); margin-top:6px; margin-left:30px;">
-            Memuat Syarat &amp; Ketentuan...
-          </div>
-          <div id="tnc-load-error" style="display:none; margin-top:8px; margin-left:30px; font-size:0.78rem; color:#f87171; align-items:center; gap:6px;">
-            <span>Gagal memuat aturan studio.</span>
-            <button type="button" id="btn-retry-terms" style="background:none; border:none; text-decoration:underline; color:var(--accent); font-size:inherit; cursor:pointer; font-weight:600; font-family:inherit;">Coba lagi</button>
-          </div>
-        </div>
 
-        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px;" id="btn-submit" disabled>
-          <span id="btn-submit-text">Lanjut ke Upload Bukti DP →</span>
-          <div id="btn-submit-spinner" class="spinner hidden" aria-hidden="true"></div>
-        </button>
-        <p style="text-align:center; font-size:0.78rem; color:var(--text-3); margin-top:var(--sp-3);">
-          Dengan submit, Anda menyetujui untuk melakukan pembayaran DP setelah form diterima.
-        </p>
-      </form>
+          <button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px;" id="btn-submit" disabled>
+            <span id="btn-submit-text">Lanjut ke Upload Bukti DP →</span>
+            <div id="btn-submit-spinner" class="spinner hidden" aria-hidden="true"></div>
+          </button>
+          <p style="text-align:center; font-size:0.78rem; color:var(--text-3); margin-top:12px;">
+            Dengan submit, Anda menyetujui untuk melakukan pembayaran DP setelah form diterima.
+          </p>
+        </form>
+      </div>
     </div>
-  </div>
+  </main>
+
+  <footer
+    style="border-top: 1px solid var(--border); padding: 24px 20px 88px; text-align: center; font-size: 0.78rem; color: var(--text-3);">
+    © 2026 Jadiphoto.Moment • Studio Fotografi &amp; Dokumentasi
+  </footer>
 
   <div id="toast-container" role="status" aria-live="polite"></div>
 
@@ -745,20 +1479,20 @@
       </div>
       <div class="sticky-chip-dp" id="sticky-dp" style="display:none;"></div>
     </div>
-  </div>  <!-- Calendar Modal -->
+  </div> <!-- Calendar Modal -->
   <div class="calendar-modal-overlay" id="calendar-modal-overlay">
     <div class="calendar-modal">
       <div class="calendar-modal-header">
         <div class="calendar-modal-title">Pilih Tanggal &amp; Sesi</div>
         <button class="btn-close-modal" onclick="closeCalendarModal()">&times;</button>
       </div>
-      
+
       <div class="calendar-nav">
         <button type="button" onclick="prevMonth()">&larr; Prev</button>
         <div class="calendar-month-year" id="calendar-month-year">Bulan Tahun</div>
         <button type="button" onclick="nextMonth()">Next &rarr;</button>
       </div>
-      
+
       <div class="calendar-grid">
         <div class="calendar-day-header">Sen</div>
         <div class="calendar-day-header">Sel</div>
@@ -771,7 +1505,7 @@
       <div class="calendar-grid" id="calendar-grid-days">
         <!-- Days generated by JS -->
       </div>
-      
+
       <!-- Slot Time Grid (appears after date selection in modal) -->
       <div class="slot-section" id="slot-section" style="display:none; margin-top: var(--sp-4);">
         <div class="date-picker-label">🕐 Pilih Sesi Waktu</div>
@@ -781,31 +1515,44 @@
             <span>Mengecek ketersediaan sesi...</span>
           </div>
         </div>
-        <div class="alert alert-info" id="slot-hint" style="font-size:0.78rem; margin-top:var(--sp-3); display:none;"></div>
+        <div class="alert alert-info" id="slot-hint" style="font-size:0.78rem; margin-top:var(--sp-3); display:none;">
+        </div>
       </div>
     </div>
   </div>
 
   <!-- Modal T&C Pop-up Klien (Komponen Reusable) -->
-  <div id="modal-terms-full" class="hidden" role="dialog" aria-modal="true" aria-labelledby="modal-terms-title" style="position:fixed; inset:0; background:rgba(0,0,0,0.75); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); z-index:99999; display:flex; align-items:center; justify-content:center; padding:16px;">
-    <div id="modal-terms-card" style="background:var(--bg-surface); border:1px solid var(--border-color); border-radius:16px; max-width:640px; width:100%; max-height:85vh; display:flex; flex-direction:column; box-shadow:0 25px 50px -12px rgba(0,0,0,0.5); overflow:hidden;">
+  <div id="modal-terms-full" class="hidden" role="dialog" aria-modal="true" aria-labelledby="modal-terms-title"
+    style="position:fixed; inset:0; background:rgba(0,0,0,0.75); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); z-index:99999; display:flex; align-items:center; justify-content:center; padding:16px;">
+    <div id="modal-terms-card"
+      style="background:var(--bg-surface); border:1px solid var(--border-color); border-radius:16px; max-width:640px; width:100%; max-height:85vh; display:flex; flex-direction:column; box-shadow:0 25px 50px -12px rgba(0,0,0,0.5); overflow:hidden;">
       <!-- Header Modal -->
-      <div style="display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--border-subtle); padding:16px 20px; background:var(--bg-elevated); flex-shrink:0;">
+      <div
+        style="display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--border-subtle); padding:16px 20px; background:var(--bg-elevated); flex-shrink:0;">
         <div style="display:flex; align-items:center; gap:8px;">
           <span style="font-size:1.2rem;">📋</span>
-          <h3 style="margin:0; font-size:1.05rem; font-weight:700; color:var(--text-1);" id="modal-terms-title">Syarat &amp; Ketentuan Layanan Studio</h3>
+          <h3 style="margin:0; font-size:1.05rem; font-weight:700; color:var(--text-1);" id="modal-terms-title">Syarat
+            &amp; Ketentuan Layanan Studio</h3>
         </div>
-        <button type="button" id="btn-close-terms-modal" aria-label="Tutup" style="background:none; border:none; color:var(--text-2); font-size:1.3rem; cursor:pointer; width:36px; height:36px; display:flex; align-items:center; justify-content:center; border-radius:8px;">✕</button>
+        <button type="button" id="btn-close-terms-modal" aria-label="Tutup"
+          style="background:none; border:none; color:var(--text-2); font-size:1.3rem; cursor:pointer; width:36px; height:36px; display:flex; align-items:center; justify-content:center; border-radius:8px;">✕</button>
       </div>
       <!-- Body Modal -->
-      <div id="modal-terms-content" style="overflow-y:auto; flex:1; font-size:0.86rem; color:var(--text-2); line-height:1.65; padding:20px;">
-        <p style="margin:0 0 12px 0; font-size:0.8rem; color:var(--text-3);">Harap baca dan pahami seluruh butir syarat &amp; ketentuan pemesanan di bawah ini:</p>
-        <ol id="modal-terms-list" style="margin:0; padding-left:20px; display:flex; flex-direction:column; gap:12px;"></ol>
+      <div id="modal-terms-content"
+        style="overflow-y:auto; flex:1; font-size:0.86rem; color:var(--text-2); line-height:1.65; padding:20px;">
+        <p style="margin:0 0 12px 0; font-size:0.8rem; color:var(--text-3);">Harap baca dan pahami seluruh butir syarat
+          &amp; ketentuan pemesanan di bawah ini:</p>
+        <ol id="modal-terms-list" style="margin:0; padding-left:20px; display:flex; flex-direction:column; gap:12px;">
+        </ol>
       </div>
       <!-- Footer Modal -->
-      <div style="border-top:1px solid var(--border-subtle); padding:14px 20px; background:var(--bg-elevated); display:flex; justify-content:flex-end; gap:10px; flex-shrink:0;">
-        <button type="button" class="btn" id="btn-cancel-terms-modal" style="background:transparent; border:1px solid var(--border-color); color:var(--text-2); padding:9px 18px; font-size:0.85rem; border-radius:8px; cursor:pointer; font-weight:600;">Tutup</button>
-        <button type="button" class="btn btn-primary" id="btn-agree-terms-modal" style="padding:9px 20px; font-size:0.85rem; border-radius:8px; cursor:pointer; font-weight:700;">Saya Setuju</button>
+      <div
+        style="border-top:1px solid var(--border-subtle); padding:14px 20px; background:var(--bg-elevated); display:flex; justify-content:flex-end; gap:10px; flex-shrink:0;">
+        <button type="button" class="btn" id="btn-cancel-terms-modal"
+          style="background:transparent; border:1px solid var(--border-color); color:var(--text-2); padding:9px 18px; font-size:0.85rem; border-radius:8px; cursor:pointer; font-weight:600;">Tutup</button>
+        <button type="button" class="btn btn-primary" id="btn-agree-terms-modal"
+          style="padding:9px 20px; font-size:0.85rem; border-radius:8px; cursor:pointer; font-weight:700;">Saya
+          Setuju</button>
       </div>
     </div>
   </div>
@@ -848,7 +1595,7 @@
       return '';
     }
     const DAY_NAMES = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
-    const MONTH_NAMES = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Ags','Sep','Okt','Nov','Des'];
+    const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Ags', 'Sep', 'Okt', 'Nov', 'Des'];
 
     /* ── Toast ── */
     function toast(msg, type = 'info') {
@@ -910,7 +1657,10 @@
              style="--cat-color: ${cat.color};"
              onclick="selectCategory('${cat.slug}')" tabindex="0"
              role="button" aria-label="Pilih kategori ${cat.name}">
-          <div class="cat-icon">${getCatIcon(cat.slug)}</div>
+          <div class="cat-card-top">
+            <div class="cat-icon">${getCatIcon(cat.slug)}</div>
+            <div class="radio-circle" aria-hidden="true"><div class="radio-dot"></div></div>
+          </div>
           <div class="cat-name">${cat.name}</div>
           <div class="cat-desc">${getCatDesc(cat.slug)}</div>
           <span class="cat-dp-badge">${dpText}</span>
@@ -993,36 +1743,36 @@
     function renderCalendarMonth(year, month) {
       document.getElementById('calendar-month-year').textContent = `${MONTH_NAMES[month]} ${year}`;
       const grid = document.getElementById('calendar-grid-days');
-      
+
       const firstDay = new Date(year, month, 1).getDay();
       const daysInMonth = new Date(year, month + 1, 0).getDate();
-      
+
       // Adjust firstDay (0 is Sunday, we want 1=Sen, ..., 7=Min)
       let startDayOffset = firstDay === 0 ? 6 : firstDay - 1;
-      
+
       const today = new Date();
-      today.setHours(0,0,0,0);
-      
+      today.setHours(0, 0, 0, 0);
+
       let html = '';
-      
+
       for (let i = 0; i < startDayOffset; i++) {
         html += `<div class="calendar-date empty"></div>`;
       }
-      
+
       for (let day = 1; day <= daysInMonth; day++) {
         // Build YYYY-MM-DD
         const monthStr = String(month + 1).padStart(2, '0');
         const dayStr = String(day).padStart(2, '0');
         const dateStr = `${year}-${monthStr}-${dayStr}`;
         const d = new Date(year, month, day);
-        
+
         const isPast = d < today;
         const isActive = dateStr === selectedDate;
-        
+
         let cls = 'calendar-date';
         if (isPast) cls += ' disabled';
         if (isActive) cls += ' active';
-        
+
         html += `
           <div class="${cls}" 
                ${!isPast ? `onclick="selectDate('${dateStr}')"` : ''}
@@ -1232,9 +1982,9 @@
       });
       document.querySelectorAll('[id^="pkg-check-"]').forEach(c => { c.textContent = ''; });
 
-      const card  = document.getElementById(`pkg-card-${pkgId}`);
+      const card = document.getElementById(`pkg-card-${pkgId}`);
       const check = document.getElementById(`pkg-check-${pkgId}`);
-      if (card)  { card.classList.add('selected'); card.setAttribute('aria-pressed', 'true'); }
+      if (card) { card.classList.add('selected'); card.setAttribute('aria-pressed', 'true'); }
       if (check) check.textContent = '✓';
 
       updateDpDisplay();
@@ -1279,8 +2029,8 @@
       if (!selectedCat) { bar.classList.remove('visible'); return; }
 
       bar.classList.add('visible');
-      document.getElementById('sticky-cat').textContent  = `${CATEGORY_ICONS[selectedCat.slug] || '📷'} ${selectedCat.name}`;
-      document.getElementById('sticky-pkg').textContent  = selectedPkg ? selectedPkg.name : '—';
+      document.getElementById('sticky-cat').textContent = `${CATEGORY_ICONS[selectedCat.slug] || '📷'} ${selectedCat.name}`;
+      document.getElementById('sticky-pkg').textContent = selectedPkg ? selectedPkg.name : '—';
 
       if (selectedDate) {
         const d = new Date(selectedDate + 'T00:00:00');
@@ -1354,16 +2104,16 @@
       if (sumberInformasiDetail) formData.source_detail = sumberInformasiDetail;
 
       const payload = {
-        clientName:             document.getElementById('client-name').value.trim(),
-        clientPhone:            document.getElementById('client-phone').value.trim(),
-        eventDate:              selectedDate,
-        eventTime:              eventTime || null,
-        location:               document.getElementById('event-location').value.trim(),
-        packageId:              selectedPkg ? selectedPkg.id : null,
-        packagePrice:           selectedPkg ? selectedPkg.price : null,
-        packageName:            selectedPkg ? selectedPkg.name : null,
-        sumberInformasi:        sumberInformasi,
-        sumberInformasiDetail:  sumberInformasiDetail,
+        clientName: document.getElementById('client-name').value.trim(),
+        clientPhone: document.getElementById('client-phone').value.trim(),
+        eventDate: selectedDate,
+        eventTime: eventTime || null,
+        location: document.getElementById('event-location').value.trim(),
+        packageId: selectedPkg ? selectedPkg.id : null,
+        packagePrice: selectedPkg ? selectedPkg.price : null,
+        packageName: selectedPkg ? selectedPkg.name : null,
+        sumberInformasi: sumberInformasi,
+        sumberInformasiDetail: sumberInformasiDetail,
         formData
       };
 
@@ -1397,9 +2147,9 @@
 
       try {
         const res = await fetch(`/api/bookings/${selectedCat.slug}`, {
-          method:  'POST',
+          method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body:    JSON.stringify(payload)
+          body: JSON.stringify(payload)
         });
         const data = await res.json();
 
@@ -1646,4 +2396,5 @@
     }
   </script>
 </body>
+
 </html>

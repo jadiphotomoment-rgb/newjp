@@ -1,5 +1,6 @@
 'use strict';
 
+const path = require('path');
 const jwt = require('jsonwebtoken');
 const { getUserState } = require('../utils/tokenVersionCache');
 const { getTrustedClientIp } = require('../utils/loginRateLimit');
@@ -41,32 +42,17 @@ function parseCookies(cookieHeader) {
   return cookies;
 }
 
-const NOT_FOUND_HTML = `<!DOCTYPE html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="noindex, nofollow">
-  <title>404 — Halaman Tidak Ditemukan</title>
-  <style>
-    body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0f1117;color:#e5e7eb;font-family:system-ui,-apple-system,sans-serif;text-align:center;padding:24px}
-    h1{font-size:3rem;margin:0 0 8px;font-weight:700;color:#f3f4f6}
-    p{margin:0;color:#9ca3af;font-size:.95rem}
-  </style>
-</head>
-<body>
-  <main>
-    <h1>404</h1>
-    <p>Halaman yang Anda cari tidak tersedia.</p>
-  </main>
-</body>
-</html>`;
-
 function sendSimple404(req, res) {
-  if (req.path.startsWith('/api/')) {
-    return res.status(404).json({ error: 'Endpoint tidak ditemukan' });
+  res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  res.setHeader('Cache-Control', 'no-store');
+  if (req.path.startsWith('/api/') || (req.method !== 'GET' && req.method !== 'HEAD')) {
+    return res.status(404).json({ error: 'not_found' });
   }
-  return res.status(404).type('html').send(NOT_FOUND_HTML);
+  return res.status(404).type('html').sendFile(path.join(__dirname, '..', 'public', '404.html'), (err) => {
+    if (err && !res.headersSent) {
+      res.status(404).type('text/plain').send('Not Found');
+    }
+  });
 }
 
 /**
@@ -140,7 +126,7 @@ async function adminAccessGuard(req, res, next) {
   }
 
   if (!isIpAllowed(req) || !isCloudflareAccessValid(req)) {
-    return res.status(403).type('html').send('<h1>403 — Akses Ditolak</h1>');
+    return res.status(403).sendFile(require('path').join(__dirname, '..', 'public', '403.html'));
   }
 
   // API admin tetap melalui router masing-masing yang memakai middleware auth

@@ -176,9 +176,21 @@ app.get('/l/:code', async (req, res) => {
   }
 });
 
-// ── 404 Handler ──────────────────────────────────────────────
+// ── 404 Fallback Handler (GET/HEAD -> public/404.html dengan status 404) ──
 app.use((req, res) => {
-  return sendSimple404(req, res);
+  res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  res.setHeader('Cache-Control', 'no-store');
+
+  if (req.path.startsWith('/api/') || (req.method !== 'GET' && req.method !== 'HEAD')) {
+    return res.status(404).json({ error: 'not_found' });
+  }
+
+  const fallbackPath = path.join(__dirname, 'public', '404.html');
+  return res.status(404).type('html').sendFile(fallbackPath, (err) => {
+    if (err && !res.headersSent) {
+      res.status(404).type('text/plain').send('Not Found');
+    }
+  });
 });
 
 // ── Global Error Handler ─────────────────────────────────────

@@ -1,0 +1,275 @@
+<!DOCTYPE html><html class="dark" lang="id"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Jadiphoto.Moment — Online Booking</title>
+<!-- Tailwind CSS CDN with forms and container queries -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;450;500;600;700&amp;display=swap" rel="stylesheet">
+<!-- Tailwind Configuration -->
+<script data-purpose="tailwind-config">
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            obsidian: {
+              950: '#0b0f17',
+              900: '#0d1117',
+              850: '#111622',
+              800: '#151c28',
+              750: '#1a2332',
+              700: '#222d3f',
+            }
+          }
+        }
+      }
+    };
+  </script>
+<!-- BEGIN: Custom Styles -->
+<style data-purpose="base-styling">
+    body {
+      background-color: #0b0f17;
+      color: #e2e8f0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+  </style>
+<style data-purpose="card-interactions">
+    /* Subtle interactive card transition without excessive shadows */
+    .category-card {
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .category-card:hover {
+      border-color: rgba(255, 255, 255, 0.18);
+      background-color: #161e2b;
+    }
+    .category-card.is-selected {
+      border-color: rgba(226, 232, 240, 0.45);
+      background-color: #17202e;
+    }
+    .category-card.is-selected .radio-circle {
+      border-color: #e2e8f0;
+      background-color: #e2e8f0;
+    }
+    .category-card.is-selected .radio-dot {
+      opacity: 1;
+      transform: scale(1);
+    }
+  </style>
+<!-- END: Custom Styles -->
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-slate-700 selection:text-white">
+<!-- BEGIN: SiteHeader -->
+<header class="w-full border-b border-white/[0.06] bg-obsidian-950/80 backdrop-blur-md sticky top-0 z-50">
+<div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+<!-- Brand Logo Minimalis -->
+<a aria-label="Jadiphoto.Moment Homepage" class="flex items-center gap-2.5 group focus:outline-none" href="#">
+<div class="w-8 h-8 rounded-lg bg-[#E82A75]/10 border border-[#E82A75]/30 flex items-center justify-center text-[#E82A75] group-hover:border-[#E82A75]/60 transition-colors">
+<svg class="w-4 h-4 text-[#E82A75]" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+<path d="M6.827 6.175A2.31 2.31 0 0 1 5.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 0 0 2.25 2.25h15A2.25 2.25 0 0 0 21.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 0 0-1.134-.175 2.31 2.31 0 0 1-1.64-1.055l-.822-1.316a2.192 2.192 0 0 0-1.736-1.039 48.774 48.774 0 0 0-5.232 0 2.192 2.192 0 0 0-1.736 1.039l-.821 1.316Z" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M16.5 12.75a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0ZM18.75 10.5h.008v.008h-.008V10.5Z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<div class="flex items-baseline tracking-tight">
+<span class="text-sm font-semibold text-slate-200">Jadiphoto</span>
+<span class="text-sm font-light text-[#E82A75]">.Moment</span>
+</div>
+</a>
+<!-- Right Action Controls -->
+<div class="flex items-center gap-3">
+<!-- Minimal Theme Toggle Button -->
+<button aria-label="Toggle visual theme" class="w-9 h-9 rounded-lg border border-white/[0.08] bg-obsidian-850 hover:bg-obsidian-800 text-slate-400 hover:text-slate-200 flex items-center justify-center transition-colors" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+<path d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+</div>
+</header>
+<!-- END: SiteHeader -->
+<!-- BEGIN: MainContent -->
+<main class="flex-grow flex items-center justify-center py-14 sm:py-20 px-6">
+<div class="w-full max-w-3xl mx-auto">
+<!-- BEGIN: HeroHeadlineSection -->
+<section class="text-center mb-12 sm:mb-14" data-purpose="booking-header">
+<!-- Clean Upper Badge -->
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 bg-white/[0.02] mb-5">
+<span class="w-1.5 h-1.5 rounded-full bg-[#E82A75] shadow-[0_0_8px_#E82A75]"></span>
+<span class="font-mono text-[11px] font-medium tracking-widest text-slate-300 uppercase">Online Booking</span>
+</div>
+<!-- Solid Minimalist Title -->
+<h1 class="text-3xl sm:text-4xl font-semibold text-slate-100 tracking-tight mb-3">
+          Booking Sesi Foto Anda
+        </h1>
+<!-- Editorial Subtitle -->
+<p class="text-sm sm:text-base text-slate-400 max-w-xl mx-auto leading-relaxed font-normal">
+          Pilih kategori layanan, lengkapi formulir kebutuhan, dan kami akan segera mengonfirmasi jadwal Anda setelah pembayaran DP diverifikasi.
+        </p>
+</section>
+<!-- END: HeroHeadlineSection -->
+<!-- BEGIN: ProgressStepper -->
+<div class="mb-10 max-w-lg mx-auto" data-purpose="step-indicator">
+<div class="flex items-center justify-between text-xs font-mono">
+<!-- Step 1: Active -->
+<div class="flex items-center gap-2">
+<span class="flex items-center justify-center w-5 h-5 rounded border border-[#E82A75] bg-[#E82A75] text-white font-semibold text-[11px] shadow-sm shadow-[#E82A75]/30">
+              1
+            </span>
+<span class="text-slate-200 font-sans font-medium text-xs tracking-normal">Kategori</span>
+</div>
+<!-- Divider 1 -->
+<div class="flex-1 mx-3 sm:mx-4 h-px bg-white/10"></div>
+<!-- Step 2: Inactive -->
+<div class="flex items-center gap-2 text-slate-500">
+<span class="flex items-center justify-center w-5 h-5 rounded border border-white/10 bg-obsidian-800 text-slate-400 text-[11px]">
+              2
+            </span>
+<span class="font-sans font-normal text-xs tracking-normal">Formulir</span>
+</div>
+<!-- Divider 2 -->
+<div class="flex-1 mx-3 sm:mx-4 h-px bg-white/10"></div>
+<!-- Step 3: Inactive -->
+<div class="flex items-center gap-2 text-slate-500">
+<span class="flex items-center justify-center w-5 h-5 rounded border border-white/10 bg-obsidian-800 text-slate-400 text-[11px]">
+              3
+            </span>
+<span class="font-sans font-normal text-xs tracking-normal">Upload DP</span>
+</div>
+</div>
+</div>
+<!-- END: ProgressStepper -->
+<!-- BEGIN: ServiceSelectionGrid -->
+<section aria-label="Pilihan Kategori Layanan">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8" data-purpose="category-card-container">
+<!-- Option 1: Graduation (Preselected) -->
+<div aria-checked="true" class="category-card is-selected relative rounded-xl border border-white/[0.08] bg-obsidian-800 p-6 flex flex-col justify-between cursor-pointer focus:outline-none focus:ring-1 focus:ring-slate-400 select-none group" id="card-graduation" onclick="selectCategory('graduation')" onkeydown="if(event.key==='Enter'||event.key===' ') selectCategory('graduation')" role="radio" tabindex="0">
+<div>
+<!-- Top Row: Icon and Custom Radio Indicator -->
+<div class="flex items-start justify-between mb-5">
+<!-- Clean Monoline Graduation Icon -->
+<div class="card-icon-box w-10 h-10 rounded-lg bg-[#E82A75]/15 border border-[#E82A75]/30 flex items-center justify-center text-[#E82A75] transition-colors">
+<svg class="w-5 h-5 text-[#E82A75]" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+<path d="M4.26 10.147a60.438 60.438 0 0 0-.491 6.347A48.62 48.62 0 0 1 12 20.904a48.62 48.62 0 0 1 8.232-4.41 60.46 60.46 0 0 0-.491-6.347m-15.482 0a50.636 50.636 0 0 0-2.658-.813A59.906 59.906 0 0 1 12 3.493a59.903 59.903 0 0 1 10.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.717 50.717 0 0 1 12 13.489a50.702 50.702 0 0 1 7.74-3.342M6.75 15a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm0 0v-3.675A55.378 55.378 0 0 1 12 8.443m-5.25 6.557c0 1.15.53 2.22 1.43 2.92" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<!-- Minimal Radio Dot -->
+<div class="radio-circle w-5 h-5 rounded-full border border-slate-600 flex items-center justify-center transition-colors">
+<div class="radio-dot w-2 h-2 rounded-full bg-obsidian-950 transition-transform"></div>
+</div>
+</div>
+<!-- Typography Details -->
+<h3 class="text-base font-semibold text-slate-200 mb-1.5 tracking-tight">Graduation</h3>
+<p class="text-xs text-slate-400 leading-relaxed font-normal mb-5">
+                Wisuda S1, S2, S3, SMA, SMK, dan jenjang akademis lainnya.
+              </p>
+</div>
+<!-- Bottom Badge DP -->
+<div class="pt-4 border-t border-white/[0.06] flex items-center justify-between">
+<span class="text-[11px] font-mono uppercase tracking-wider text-slate-500">Commitment Fee</span>
+<span class="dp-badge inline-flex items-center px-2.5 py-0.5 rounded text-[11px] font-mono font-medium border border-[#E82A75]/30 bg-[#E82A75]/10 text-[#ff8cb3] transition-colors">
+                DP 50%
+              </span>
+</div>
+</div>
+<!-- Option 2: Wedding -->
+<div aria-checked="false" class="category-card relative rounded-xl border border-white/[0.08] bg-obsidian-800 p-6 flex flex-col justify-between cursor-pointer focus:outline-none focus:ring-1 focus:ring-slate-400 select-none group" id="card-wedding" onclick="selectCategory('wedding')" onkeydown="if(event.key==='Enter'||event.key===' ') selectCategory('wedding')" role="radio" tabindex="0">
+<div>
+<!-- Top Row: Icon and Custom Radio Indicator -->
+<div class="flex items-start justify-between mb-5">
+<!-- Clean Monoline Wedding / Ring Icon -->
+<div class="card-icon-box w-10 h-10 rounded-lg bg-obsidian-750 border border-white/10 flex items-center justify-center text-slate-300 transition-colors">
+<svg class="w-5 h-5 text-slate-300" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+<circle cx="12" cy="14" r="6"></circle>
+<path d="M10 5.5 12 3l2 2.5-2 2-2-2Z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<!-- Minimal Radio Dot -->
+<div class="radio-circle w-5 h-5 rounded-full border border-slate-600 flex items-center justify-center transition-colors">
+<div class="radio-dot w-2 h-2 rounded-full bg-obsidian-950 opacity-0 scale-50 transition-transform"></div>
+</div>
+</div>
+<!-- Typography Details -->
+<h3 class="text-base font-semibold text-slate-200 mb-1.5 tracking-tight">Wedding</h3>
+<p class="text-xs text-slate-400 leading-relaxed font-normal mb-5">
+                Akad nikah, resepsi intim, sesi prewedding, dan dokumentasi honeymoon.
+              </p>
+</div>
+<!-- Bottom Badge DP -->
+<div class="pt-4 border-t border-white/[0.06] flex items-center justify-between">
+<span class="text-[11px] font-mono uppercase tracking-wider text-slate-500">Commitment Fee</span>
+<span class="dp-badge inline-flex items-center px-2.5 py-0.5 rounded text-[11px] font-mono font-medium border border-white/10 bg-obsidian-750 text-slate-300 transition-colors">
+                DP 30%
+              </span>
+</div>
+</div>
+</div>
+<!-- Primary Call to Action Button -->
+<div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2 border-t border-white/[0.06]">
+<div class="text-xs text-slate-500 font-normal">
+            Langkah 1 dari 3: Pilih paket untuk melanjutkan
+          </div>
+<button class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-lg bg-[#E82A75] hover:bg-[#d01c64] text-white text-xs font-semibold tracking-normal transition-all active:scale-[0.98] shadow-lg shadow-[#E82A75]/25 focus:outline-none focus:ring-2 focus:ring-[#E82A75] focus:ring-offset-2 focus:ring-offset-obsidian-950" id="btn-continue" type="button">
+<span>Lanjutkan ke Pengisian Form</span>
+<svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+<path d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+</section>
+<!-- END: ServiceSelectionGrid -->
+</div>
+</main>
+<!-- END: MainContent -->
+<!-- BEGIN: SiteFooter -->
+<footer class="w-full border-t border-white/[0.06] py-6 bg-obsidian-950/40">
+<div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 font-normal">
+<div class="flex items-center gap-2">
+<span>© 2026 Jadiphoto.Moment</span>
+<span>•</span>
+<span>Studio Fotografi &amp; Dokumentasi</span>
+</div>
+<div class="flex items-center gap-4 text-slate-500">
+<a class="hover:text-slate-300 transition-colors" href="#">Bantuan</a>
+<a class="hover:text-slate-300 transition-colors" href="#">Syarat &amp; Ketentuan</a>
+<a class="hover:text-slate-300 transition-colors" href="#">Kontak Studio</a>
+</div>
+</div>
+</footer>
+<!-- END: SiteFooter -->
+<!-- BEGIN: InteractionHandlers -->
+<script data-purpose="category-selection-script">
+    let selectedCategory = 'graduation';
+
+    function selectCategory(category) {
+      selectedCategory = category;
+      
+      const gradCard = document.getElementById('card-graduation');
+      const wedCard = document.getElementById('card-wedding');
+
+      if (category === 'graduation') {
+        gradCard.classList.add('is-selected');
+        gradCard.setAttribute('aria-checked', 'true');
+        
+        wedCard.classList.remove('is-selected');
+        wedCard.setAttribute('aria-checked', 'false');
+      } else {
+        wedCard.classList.add('is-selected');
+        wedCard.setAttribute('aria-checked', 'true');
+        
+        gradCard.classList.remove('is-selected');
+        gradCard.setAttribute('aria-checked', 'false');
+      }
+    }
+  </script>
+<!-- END: InteractionHandlers -->
+
+
+</body></html>
