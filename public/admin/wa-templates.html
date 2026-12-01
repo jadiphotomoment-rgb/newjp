@@ -298,9 +298,9 @@
   </div>
 
   <script>
-    const TOKEN = localStorage.getItem('sf_token');
-    if (!TOKEN) location.href = '/admin/login.html';
-    const H = { 'Authorization': `Bearer ${TOKEN}`, 'Content-Type': 'application/json' };
+    const TOKEN = ""; // Auth via HttpOnly cookie sf_access
+    
+    const H = { 'Content-Type': 'application/json' };
 
     // ── Auth info ──────────────────────────────────────────────
     try {
@@ -308,7 +308,6 @@
       document.getElementById('nav-username').textContent = p.name || p.username || 'Admin';
     } catch (_) {}
     document.getElementById('btn-logout').onclick = () => {
-      localStorage.removeItem('sf_token');
       location.href = '/admin/login.html';
     };
 

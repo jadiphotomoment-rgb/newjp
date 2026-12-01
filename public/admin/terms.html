@@ -181,7 +181,7 @@
   <!-- Auth Guard Check (Terbuka untuk semua role: staf, admin, owner) -->
   <script>
     (function() {
-      const token = localStorage.getItem('sf_token');
+      const token = ""; // Auth via HttpOnly cookie sf_access
       if (!token) {
         window.location.replace('/admin/login.html');
       }
@@ -460,7 +460,7 @@
   <script>
     'use strict';
 
-    const token = localStorage.getItem('sf_token');
+    const token = ""; // Auth via HttpOnly cookie sf_access
     const H = {
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + token

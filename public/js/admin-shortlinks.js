@@ -1,37 +1,31 @@
 'use strict';
 
-// ── Auth guard ──────────────────────────────────────────────────
-const token = localStorage.getItem('sf_token');
-const admin = JSON.parse(localStorage.getItem('sf_admin') || 'null');
-if (!token || !admin) {
-  window.location.replace('/admin/login.html');
-}
-if (document.getElementById('nav-username')) {
-  document.getElementById('nav-username').textContent = admin.name || admin.username;
+// ── Auth guard (cookie HttpOnly sf_access) ──────────────────────
+const admin = JSON.parse(localStorage.getItem('sf_admin') || '{}');
+if (document.getElementById('nav-username') && admin) {
+  document.getElementById('nav-username').textContent = admin.name || admin.username || 'Admin';
 }
 if (document.getElementById('btn-logout')) {
-  document.getElementById('btn-logout').addEventListener('click', () => {
-    localStorage.removeItem('sf_token');
+  document.getElementById('btn-logout').addEventListener('click', async () => {
+    try { await fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin' }); } catch (_) {}
     localStorage.removeItem('sf_admin');
-    window.location.replace('/admin/login.html');
+    window.location.replace('/admin/login');
   });
 }
 
 // ── Authenticated fetch helper ──────────────────────────────────
 async function apiFetch(path, options = {}) {
-  const activeToken = localStorage.getItem('sf_token') || token;
   const res = await fetch(path, {
+    credentials: 'same-origin',
     ...options,
     headers: {
-      'Authorization': `Bearer ${activeToken}`,
       'Content-Type': 'application/json',
       ...(options.headers || {}),
     },
   });
   if (res.status === 401) {
-    localStorage.removeItem('sf_token');
     localStorage.removeItem('sf_admin');
-    window.location.replace('/admin/login.html');
+    window.location.replace('/admin/login');
     throw new Error('Unauthorized');
   }
   return res;

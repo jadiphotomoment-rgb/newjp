@@ -147,7 +147,7 @@
 
   <script>
     'use strict';
-    const token = localStorage.getItem('sf_token');
+    const token = ""; // Auth via HttpOnly cookie sf_access
     let currentFilter = 'pending';
 
     document.addEventListener('DOMContentLoaded', () => {
@@ -176,8 +176,7 @@
             method: 'POST',
             headers: {
               'Content-Type': 'application/json',
-              'Authorization': `Bearer ${token}`
-            },
+              },
             body: JSON.stringify({ catatan: reason })
           });
           if (res.ok) {
@@ -201,7 +200,7 @@
       try {
         const query = currentFilter ? `?status=${currentFilter}` : '';
         const res = await fetch(`/api/approvals${query}`, {
-          headers: { 'Authorization': `Bearer ${token}` }
+          headers: { }
         });
         if (!res.ok) {
           container.innerHTML = '<div class="p-8 text-center text-error">Gagal memuat data persetujuan.</div>';
@@ -319,8 +318,7 @@
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
-            'Authorization': `Bearer ${token}`
-          }
+            }
         });
         if (res.ok) {
           alert('Permintaan berhasil disetujui!');
@@ -348,8 +346,7 @@
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
-            'Authorization': `Bearer ${token}`
-          }
+            }
         });
         if (res.ok) {
           alert('Permintaan berhasil dibatalkan.');

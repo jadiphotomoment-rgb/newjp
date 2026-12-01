@@ -1023,9 +1023,9 @@
   <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/index.global.min.js" defer></script>
   <script src="/js/admin-pelunasan.js?v=20261117b"></script>
   <script>
-    const TOKEN = localStorage.getItem('sf_token');
-    if (!TOKEN) location.href = '/admin/login.html';
-    const H = { 'Authorization': `Bearer ${TOKEN}`, 'Content-Type': 'application/json' };
+    const TOKEN = ""; // Auth via HttpOnly cookie sf_access
+    
+    const H = { 'Content-Type': 'application/json' };
 
     function toast(msg, type = 'info') {
       const el = document.createElement('div');
@@ -1524,7 +1524,7 @@
             <span class="badge badge-${p.status === 'approved' ? 'completed' : p.status === 'rejected' ? 'cancelled' : 'pending_dp'}">${p.status}</span>
           </div>
           ${p.proof_url ? (() => {
-            const secureUrl = '/api/upload/private/payments/' + p.id + '?token=' + (window.TOKEN || localStorage.getItem('sf_token'));
+            const secureUrl = '/api/upload/private/payments/' + p.id;
             const isPdf = ((p.proof_filename || p.proof_url || '').toLowerCase()).includes('.pdf');
             return `
             <div class="rounded-lg overflow-hidden border border-outline-variant/30 bg-black/5 flex flex-col">

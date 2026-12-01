@@ -3,16 +3,11 @@
    ============================================================ */
 'use strict';
 
-// ── Redirect if already logged in ──────────────────────────────
-const savedToken = localStorage.getItem('sf_token');
-if (savedToken) {
-  fetch('/api/auth/verify', {
-    method: 'POST',
-    headers: { 'Authorization': `Bearer ${savedToken}` }
-  }).then(r => {
-    if (r.ok) window.location.replace('/admin/dashboard.html');
-  }).catch(() => {});
-}
+// ── Redirect if already logged in (via HttpOnly cookie) ─────────
+localStorage.removeItem('sf_token');
+fetch('/api/auth/me', { credentials: 'same-origin' })
+  .then(r => { if (r.ok) window.location.replace('/admin'); })
+  .catch(() => {});
 
 // ── Show "session expired" banner if redirected with ?expired=1 ─
 (function checkExpiredParam() {
@@ -106,7 +101,7 @@ form.addEventListener('submit', async (e) => {
       return;
     }
 
-    localStorage.setItem('sf_token', data.token);
+    localStorage.removeItem('sf_token');
     localStorage.setItem('sf_admin', JSON.stringify(data.admin || data.user));
     // Track session lifetime (fixed 24h from login)
     localStorage.setItem('sf_login_time', Date.now().toString());
@@ -202,10 +197,8 @@ function promptMandatoryPasswordChange(token, currentPassword) {
           return;
         }
 
-        // Perbarui token sesi dengan token_version terbaru agar tidak 401 di dashboard
-        if (resData.accessToken || resData.token) {
-          localStorage.setItem('sf_token', resData.accessToken || resData.token);
-        }
+        // Cookie HttpOnly sf_access sudah diperbarui oleh server
+        localStorage.removeItem('sf_token');
         if (resData.user || resData.admin) {
           localStorage.setItem('sf_admin', JSON.stringify(resData.user || resData.admin));
         }

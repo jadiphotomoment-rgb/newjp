@@ -131,7 +131,7 @@
 
   <script>
     'use strict';
-    const token = localStorage.getItem('sf_token');
+    const token = ""; // Auth via HttpOnly cookie sf_access
 
     document.addEventListener('DOMContentLoaded', () => {
       loadMonitoring();
@@ -152,7 +152,7 @@
         if (to) params.set('to', to);
 
         const res = await fetch(`/api/monitoring/staff?${params.toString()}`, {
-          headers: { 'Authorization': `Bearer ${token}` }
+          headers: { }
         });
 
         if (res.status === 403) {

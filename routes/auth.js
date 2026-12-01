@@ -284,6 +284,13 @@ router.post('/refresh', async (req, res) => {
       path: '/',
       maxAge: SESSION_EXPIRES_IN_SEC * 1000
     });
+    res.cookie('sf_access', accessToken, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax',
+      path: '/',
+      maxAge: SESSION_EXPIRES_IN_SEC * 1000
+    });
 
     res.json({
       accessToken,
@@ -398,6 +405,13 @@ router.post('/change-password', auth, async (req, res) => {
       sameSite: 'strict',
       path: '/api/auth',
       maxAge: REFRESH_TOKEN_DAYS * 24 * 60 * 60 * 1000
+    });
+    res.cookie('sf_access', accessToken, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax',
+      path: '/',
+      maxAge: SESSION_EXPIRES_IN_SEC * 1000
     });
 
     res.json({

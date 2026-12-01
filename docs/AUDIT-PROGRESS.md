@@ -1,6 +1,6 @@
 # Progres Audit Jadiphoto.Moment
 
-**Terakhir diperbarui:** 1 Desember 2026, 12:33 WIB  
+**Terakhir diperbarui:** 1 Desember 2026, 12:48 WIB  
 **Sumber temuan:** `AUDIT-KEAMANAN.md`
 
 ---
@@ -17,12 +17,12 @@
 | **F-06** | **SELESAI** | `database.js` | **Lolos:** `grep "admin123"` kosong; auto-seed password default dihapus. *(Pastikan user `admin` lama di DB sudah diganti passwordnya.)* | — |
 | **F-07** | **SELESAI** | `routes/wa-templates.js`, `routes/notify.js` | **Lolos:** `GET /api/wa-templates/:key` tanpa auth -> `401`; `POST /api/notify` ke-11 -> `429` + `Retry-After`. | — |
 | **F-08** | **SELESAI** | `routes/drive.js` | **Lolos:** `GET /api/drive/thumbnail/:fileId` tanpa `session` -> `401`; validasi sesi `active` & `fileId`. | — |
-| **F-09** | **BELUM** | `routes/auth.js`, `middleware/auth.js` *(cookie `HttpOnly` `sf_access` sudah ditambah)* | **Belum:** `public/js/admin-login.js:98` masih menyimpan `sf_token` di `localStorage`. | Apakah ingin migrasi penuh API fetch admin dari `localStorage` ke cookie `HttpOnly`. |
+| **F-09** | **SELESAI** | `routes/auth.js`, `public/js/admin-login.js`, `public/js/admin-nav.js`, `public/js/admin-dashboard.js`, `public/js/admin-sessions.js`, `public/js/admin-shortlinks.js`, `public/js/admin-pelunasan.js`, `public/admin/*.html` | **Lolos:** `grep -rnE "localStorage\.(get\|set)Item\(['\"]sf_token['\"]"` kosong; seluruh fetch admin memakai cookie `HttpOnly` `sf_access`; `npm run check:html` valid. | — |
 | **F-10** | **SELESAI** | `.vercelignore` + `git rm -f` (`public/test-upload.html`, `query_db.js`, `test_date.js`, `test_json.js`, `patch_sidebar.js`) | **Lolos:** `node -e "require('./server.js')"` (`SERVER_LOADED_OK`), `npm run check:html` valid. | — |
 | **F-11** | **SELESAI** | `middleware/adminSecurity.js` | **Lolos:** `Content-Security-Policy` & `Strict-Transport-Security` (production) terpasang. | — |
 | **F-12** | **SELESAI** | `server.js` | **Lolos:** `setInterval` dipindah ke `if (require.main === module)` + `/api/cron/expire-approvals` (`CRON_SECRET`); `require('./server.js')` OK. | — |
 | **F-13** | **SELESAI** | `routes/sessions.js` | **Lolos:** `GET /api/sessions` memakai `LEFT JOIN ... GROUP BY` untuk `photo_count` dan `console.warn` pada error WA `expire`. | — |
-| **F-14** | **BELUM** | Belum ada | **Belum:** `npm audit --omit=dev` gagal di sandbox (`SecItemCopyMatching failed -50`). | Jalankan `npm audit --omit=dev` di terminal lokal luar sandbox. |
+| **F-14** | **DALAM PROSES** | `package.json`, `package-lock.json` *(belum di-patch)* | **Terverifikasi:** `npm audit --omit=dev` melaporkan **17 vulnerabilities** (`2 critical` — `proxy-addr`, `cross-spawn`; `8 high` — `multer`, `body-parser`, `undici`, `brace-expansion`, `zod`; `7 moderate`). | Apakah setuju menjalankan `npm audit fix` (non-breaking)? |
 
 ---
 

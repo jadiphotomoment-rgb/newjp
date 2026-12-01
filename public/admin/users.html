@@ -227,7 +227,7 @@
 
   <script>
     'use strict';
-    const token = localStorage.getItem('sf_token');
+    const token = ""; // Auth via HttpOnly cookie sf_access
     let currentUsersList = [];
 
     function esc(str) {
@@ -266,8 +266,7 @@
             method: 'POST',
             headers: {
               'Content-Type': 'application/json',
-              'Authorization': `Bearer ${token}`
-            },
+              },
             body: JSON.stringify({ nama, email, password, role })
           });
           const data = await res.json();
@@ -304,8 +303,7 @@
             method: 'PUT',
             headers: {
               'Content-Type': 'application/json',
-              'Authorization': `Bearer ${token}`
-            },
+              },
             body: JSON.stringify({ nama, email, role, is_active })
           });
           const data = await res.json();
@@ -339,8 +337,7 @@
             method: 'POST',
             headers: {
               'Content-Type': 'application/json',
-              'Authorization': `Bearer ${token}`
-            },
+              },
             body: JSON.stringify({ new_password })
           });
           const data = await res.json();
@@ -365,7 +362,7 @@
       const tbody = document.getElementById('users-tbody');
       try {
         const res = await fetch('/api/users', {
-          headers: { 'Authorization': `Bearer ${token}` }
+          headers: { }
         });
         if (res.status === 403) {
           tbody.innerHTML = '<tr><td colspan="5" class="px-6 py-12 text-center text-error">Hanya Owner yang berhak mengakses halaman ini.</td></tr>';
@@ -474,8 +471,7 @@
           method: 'PUT',
           headers: {
             'Content-Type': 'application/json',
-            'Authorization': `Bearer ${token}`
-          },
+            },
           body: JSON.stringify({ is_active: newStatus })
         });
         const data = await res.json();
@@ -495,7 +491,7 @@
       try {
         const res = await fetch(`/api/users/${id}/revoke-sessions`, {
           method: 'POST',
-          headers: { 'Authorization': `Bearer ${token}` }
+          headers: { }
         });
         const data = await res.json();
         if (res.ok) {
@@ -515,8 +511,7 @@
         const res = await fetch(`/api/users/${id}?permanent=true`, {
           method: 'DELETE',
           headers: {
-            'Authorization': `Bearer ${token}`
-          }
+            }
         });
         const data = await res.json();
         if (res.ok) {

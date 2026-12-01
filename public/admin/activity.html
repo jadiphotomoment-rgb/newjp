@@ -198,7 +198,7 @@
 
   <script>
     'use strict';
-    const token = localStorage.getItem('sf_token');
+    const token = ""; // Auth via HttpOnly cookie sf_access
     let nextCursor = null;
     let auditItems = [];
 
@@ -233,7 +233,7 @@
 
       try {
         const res = await fetch(`/api/audit?${params.toString()}`, {
-          headers: { 'Authorization': `Bearer ${token}` }
+          headers: { }
         });
 
         if (!res.ok) {

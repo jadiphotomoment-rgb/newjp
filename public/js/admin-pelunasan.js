@@ -45,11 +45,9 @@
     }
   }
 
-  // ── Auth token & header ─────────────────────────────────────────
+  // ── Auth header (cookie HttpOnly sf_access dikirim otomatis) ────
   function getHeaders() {
-    const t = window.TOKEN || localStorage.getItem('sf_token') || '';
     return {
-      'Authorization': `Bearer ${t}`,
       'Content-Type': 'application/json'
     };
   }
@@ -581,7 +579,7 @@
 
               <!-- Bukti Transfer (jika ada) -->
               ${t.bukti_file_url ? (() => {
-                const secureUrl = '/api/upload/private/pelunasan/' + t.id + '?token=' + (window.TOKEN || localStorage.getItem('sf_token'));
+                const secureUrl = '/api/upload/private/pelunasan/' + t.id;
                 const isPdf = ((t.bukti_filename || t.bukti_file_url || '').toLowerCase()).includes('.pdf');
                 return `
                 <div class="mb-3 p-3 bg-surface-container rounded-xl border border-outline-variant/30">
@@ -728,9 +726,8 @@
       if (b.billing && b.billing.paid !== undefined) {
         fillModal(b.billing.paid, b.billing.total ?? Number(b.package_price || 0));
       } else {
-        // Fallback: fetch live billing dari server
-        const token = window.TOKEN || localStorage.getItem('sf_token');
-        fetch(`/api/bookings/admin/detail/${b.id}`, { headers: { 'Authorization': `Bearer ${token}` } })
+        // Fallback: fetch live billing dari server (cookie HttpOnly)
+        fetch(`/api/bookings/admin/detail/${b.id}`, { credentials: 'same-origin' })
           .then(r => r.json())
           .then(data => {
             const paid = data.billing?.paid ?? data.paid_amount ?? 0;
